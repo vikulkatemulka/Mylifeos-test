@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a18">
 <title>MY LIFE OS — Twin Peaks Edition 3.0 · Working Build</title>
 <style>
@@ -109,6 +109,35 @@ button{border-color:rgba(185,154,114,.5)}
 .upload-wallpaper{cursor:pointer;background:#713b42;margin:8px 0}
 .photo-panel .field{margin:12px 0}
 @media(max-width:520px){.home-block-options{grid-template-columns:1fr}}
+
+/* MY LIFE OS 3.0 — readability and Twin Peaks photo pass */
+:root{--text:#302d2a;--muted:#4e554b;--line:rgba(78,66,52,.24)}
+body{font-size:17px;line-height:1.62}
+.card{background:rgba(245,237,223,.97)!important;color:#302d2a!important;border-color:rgba(185,154,114,.48)!important;backdrop-filter:blur(8px)}
+.card h3,.card h2{color:#713b42!important;font-size:20px}
+.card p,.card label,.card .muted,.card .empty,.card .focus{color:#45483f!important}
+.card .tiny,.card .statlabel,.card small{color:#55594e!important;font-size:12px;letter-spacing:1px}
+.card .task{background:#293d32!important;color:#fff8ec!important;border:1px solid #53675a!important}
+.card .task .taskname,.card .task label,.card .task span{color:#fff8ec!important}
+.card .task small{color:#e6ddca!important}
+.card .task.done .taskname{color:#d8d0c2!important}
+.card .habitrow{font-size:17px}
+.card input:not([type=checkbox]):not([type=range]),.card select,.card textarea{font-size:16px}
+button{font-size:15px}
+button.primary,.card button.primary,.card button:not(.subtle-btn){color:#fff8ec}
+.hero{min-height:300px;background-position:center 48%!important;border:1px solid rgba(185,154,114,.6)}
+.hero h2{font-size:clamp(32px,5vw,46px);color:#fff8ec!important;text-shadow:0 2px 12px #000b}
+.hero p,.hero .season-note{color:#fff8ec!important;text-shadow:0 1px 8px #000; font-size:16px}
+.hero .eyebrow{color:#f0d7ad!important}
+.quickstat{background:#293d32!important;color:#fff8ec!important}
+.quickstat .stat,.quickstat .statlabel{color:#fff8ec!important}
+.photo-panel{background:#f5eddf!important}
+.photo-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photo-presets button{position:relative;min-height:112px;overflow:hidden;border:1px solid #b99a72;border-radius:13px;background-image:linear-gradient(0deg,rgba(8,15,12,.82),rgba(8,15,12,.05) 75%),var(--preset-image);background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:flex-start;padding:12px;text-align:left;color:#fff8ec!important;font-size:16px;font-weight:bold;text-shadow:0 1px 5px #000}
+.photo-presets button span{position:relative;z-index:1}
+@media(min-width:761px){.photo-presets{grid-template-columns:repeat(4,minmax(0,1fr))}.photo-presets button{min-height:130px}}
+@media(max-width:760px){body{font-size:17px}.card{padding:16px}.tiny,.statlabel{font-size:12px}.photo-presets button{min-height:100px}}
+
 </style></head>
 <body class="winter"><main class="shell">
 <header class="topbar"><div class="brand"><div class="mark">✦</div><div><h1>MY LIFE OS</h1><small>YOUR LIFE · YOUR RHYTHM · FOREST EDITION</small></div></div><div class="topright"><select class="season-select" id="season"><option value="auto">✧ Сезон: автоматически</option><option value="spring">Весна</option><option value="summer">Лето</option><option value="autumn">Осень</option><option value="winter">Зима</option></select><button id="notifyBtn">🔔 Напоминания</button><button id="backup">↧ Резервная копия</button><button id="restore">↥ Загрузить копию</button><input id="file" type="file" accept="application/json" hidden></div></header>
@@ -116,7 +145,10 @@ button{border-color:rgba(185,154,114,.5)}
 <section id="home" class="section active"><div class="hero"><div class="eyebrow" id="seasonEyebrow">WINTER IN THE FOREST</div><h2 id="greeting">Твой лесной уголок.</h2><p>Здесь собирается твой день — работа, забота о себе, дом и маленькие шаги к важному.</p><div class="hero-bottom"><div class="date-tools"><input type="date" id="date"><button id="today">Сегодня</button></div><div class="season-note" id="seasonText">Тихий зимний лес · можно двигаться в своём ритме</div><button type="button" class="hero-photo-btn" id="heroPhotoOpen">✧ Выбрать заставку</button></div></div>
 <div class="card home-customize" id="homeCustomize"><div class="between"><div><h3>Настроить главную</h3><p class="muted" style="margin:3px 0 0">Скрывай необязательные блоки, когда они не нужны.</p></div><button type="button" id="customizeToggle">Настроить</button></div><div id="customizeBody" hidden><div class="tiny" style="margin:12px 0 6px">БЛОКИ ГЛАВНОЙ</div><div id="homeBlockOptions" class="home-block-options"></div></div></div>
 <div class="card photo-panel" id="photoPanel" hidden><div class="between"><h3>Заставки Twin Peaks</h3><button type="button" id="photoClose">Закрыть</button></div><p class="muted">Выбери атмосферу или загрузи собственную фотографию. Выбор сохраняется на этом устройстве.</p><div class="photo-presets">
-<button type="button" data-wallpaper="forest">Туманный лес</button><button type="button" data-wallpaper="great">Great Northern</button><button type="button" data-wallpaper="diner">Double R · дождь</button><button type="button" data-wallpaper="red">Красная комната</button>
+<button type="button" data-wallpaper="forest" style="--preset-image:url('misty-lake.jpg')"><span>Туманный лес</span></button>
+<button type="button" data-wallpaper="great" style="--preset-image:url('great-northern.jpg')"><span>Great Northern</span></button>
+<button type="button" data-wallpaper="diner" style="--preset-image:url('double-r.jpg')"><span>Double R · дождь</span></button>
+<button type="button" data-wallpaper="red" style="--preset-image:url('red-room.jpg')"><span>Красная комната</span></button>
 </div><label class="upload-wallpaper">＋ Загрузить своё фото<input type="file" id="wallpaperUpload" accept="image/*" hidden></label><div class="field"><label class="tiny" for="wallpaperDim">Затемнение фотографии</label><input id="wallpaperDim" type="range" min="20" max="85" value="55"></div><button type="button" id="wallpaperReset">Вернуть стандартную заставку</button></div>
 <div class="overdue-strip" id="overdueStrip" hidden>✧ Незавершённых дел с прошедших дат: <b id="overdueCount">0</b> — <a data-jump-filter="overdue">посмотреть, не пугаясь</a></div>
 <div class="quickstats"><div class="quickstat"><div class="stat" id="taskCount">0/0</div><div class="statlabel">Задачи дня</div></div><div class="quickstat"><div class="stat" id="habitCount">0/7</div><div class="statlabel">Привычки</div></div><div class="quickstat"><div class="stat" id="energyStat">—</div><div class="statlabel">Энергия</div></div></div>
@@ -199,10 +231,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toas
 (()=>{
  const $id=id=>document.getElementById(id);
  const presets={
-  forest:"url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85')",
-  great:"url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=85')",
-  diner:"url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85')",
-  red:"url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=2000&q=85')"
+  forest:"url('misty-lake.jpg')",
+  great:"url('great-northern.jpg')",
+  diner:"url('double-r.jpg')",
+  red:"url('red-room.jpg')"
  };
  const settings=()=>{data.settings=data.settings||{};return data.settings};
  function applyPhoto(){

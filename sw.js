@@ -1,6 +1,6 @@
-// MY LIFE OS sw.js v10.2 — только пропуск в сеть, без кэша страниц.
+// MY LIFE OS sw.js v10.1 — только пропуск в сеть, без кэша страниц.
 // Сайт всегда берётся из сети — старые версии больше не подсовываются.
-const CACHE = 'my-life-os-twin-peaks-3-passthrough';
+const CACHE = 'my-life-os-tp3-readable-photos';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
