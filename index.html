@@ -322,6 +322,38 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 </style>
 
 
+<style id="release46-work-mobile-list">
+#work .student-editor{margin:10px 0;background:#f5eddf;color:#302d2a}
+.student-editor-head{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.student-meta{display:grid;grid-template-columns:1fr 100px;gap:8px;margin:8px 0}
+.student-meta input{min-width:0;background:#fffaf1;color:#302d2a;border:1px solid #c9b99f;padding:9px;border-radius:8px}
+.student-days{grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.student-day{min-width:0}
+.work-week-nav{display:flex;gap:7px;align-items:center;justify-content:space-between;margin:10px 0;flex-wrap:wrap}
+.work-week-nav button{padding:9px 11px;font-size:14px}
+.work-week-range{text-align:center;font:700 15px/1.4 Arial,sans-serif;color:#f5eddf;margin:7px 0}
+.work-week-list{display:flex;flex-direction:column;gap:9px}
+.work-day{background:#f5eddf;color:#302d2a;border:1px solid #c9b99f;border-radius:12px;padding:11px}
+.work-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 16px/1.35 Arial,sans-serif;color:#26382e}
+.work-day-events{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.work-event{background:#fffaf1;border:1px solid #d5c7b1;border-radius:9px;padding:9px;display:grid;grid-template-columns:58px 1fr;gap:8px}
+.work-event-time{font:700 15px Arial,sans-serif;color:#26382e}
+.work-event-name{font:700 15px Arial,sans-serif;color:#302d2a}
+.work-event-sub{font:13px/1.4 Arial,sans-serif;color:#55584f;margin-top:3px}
+.work-event-actions{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.work-event-actions button{font:600 12px Arial,sans-serif;padding:6px 8px;min-height:34px}
+.work-event.cancelled{opacity:.72;background:#eee3df}
+.work-event.done{border-color:#7f9b82;background:#edf3e9}
+.work-empty{font:14px Arial,sans-serif;color:#686b62;padding:8px 2px}
+.work-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.work-summary-stat{background:#f5eddf;color:#302d2a;border-radius:10px;padding:12px}
+.work-summary-stat strong{display:block;font:700 24px Arial,sans-serif}
+.work-summary-stat span{font:13px Arial,sans-serif}
+.work-summary-row{display:flex;justify-content:space-between;gap:8px;padding:7px 2px;border-bottom:1px solid #c9b99f;color:#f5eddf;font:14px Arial,sans-serif}
+.work-month-details,.work-history-details{margin-top:10px;color:#f5eddf}
+.work-month-details summary,.work-history-details summary{cursor:pointer;font:700 15px Arial,sans-serif;padding:10px 0}
+@media(max-width:480px){.student-days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.student-day{padding:6px}.student-day label{font-size:13px}.work-week-nav button{flex:1}.work-event{grid-template-columns:52px 1fr}}
+</style>
 <style id="release45-flylady-home-typography">
 /* Release 45: focused typography correction for FlyLady, weekly overview and quick-access tiles.
    Keep Twin Peaks serif display headings; make functional/supporting text larger and clearer. */
@@ -377,8 +409,10 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <article class="card full"><h3>Добавить задачу</h3><div class="grid" style="margin:0"><div class="card third"><label class="tiny">Название</label><input id="taskName" placeholder="Например, полить цветы"></div><div class="card third"><label class="tiny">Раздел</label><select id="taskCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select></div><div class="card third"><label class="tiny">Дата</label><input id="taskDate" type="date"></div></div><div class="grid" style="margin:10px 0 0"><div class="card third"><label class="tiny">Время (необязательно)</label><input id="taskTime" type="time"></div><div class="card third"><label class="tiny">Повтор</label><select id="taskRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option></select></div><div class="card third"><label class="tiny">Приоритет</label><label class="muted" style="display:flex;gap:8px;align-items:center;padding:12px 0"><input type="checkbox" id="taskPrio" style="width:16px;height:16px">Важная задача</label></div></div><button class="primary" id="addTask">＋ Добавить задачу</button></article>
 <article class="card full"><div class="between"><h3>Задачи</h3><span class="tiny" id="planDateLabel"></span></div><div class="chips" id="planChips"></div><div id="allTasks"></div></article></div></section>
 <section id="work" class="section"><div class="hero"><div class="eyebrow">WORK & TUTORING</div><h2>Работа и репетиторство</h2><p>Ученики, занятия и подготовка. Каждое занятие добавляет часы в аналитику нагрузки.</p><div class="hero-bottom"><span class="season-note">План недели строится из постоянного расписания учеников.</span><button type="button" data-scroll-week>К сетке недели ↓</button></div></div><div class="grid">
-<article class="card full"><h3>Ученики и постоянное расписание</h3><p class="muted work-help">У каждого ученика можно задать отдельное время для каждого дня. Отметь день недели и укажи время именно для него. Например: Андрей — Пн 18:30, Ср 18:30, Сб 14:00. Изменения сохраняются автоматически и обновляют недельную сетку.</p><div id="studentsTable"></div><div class="addrow"><input id="studentName" placeholder="Имя ученика…"><button class="primary" id="addStudent">＋ Добавить ученика</button></div></article>
-<article class="card full"><div class="between"><h3>Журнал занятий</h3><span class="tiny" id="weekHours"></span></div><div class="grid" style="margin:0"><div class="card third"><label class="tiny">Ученик</label><select id="lessonStudent"></select></div><div class="card third"><label class="tiny">Дата</label><input type="date" id="lessonDate"></div><div class="card third"><label class="tiny">Минут</label><input id="lessonMin" type="number" min="0" placeholder="60"></div></div><div class="addrow"><input id="lessonNote" placeholder="Заметка: что прошли, что задали…"><button class="primary" id="addLesson">＋ Записать занятие</button></div><div id="lessonsList" class="tasklist" style="margin-top:12px"></div></article><article class="card full" id="workWeekGridCard"><div class="between"><h3>Сетка недели · 9:00–20:30</h3><button type="button" class="subtle-btn" id="refreshWorkWeek">Обновить сетку</button></div><p class="muted work-help">Сетка строится из постоянных дней и времени учеников. Нажми на свободную клетку, чтобы добавить разовое занятие. Нажми на занятие, чтобы отметить отмену с причиной. Отмена не меняет постоянное расписание.</p><div class="wgwrap" id="weekGrid"></div><p class="muted" style="font-size:12px;margin:8px 0 0">Отменённое занятие остаётся в сетке и журнале с причиной. Чтобы изменить постоянное время, нажми нужный день в таблице учеников. Оранжевая рамка показывает совпадение занятий.</p></article>
+<article class="card full" id="workWeekGridCard"><div class="between"><h3>Расписание недели</h3><span class="tiny" id="weekHours"></span></div><div class="work-week-nav"><button type="button" id="workWeekPrev">← Предыдущая</button><button type="button" id="workWeekToday">Сегодня</button><button type="button" id="workWeekNext">Следующая →</button></div><div id="weekRange" class="work-week-range"></div><div class="addrow"><button type="button" class="primary" id="addOneOff">＋ Разовое занятие</button></div><div id="weekGrid" class="work-week-list"></div></article>
+<article class="card full"><div class="between"><h3>Итоги недели</h3><span class="tiny">Только проведённые занятия</span></div><div id="workWeekSummary"></div><details class="work-month-details"><summary>Итоги по месяцам и сравнение</summary><div id="workMonthSummary"></div></details></article>
+<article class="card full" id="studentsManagementCard"><details class="students-management"><summary><span>Ученики и постоянное расписание</span><span class="tiny" id="activeStudentCount"></span></summary><p class="muted work-help">Карточки находятся здесь, чтобы не мешать ежедневному расписанию. Открой раздел, чтобы добавить ученика или изменить его обычные дни и время. Удаление карточки отправляет ученика в архив — история занятий сохраняется.</p><div id="studentsTable"></div><div class="addrow"><input id="studentName" placeholder="Имя нового ученика…"><button class="primary" id="addStudent">＋ Добавить ученика</button></div><details class="students-archive"><summary>Архив учеников</summary><div id="studentsArchive"></div></details></details></article>
+<article class="card full"><details class="work-history-details"><summary>Добавить занятие в историю вручную</summary><div class="grid" style="margin:8px 0"><div class="card third"><label class="tiny">Ученик</label><select id="lessonStudent"></select></div><div class="card third"><label class="tiny">Дата</label><input type="date" id="lessonDate"></div><div class="card third"><label class="tiny">Минут</label><input id="lessonMin" type="number" min="1" placeholder="60"></div></div><div class="addrow"><input id="lessonNote" placeholder="Заметка (необязательно)"><button class="primary" id="addLesson">＋ Записать проведённое</button></div></details></article>
 </div></section>
 <section id="house" class="section"><div class="hero"><div class="eyebrow">HOME & HOUSEHOLD</div><h2>Дом и быт</h2><p>Маленькие шаги, а не подвиги: пятнадцать минут в день двигают весь дом.</p></div><div class="grid">
 
@@ -418,7 +452,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <section id="menu" class="section"><div class="hero"><div class="eyebrow">MENU & SHOPPING</div><h2>Меню и покупки</h2><p>Меню недели, банк блюд и список покупок — отдельно от «Дома», чтобы не листать до конца вкладки.</p></div><div class="grid"></div></section>
 
 <div class="modal-back" id="editModal"><div class="modal"><h3>Изменить задачу</h3><label class="tiny">Название</label><input id="eName"><label class="tiny">Раздел</label><select id="eCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select><div class="grid" style="margin:0"><div class="card third" style="padding:0"><label class="tiny">Дата</label><input type="date" id="eDate"></div><div class="card third" style="padding:0"><label class="tiny">Время</label><input type="time" id="eTime"></div><div class="card third" style="padding:0"><label class="tiny">Повтор</label><select id="eRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option></select></div></div><label class="muted" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ePrio" style="width:16px;height:16px">Важная задача</label><div class="between"><button class="primary" id="eSave">Сохранить</button><button class="subtle-btn" id="eCancel">Отмена</button></div></div></div>
-<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 45</div></main><div class="toast" id="toast"></div>
+<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.1 · BACKUP FIX</div></main><div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -505,6 +539,7 @@ function localISODate(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth(
 let selected=localISODate();
 let laundrySelected=localISODate();
 let planFilter='all';
+let workWeekOffset=0;
 let editId=null;
 const today=()=>localISODate();
 function getDay(k,create){if(!data.days[k]){const empty={checks:{},mood:'',energy:0,focus:'',note:'',thanks:'',reflection:'',tags:[],mood2:'',mood2Context:'',water:0,sleep:'',steps:'',rdone:{},photos:[],photoCaptions:[]};if(!create)return empty;data.days[k]=empty}return data.days[k]}
@@ -598,21 +633,168 @@ function renderBadges(){
 }
 function renderWork(){
  const dayNames=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
- $('#studentsTable').innerHTML=data.students.length?data.students.map(st=>{
+ const activeStudents=data.students.filter(st=>!st.archived);
+ $('#activeStudentCount').textContent=activeStudents.length+' активных';
+ $('#studentsTable').innerHTML=activeStudents.length?activeStudents.map(st=>{
   st.slots=st.slots&&typeof st.slots==='object'?st.slots:{};
   if(!Array.isArray(st.days))st.days=st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[];
-  // Migrate a legacy single weekly time to the selected day(s), without overwriting existing per-day times.
   st.days.forEach(di=>{if(!st.slots[di]&&st.slot)st.slots[di]=st.slot});
-  const ls=data.lessons.filter(l=>l.studentId===st.id),count=ls.filter(l=>!l.cancelled).length;
-  const minutes=ls.reduce((a,l)=>l.cancelled?a:a+(+l.minutes||0),0);
-  return `<section class="student-editor" data-student-card="${esc(st.id)}"><div class="student-editor-head"><strong>${esc(st.name)}</strong><span>${count} занятий в журнале · ${(minutes/60).toFixed(1)} ч</span><button type="button" class="tbtn" data-sdel="${esc(st.id)}" aria-label="Удалить ученика" title="Удалить ученика">×</button></div><div class="student-days">${dayNames.map((dn,i)=>{const on=st.days.includes(i),time=st.slots[i]||'';return `<div class="student-day"><label><input type="checkbox" data-student-day="${esc(st.id)}" data-day-index="${i}" ${on?'checked':''}><b>${dn}</b></label><input type="time" aria-label="Время ${dn}" data-student-time="${esc(st.id)}" data-day-index="${i}" value="${esc(time)}" ${on?'':'disabled'}></div>`}).join('')}</div></section>`;
- }).join(''):'<div class="empty">Учеников пока нет — добавьте первого.</div>';
- $('#lessonStudent').innerHTML='<option value="">— выбрать —</option>'+data.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
- const ws=weekStartOf(today()),we=addDays(ws,6);
- const mins=data.lessons.filter(l=>l.date>=ws&&l.date<=we).reduce((a,l)=>l.cancelled?a:a+(+l.minutes||0),0);
- $('#weekHours').textContent=mins?(mins/60).toFixed(1)+' ч за эту неделю':'на этой неделе занятий нет';
- const ls=[...data.lessons].sort((a,b)=>a.date<b.date?1:-1).slice(0,30);
- $('#lessonsList').innerHTML=ls.length?ls.map(l=>{const s=data.students.find(x=>x.id===l.studentId);return `<div class="task ${l.cancelled?'done':''}"><div class="taskname">${esc(s?s.name:'без ученика')}<small>${esc(l.date)}${l.time?' · '+esc(l.time):''}${l.minutes?' · '+esc(l.minutes)+' мин':''}${l.note?' · '+esc(l.note):''}</small></div>${l.cancelled?`<small class="muted" style="padding:0 6px">отмена${l.cancelReason?' · '+esc(l.cancelReason):''}</small><button class="tbtn" data-luncancel="${l.id}" title="Вернуть занятие в силу">⟳</button>`:`<button class="tbtn" data-lcancel="${l.id}" title="Отменить занятие">↺</button>`}<button class="tbtn" data-ldel="${l.id}" title="Удалить">×</button></div>`}).join(''):'<div class="empty">Занятий пока нет.</div>'
+  const done=data.lessons.filter(l=>l.studentId===st.id&&!l.cancelled&&(l.status==='done'||!l.status)).length;
+  return `<section class="student-editor" data-student-card="${esc(st.id)}"><div class="student-editor-head"><strong>${esc(st.name)}</strong><button type="button" class="student-archive-btn" data-sarchive="${esc(st.id)}">В архив</button></div><div class="student-meta"><input aria-label="Имя ученика" data-student-name="${esc(st.id)}" value="${esc(st.name)}" placeholder="Имя"><input aria-label="Класс" data-student-grade="${esc(st.id)}" value="${esc(st.grade||'')}" placeholder="Класс"></div><div class="tiny" style="color:#45483f;margin:4px 0 7px">${done} проведённых занятий в истории</div><div class="student-days">${dayNames.map((dn,i)=>{const on=st.days.includes(i),time=st.slots[i]||'';return `<div class="student-day"><label><input type="checkbox" data-student-day="${esc(st.id)}" data-day-index="${i}" ${on?'checked':''}><b>${dn}</b></label><input type="time" aria-label="Время ${dn}" data-student-time="${esc(st.id)}" data-day-index="${i}" value="${esc(time)}" ${on?'':'disabled'}></div>`}).join('')}</div></section>`;
+ }).join(''):'<div class="empty">Активных учеников пока нет — добавьте первого.</div>';
+ const archived=data.students.filter(st=>st.archived);
+ $('#studentsArchive').innerHTML=archived.length?archived.map(st=>`<div class="student-archive-row"><div><strong>${esc(st.name)}</strong><span>${esc(st.grade||'Класс не указан')} · история занятий сохранена</span></div><div class="student-archive-actions"><button type="button" data-srestore="${esc(st.id)}">Вернуть</button><button type="button" class="student-delete-btn" data-spermadelete="${esc(st.id)}">Удалить навсегда</button></div></div>`).join(''):'<div class="work-empty">Архив пуст.</div>';
+ $('#lessonStudent').innerHTML='<option value="">— выбрать —</option>'+data.students.filter(s=>!s.archived).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ renderSchedule();
+}
+function workWeekStart(){return weekStartOf(addDays(today(),(workWeekOffset||0)*7))}
+function workEventsForWeek(){
+ const ws=workWeekStart(),days=Array.from({length:7},(_,i)=>addDays(ws,i)),events=[];
+ data.students.forEach(st=>{
+  const ds=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
+  ds.forEach(di=>{
+   const time=(st.slots&&st.slots[di])||(st.slot&&ds.length===1?st.slot:'');
+   if(!time||slotMin(time)<0||di<0||di>6)return;
+   const date=days[di];
+   const rec=[...data.lessons].reverse().find(l=>l.studentId===st.id&&l.date===date&&(l.time||'')===time);
+   if(rec&&(rec.status==='moved'||rec.status==='cancelled'||rec.cancelled))return;
+   events.push({id:'r-'+st.id+'-'+date+'-'+time,lessonId:rec&&rec.id||'',kind:'student',studentId:st.id,name:st.name,grade:st.grade||'',date,time,minutes:60,status:rec&&(rec.status==='done'||(!rec.status&&!rec.cancelled))?'done':rec&&(rec.status==='cancelled'||rec.cancelled)?'cancelled':'scheduled',cancelReason:''});
+  });
+ });
+ data.lessons.filter(l=>days.includes(l.date)&&l.status!=='moved').forEach(l=>{
+  const st=data.students.find(x=>x.id===l.studentId)||data.students.find(x=>!x.archived&&String(x.name||'').trim().toLocaleLowerCase('ru')===String(l.name||'').trim().toLocaleLowerCase('ru'));
+  // If a learner has a regular slot on this weekday, an old non-one-off
+  // record at a different time is a stale duplicate from the previous generator.
+  // Keep explicit one-off/moved lessons; do not touch stored history.
+  if(st&&!l.oneOff&&!l.originalDate){
+   const weekday=days.indexOf(l.date);
+   const regularDays=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
+   const regularTime=(st.slots&&st.slots[weekday])||(st.slot&&regularDays.length===1?st.slot:'');
+   if(regularDays.includes(weekday)&&regularTime&&String(l.time||'')!==String(regularTime))return;
+  }
+  if(l.status==='cancelled'||l.cancelled||l.status==='done'||!l.status){
+   const existing=events.find(e=>e.studentId===l.studentId&&e.date===l.date&&(e.time||'')===(l.time||''));
+   if(existing){existing.status=l.status==='cancelled'||l.cancelled?'cancelled':'done';existing.cancelReason=l.cancelReason||'';existing.minutes=+l.minutes||existing.minutes}
+   else events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:l.studentId,name:st?st.name:(l.name||'Ученик'),grade:st&&st.grade||'',date:l.date,time:l.time||'—',minutes:+l.minutes||60,status:l.status==='cancelled'||l.cancelled?'cancelled':'done',cancelReason:l.cancelReason||''});
+  }else if(l.status==='scheduled'){
+   events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:l.studentId,name:st?st.name:(l.name||'Ученик'),grade:st&&st.grade||'',date:l.date,time:l.time||'—',minutes:+l.minutes||60,status:'scheduled'});
+  }
+ });
+ data.tasks.filter(t=>t.time&&days.includes(t.date)&&t.category==='Работа'&&!/^Занятие с\s/.test(t.name||'')).forEach(t=>events.push({id:t.id,kind:'task',taskId:t.id,name:t.name,date:t.date,time:t.time,minutes:t.minutes||60,status:t.cancelled?'cancelled':'scheduled',cancelReason:t.cancelReason||''}));
+ data.tasks.filter(t=>t.time&&days.includes(t.date)&&/^Занятие с\s/.test(t.name||'')).forEach(t=>{
+  const nm=t.name.replace(/^Занятие с\s/,'');
+  const st=data.students.find(s=>!s.archived&&String(s.name||'').trim().toLocaleLowerCase('ru')===nm.trim().toLocaleLowerCase('ru'));
+  if(st&&!t.oneOff&&!t.originalDate){
+   const weekday=days.indexOf(t.date);
+   const regularDays=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
+   const regularTime=(st.slots&&st.slots[weekday])||(st.slot&&regularDays.length===1?st.slot:'');
+   if(regularDays.includes(weekday)&&regularTime&&String(t.time||'')!==String(regularTime))return;
+  }
+  if(!events.some(e=>e.date===t.date&&e.time===t.time&&e.name===nm))events.push({id:t.id,kind:'legacy',taskId:t.id,name:nm,date:t.date,time:t.time,minutes:t.minutes||60,status:t.cancelled?'cancelled':'scheduled',cancelReason:t.cancelReason||''});
+ });
+
+ // Merge duplicate entries from recurring slots and legacy lesson history by date/time/name.
+ // Source records remain untouched; only the weekly display and totals are deduplicated.
+ const unique=new Map();
+ events.forEach(e=>{
+  const norm=String(e.name||'').trim().toLocaleLowerCase('ru').replace(/\\s+/g,' ');
+  const key=[e.date,String(e.time||'').trim(),norm].join('|');
+  const prev=unique.get(key);
+  if(!prev){unique.set(key,{...e});return}
+  const rank=s=>s==='done'?3:s==='cancelled'?2:1;
+  const winner=rank(e.status)>rank(prev.status)?e:prev;
+  const merged={...winner};
+  merged.studentId=winner.studentId||prev.studentId||e.studentId||'';
+  merged.grade=winner.grade||prev.grade||e.grade||'';
+  merged.minutes=winner.minutes||prev.minutes||e.minutes||60;
+  merged.cancelReason=winner.cancelReason||prev.cancelReason||e.cancelReason||'';
+  if(!merged.lessonId)merged.lessonId=e.lessonId||prev.lessonId||'';
+  if(merged.kind!=='lesson'&&e.kind==='lesson')Object.assign(merged,{kind:e.kind,lessonId:e.lessonId,id:e.id});
+  unique.set(key,merged);
+ });
+ const cleanEvents=[...unique.values()];
+
+ return {ws,days,events:cleanEvents.sort((a,b)=>a.date.localeCompare(b.date)||slotMin(a.time)-slotMin(b.time))};
+}
+function renderSchedule(){
+ const {ws,days,events}=workEventsForWeek(),we=addDays(ws,6);
+ $('#weekRange').textContent=dateLabel(ws)+' — '+dateLabel(we);
+ const byDay=days.map((date,i)=>({date,i,items:events.filter(e=>e.date===date)}));
+ $('#weekGrid').innerHTML=byDay.map(d=>`<section class="work-day"><div class="work-day-head"><span>${DAYS[d.i]} · ${dateLabel(d.date)}</span><span>${d.items.length} ${d.items.length===1?'занятие':'занятий'}</span></div><div class="work-day-events">${d.items.length?d.items.map(e=>`<div class="work-event ${e.status==='done'?'done':''} ${e.status==='cancelled'?'cancelled':''}"><div class="work-event-time">${esc(e.time)}</div><div><div class="work-event-name">${esc(e.name)}</div><div class="work-event-sub">${esc(e.grade||'')} ${e.minutes?'· '+e.minutes+' мин':''} · ${e.status==='done'?'Проведено':e.status==='cancelled'?'Отменено': 'Запланировано'}${e.cancelReason?' · '+esc(e.cancelReason):''}</div></div><div class="work-event-actions">${e.status==='scheduled'?`<button data-work-done="${esc(e.id)}">✓ Проведено</button><button data-work-cancel="${esc(e.id)}">Отменить</button><button data-work-move="${esc(e.id)}">Перенести</button>`:e.status==='cancelled'?`<button data-work-restore="${esc(e.id)}">Вернуть</button>`:''}</div></div>`).join(''):'<div class="work-empty">Занятий нет</div>'}</div></section>`).join('');
+ const done=events.filter(e=>e.status==='done'),cancel=events.filter(e=>e.status==='cancelled');
+ $('#weekHours').textContent=done.length+' проведено · '+cancel.length+' отменено';
+ const counts=new Map();done.forEach(e=>counts.set(e.name,(counts.get(e.name)||0)+1));
+ $('#workWeekSummary').innerHTML=`<div class="work-summary-grid"><div class="work-summary-stat"><strong>${done.length}</strong><span>Проведено занятий</span></div><div class="work-summary-stat"><strong>${cancel.length}</strong><span>Отменено</span></div></div>`+(counts.size?[...counts].sort((a,b)=>a[0].localeCompare(b[0],'ru')).map(([n,c])=>`<div class="work-summary-row"><span>${esc(n)}</span><strong>${c}</strong></div>`).join(''):'<div class="work-empty">Проведённых занятий пока нет.</div>');
+ renderWorkMonthSummary();
+}
+function renderWorkMonthSummary(){
+ const el=$('#workMonthSummary');if(!el)return;
+ const months=new Map(),seenLessons=new Set();
+ data.lessons.forEach(l=>{
+  if(l.cancelled||l.status==='cancelled'||l.status==='moved')return;
+  if(l.status!=='done'&&!(!l.status))return;
+  const month=String(l.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(month))return;
+  const st=data.students.find(x=>x.id===l.studentId)||data.students.find(x=>!x.archived&&String(x.name||'').trim().toLocaleLowerCase('ru')===String(l.name||'').trim().toLocaleLowerCase('ru')),name=st?st.name:(l.name||'Без ученика');
+  if(st&&!l.oneOff&&!l.originalDate){
+   const wd=(new Date(l.date+'T12:00:00').getDay()+6)%7;
+   const ds=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
+   const tm=(st.slots&&st.slots[wd])||(st.slot&&ds.length===1?st.slot:'');
+   if(ds.includes(wd)&&tm&&String(l.time||'')!==String(tm))return;
+  }
+  const key=[l.date,String(l.time||'').trim(),String(name).trim().toLocaleLowerCase('ru')].join('|');
+  if(seenLessons.has(key))return;seenLessons.add(key);
+  if(!months.has(month))months.set(month,{total:0,by:{}});
+  const m=months.get(month);m.total++;m.by[name]=(m.by[name]||0)+1;
+ });
+ const keys=[...months.keys()].sort();
+ if(!keys.length){el.innerHTML='<div class="work-empty">Месячная статистика появится после отметок проведённых занятий.</div>';return}
+ const monthName=k=>{
+  const [y,m]=k.split('-').map(Number);
+  return new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(y,m-1,1));
+ };
+ const rows=keys.slice().reverse().map((k,i)=>{
+  const m=months.get(k),prevKey=keys[keys.indexOf(k)-1],prev=prevKey?months.get(prevKey):null;
+  const delta=prev?m.total-prev.total:null;
+  const deltaText=delta===null?'—':(delta>0?'+':'')+delta;
+  const deltaClass=delta===null?'neutral':delta>0?'positive':delta<0?'negative':'neutral';
+  const details=Object.entries(m.by).sort((a,b)=>a[0].localeCompare(b[0],'ru')).map(([n,c])=>`<div class="work-month-student"><span>${esc(n)}</span><strong>${c}</strong></div>`).join('');
+  return `<section class="work-month-compare"><div class="work-month-main"><strong>${monthName(k)}</strong><strong>${m.total}</strong><span class="work-month-delta ${deltaClass}">${deltaText}</span></div><details class="work-month-students"><summary>По ученикам</summary><div class="work-month-student-list">${details}</div></details></section>`;
+ }).join('');
+ const compareCaption=keys.length>1?'Изменение показано относительно предыдущего месяца с учётом занятий.':'Для сравнения добавится следующий месяц с проведёнными занятиями.';
+ el.innerHTML=`<div class="work-month-legend"><span>Месяц</span><span>Занятий</span><span>Разница</span></div>${rows}<p class="work-month-note">${compareCaption}</p>`;
+}
+function findWorkEvent(id){return workEventsForWeek().events.find(e=>e.id===id)}
+function addWorkRecord(e,status,extra={}){
+ const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),studentId:e.studentId||'',name:e.name,date:e.date,time:e.time,minutes:+e.minutes||60,status,...extra};
+ data.lessons.push(rec);return rec;
+}
+function handleWorkEvent(action,id){
+ const e=findWorkEvent(id);if(!e)return;
+ const existing=e.lessonId?data.lessons.find(l=>l.id===e.lessonId):null;
+ if(action==='done'){
+  if(existing){existing.status='done';existing.cancelled=false}
+  else addWorkRecord(e,'done');
+  if(e.kind==='task'||e.kind==='legacy'){const t=data.tasks.find(x=>x.id===e.taskId);if(t){t.done=true;t.completedAt=e.date}}
+  toast('Занятие отмечено как проведённое');
+ }else if(action==='cancel'){
+  const reason=prompt('Причина отмены (можно оставить пустой):','');if(reason===null)return;
+  if(existing){existing.status='cancelled';existing.cancelled=true;existing.cancelReason=reason.trim()}
+  else addWorkRecord(e,'cancelled',{cancelled:true,cancelReason:reason.trim()});
+  if(e.kind==='task'||e.kind==='legacy'){const t=data.tasks.find(x=>x.id===e.taskId);if(t){t.cancelled=true;t.cancelReason=reason.trim()}}
+  toast('Отмена сохранена');
+ }else if(action==='restore'){
+  if(existing){existing.status='scheduled';existing.cancelled=false;existing.cancelReason=''}
+  else addWorkRecord(e,'scheduled');
+  toast('Занятие возвращено в расписание');
+ }else if(action==='move'){
+  const date=prompt('Новая дата (ГГГГ-ММ-ДД):',e.date);if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+  const time=prompt('Новое время (например 17:30):',e.time==='—'?'17:00':e.time);if(!time||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time))return;
+  if(existing)existing.status='moved';
+  if(e.kind==='task'||e.kind==='legacy'){const t=data.tasks.find(x=>x.id===e.taskId);if(t){t.originalDate=t.originalDate||t.date;t.history=t.history||[];t.history.push({type:'rescheduled',from:t.date,to:date,fromTime:t.time,toTime:time,at:today()});t.date=date;t.time=time}}
+  addWorkRecord({...e,date,time},'scheduled',{originalDate:e.date,originalTime:e.time,oneOff:true});
+  toast('Занятие перенесено; постоянное расписание не изменено');
+ }
+ save();render();
 }
 function renderHouse(){
  const t0=today();
@@ -724,7 +906,7 @@ function renderInsights(){
  const d30=lastNDays(30);const cnt={};SECTIONS.forEach(s=>cnt[s]=0);
  d30.forEach(k=>tasksFor(k).forEach(t=>{if(isDone(t,k)&&cnt[t.category]!==undefined)cnt[t.category]++}));
  $('#chartSections').innerHTML=hbars(SECTIONS.map(s=>({label:s,val:cnt[s],color:CATCOLOR[s]})));
- const weeks=[];for(let i=3;i>=0;i--){const s=addDays(weekStartOf(today()),-7*i);const e=addDays(s,6);weeks.push({lab:i===0?'эта':i===1?'-1 нед':'-'+i+' нед',val:data.lessons.filter(l=>l.date>=s&&l.date<=e).reduce((a,l)=>l.cancelled?a:a+(+l.minutes||0),0)/60})}
+ const weeks=[];for(let i=3;i>=0;i--){const s=addDays(weekStartOf(today()),-7*i);const e=addDays(s,6);weeks.push({lab:i===0?'эта':i===1?'-1 нед':'-'+i+' нед',val:data.lessons.filter(l=>l.date>=s&&l.date<=e&&!l.cancelled&&l.status!=='cancelled'&&l.status!=='moved'&&(l.status==='done'||!l.status)).reduce((a,l)=>a+(+l.minutes||0),0)/60})}
  $('#chartWork').innerHTML=barChart(weeks.map(x=>Math.round(x.val*10)/10),weeks.map(x=>x.lab),'#a8c0a0');
  const t0=today();
  const done7=d7.reduce((a,k)=>a+tasksFor(k).filter(t=>isDone(t,k)).length,0);
@@ -764,6 +946,14 @@ document.body.addEventListener('click',e=>{
  const dd=e.target.closest('[data-day]');if(dd){selected=dd.dataset.day;render();return}
  const po=e.target.closest('[data-postpone]');if(po){const t=data.tasks.find(x=>x.id===po.dataset.postpone);if(t){const from=t.date,to=addDays(from>=today()?from:today(),1);if(!t.originalDate)t.originalDate=from;t.postponeHistory=t.postponeHistory||[];t.postponeHistory.push({from,to,at:today()});t.date=to;t.postpones=(t.postpones||0)+1;save();render();if(t.postpones===3)toast('Перенесено на завтра. Уже третий раз — возможно, этой задаче нужен интервал или другой день');else toast('Перенесено на завтра; исходная дата сохранена в истории')}return}
  const zo=e.target.closest('[data-zoneok]');if(zo){const k=today();data.zone=data.zone||[];if(!data.zone.includes(k))data.zone.push(k);save();renderZone();toast('Зона сделана — засчитано');return}
+ const wprev=e.target.closest('#workWeekPrev');if(wprev){workWeekOffset=(workWeekOffset||0)-1;renderSchedule();return}
+ const wnext=e.target.closest('#workWeekNext');if(wnext){workWeekOffset=(workWeekOffset||0)+1;renderSchedule();return}
+ const wtoday=e.target.closest('#workWeekToday');if(wtoday){workWeekOffset=0;renderSchedule();return}
+ const oneoff=e.target.closest('#addOneOff');if(oneoff){const date=prompt('Дата занятия (ГГГГ-ММ-ДД):',today());if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const time=prompt('Время занятия (например 17:30):','17:00');if(!time||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time))return;const name=prompt('Имя ученика:');if(!name||!name.trim())return;const st=data.students.find(x=>x.name.toLowerCase()===name.trim().toLowerCase());addWorkRecord({studentId:st?st.id:'',name:name.trim(),date,time,minutes:60},'scheduled',{oneOff:true});workWeekOffset=Math.round((new Date(weekStartOf(date)+'T12:00:00')-new Date(weekStartOf(today())+'T12:00:00'))/604800000);save();render();return}
+ const wd=e.target.closest('[data-work-done]');if(wd){handleWorkEvent('done',wd.dataset.workDone);return}
+ const wcx=e.target.closest('[data-work-cancel]');if(wcx){handleWorkEvent('cancel',wcx.dataset.workCancel);return}
+ const wmv=e.target.closest('[data-work-move]');if(wmv){handleWorkEvent('move',wmv.dataset.workMove);return}
+ const wrs=e.target.closest('[data-work-restore]');if(wrs){handleWorkEvent('restore',wrs.dataset.workRestore);return}
  const we=e.target.closest('[data-wgevent]');if(we){
   const date=we.dataset.wgdate,time=we.dataset.wgtime,kind=we.dataset.wgkind,key=we.dataset.wgkey;
   if(we.classList.contains('wgc-cancelled')){toast('Занятие уже отменено. Причина сохранена в журнале.');return}
@@ -789,7 +979,9 @@ const hide=e.target.closest('[data-hide-plan]');if(hide){const t=data.tasks.find
  const act=e.target.closest('[data-act]');if(act&&act.dataset.act==='addHabit'){const v=$('#habitInput').value.trim();if(v){data.habits.push({id:'h'+Date.now().toString(36),name:v});save();renderHabits()}return}
  const pre=e.target.closest('[data-preset]');if(pre){addTask(pre.dataset.preset,'Дом',today(),'','daily',false);return}
  if(e.target.dataset.sday&&e.target.dataset.dayn!==undefined){const st=data.students.find(x=>x.id===e.target.dataset.sday);if(st){const di=+e.target.dataset.dayn;st.slots=st.slots||{};const cur=Array.isArray(st.days)?st.days.slice():(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);const j=cur.indexOf(di);if(j>=0){cur.splice(j,1);delete st.slots[di]}else{const tv=prompt('Постоянное время занятия по '+DAYS[di]+' (например 17:00). Пустое поле отменит выбор дня.',(st.slots&&st.slots[di])||st.slot||'');if(tv===null)return;cur.push(di);cur.sort((a,b)=>a-b);const mm=/(\d{1,2}:\d{2})/.exec(tv);st.slots[di]=mm?mm[1]:(st.slots[di]||'')}st.days=cur;st.day=cur.length?String(cur[0]):'';save();render()}return}
- const sdel=e.target.closest('[data-sdel]');if(sdel){if(confirm('Удалить ученика?')){data.students=data.students.filter(s=>s.id!==sdel.dataset.sdel);save();render()}return}
+ const sarchive=e.target.closest('[data-sarchive]');if(sarchive){const st=data.students.find(s=>s.id===sarchive.dataset.sarchive);if(st&&confirm('Переместить '+st.name+' в архив? История занятий сохранится, постоянные занятия исчезнут из расписания.')){st.archived=true;save();render()}return}
+ const srestore=e.target.closest('[data-srestore]');if(srestore){const st=data.students.find(s=>s.id===srestore.dataset.srestore);if(st){st.archived=false;save();render();toast('Ученик возвращён в расписание')}return}
+ const sperma=e.target.closest('[data-spermadelete]');if(sperma){const st=data.students.find(s=>s.id===sperma.dataset.spermadelete);if(st&&confirm('Удалить карточку '+st.name+' навсегда? История уроков останется в статистике как записи без карточки ученика.')){data.lessons.forEach(l=>{if(l.studentId===st.id){l.name=l.name||st.name;l.studentId=''}});data.students=data.students.filter(s=>s.id!==st.id);save();render()}return}
  const ldel=e.target.closest('[data-ldel]');if(ldel){data.lessons=data.lessons.filter(l=>l.id!==ldel.dataset.ldel);save();render();return}
  const wdel=e.target.closest('[data-wdel]');if(wdel){data.workouts=data.workouts.filter(w=>w.id!==wdel.dataset.wdel);save();render();return}
  const ssdel=e.target.closest('[data-ssdel]');if(ssdel){data.sessions=data.sessions.filter(s=>s.id!==ssdel.dataset.ssdel);save();render();return}
@@ -799,6 +991,9 @@ const hide=e.target.closest('[data-hide-plan]');if(hide){const t=data.tasks.find
 });
 $('#laundryDate').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){laundrySelected=e.target.value;renderLaundry()}};
 $('#studentsTable').addEventListener('change',e=>{
+ const nameBox=e.target.closest('[data-student-name]'),gradeBox=e.target.closest('[data-student-grade]');
+ if(nameBox||gradeBox){const st=data.students.find(x=>x.id===(nameBox?nameBox.dataset.studentName:gradeBox.dataset.studentGrade));if(st){if(nameBox&&nameBox.value.trim())st.name=nameBox.value.trim();if(gradeBox)st.grade=gradeBox.value.trim();save();renderWork();renderSchedule()}return}
+
  const dayBox=e.target.closest('[data-student-day]');
  if(dayBox){const st=data.students.find(x=>x.id===dayBox.dataset.studentDay);if(!st)return;const di=+dayBox.dataset.dayIndex;st.days=Array.isArray(st.days)?st.days:[];st.slots=st.slots||{};
   if(dayBox.checked){if(!st.days.includes(di))st.days.push(di);st.days.sort((a,b)=>a-b);if(!st.slots[di])st.slots[di]=st.slot||'17:00'}else{st.days=st.days.filter(x=>x!==di);delete st.slots[di]}
@@ -844,9 +1039,9 @@ $('#journalPhotoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;cons
 function renderJournalPhotos(){const x=data.days[selected];const box=$('#journalPhotos');const ps=x&&x.photos?x.photos:[];box.innerHTML=ps.length?ps.map((u,i)=>`<div class="journal-photo-item" style="width:150px;display:flex;flex-direction:column;gap:5px"><span class="pchip" style="position:relative"><img src="${u}" data-pdel="${i}" alt="Фото дня"><button class="pdel" data-pdel="${i}" title="Удалить">×</button></span><input data-phcaption="${i}" value="${esc((x.photoCaptions||[])[i]||'')}" placeholder="Подпись к фото" style="font-size:14px;padding:7px"></div>`).join(''):'<span class="tiny muted">Фото появится здесь — по кнопке 📷</span>'}
 $('#journalPhotos').onclick=e=>{const b=e.target.closest('[data-pdel]');if(!b)return;if(confirm('Удалить это фото?')){const x=getDay(selected,true);x.photos.splice(+b.dataset.pdel,1);if(x.photoCaptions)x.photoCaptions.splice(+b.dataset.pdel,1);save();renderJournalPhotos()}};
 $('#journalPhotos').oninput=e=>{const f=e.target.closest('[data-phcaption]');if(!f)return;const x=getDay(selected,true);x.photoCaptions=x.photoCaptions||[];x.photoCaptions[+f.dataset.phcaption]=f.value;save()};
-$('#refreshWorkWeek').onclick=()=>{renderSchedule();toast('Сетка обновлена по постоянному расписанию')};
-$('#addStudent').onclick=()=>{const n=$('#studentName').value.trim();if(!n){toast('Укажи имя ученика');return}data.students.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,days:[],slots:{}});$('#studentName').value='';save();render();toast('Ученик добавлен. Теперь отметь дни и время занятий')};
-$('#addLesson').onclick=()=>{const min=+$('#lessonMin').value||0;data.lessons.push({id:Date.now().toString(36),studentId:$('#lessonStudent').value,date:$('#lessonDate').value||today(),minutes:min,note:$('#lessonNote').value.trim()});$('#lessonNote').value='';$('#lessonMin').value='';save();render();toast('Занятие записано')};
+if($('#refreshWorkWeek'))$('#refreshWorkWeek').onclick=()=>{renderSchedule();toast('Расписание обновлено')};
+$('#addStudent').onclick=()=>{const n=$('#studentName').value.trim();if(!n){toast('Укажи имя ученика');return}data.students.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,grade:'',days:[],slots:{}});$('#studentName').value='';save();render();toast('Ученик добавлен. Теперь отметь дни и время занятий')};
+$('#addLesson').onclick=()=>{const min=+$('#lessonMin').value||0;data.lessons.push({id:Date.now().toString(36),studentId:$('#lessonStudent').value,date:$('#lessonDate').value||today(),minutes:min,note:$('#lessonNote').value.trim(),status:'done'});$('#lessonNote').value='';$('#lessonMin').value='';save();render();toast('Занятие записано')};
 $('#addWo').onclick=()=>{const min=+$('#woMin').value||30;data.workouts.push({id:Date.now().toString(36),date:selected,type:$('#woType').value,minutes:min});$('#woMin').value='';save();render();toast('Тренировка записана')};
 $('#addBook').onclick=()=>{const t=$('#bookTitle').value.trim();if(!t)return;data.books.push({id:Date.now().toString(36),title:t,status:'wish',progress:0});$('#bookTitle').value='';save();render();toast('Книга на полке')};
 $('#addSession').onclick=()=>{const w=$('#sessionWhat').value.trim();if(!w)return;data.sessions.push({id:Date.now().toString(36),date:selected,what:w,minutes:+$('#sessionMin').value||0});$('#sessionWhat').value='';$('#sessionMin').value='';save();render();toast('Сессия записана')};
@@ -886,12 +1081,25 @@ function persistCoreStrict(){
  localStorage.setItem(KEY,serialized);
  if(localStorage.getItem(KEY)!==serialized)throw Error('Основные данные не удалось проверить после записи');
 }
+function readBackupModule(apiName,storageKey,label){
+ // API модулей может быть ещё не опубликован к моменту экспорта (например, при локальном открытии HTML на Android).
+ // В таком случае читаем те же исходные хранилища, не создавая пустые данные и не меняя их.
+ let value;
+ const api=window[apiName];
+ if(api&&typeof api.exportData==='function') value=api.exportData();
+ else {
+  const raw=localStorage.getItem(storageKey);
+  if(raw===null) throw Error('Не найдены сохранённые данные раздела '+label);
+  try{value=JSON.parse(raw)}catch(e){throw Error('Не удалось прочитать сохранённые данные раздела '+label)}
+ }
+ if(!value||typeof value!=='object'||Array.isArray(value)) throw Error('Данные раздела '+label+' имеют некорректный формат');
+ return JSON.parse(JSON.stringify(value));
+}
 $('#backup').onclick=()=>{
  try{
-  // Не называем копию полной, если хотя бы один дополнительный раздел не экспортировался.
-  if(typeof window.MYLO_V9?.exportData!=='function'||typeof window.MYLO_V10?.exportData!=='function')
-   throw Error('Не загружены модули Дома или Меню');
-  const home=window.MYLO_V9.exportData(),menu=window.MYLO_V10.exportData();
+  // Сначала пробуем штатный экспорт, затем безопасное чтение того же localStorage-хранилища.
+  const home=readBackupModule('MYLO_V9','my-life-os-forest-v9','Дом');
+  const menu=readBackupModule('MYLO_V10','my-life-os-forest-v10','Меню');
   if(!home||typeof home!=='object'||Array.isArray(home)||!menu||typeof menu!=='object'||Array.isArray(menu))
    throw Error('Один из разделов вернул пустые или некорректные данные');
   const core=JSON.parse(JSON.stringify(data));
@@ -1007,41 +1215,6 @@ function scheduleWeek(){
   data.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'Занятие с '+s.name,category:'Работа',date:k,time,repeat:'',priority:'',done:false,postpones:0});n++})});
  save();render();toast(n?'Расставлено занятий: '+n:'Все занятия этой недели уже в плане')}
 function slotMin(t){const p=/(\d{1,2}):(\d{2})/.exec(t);return p?(+p[1])*60+(+p[2]):-1}
-function renderSchedule(){
- const ws=weekStartOf(today());
- const days=[0,1,2,3,4,5,6].map(i=>addDays(ws,i));
- const events=[];
- // Recurring lessons are rendered directly from each student's permanent weekly settings.
- data.students.forEach(st=>{
-  const ds=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
-  ds.forEach(di=>{
-   const time=(st.slots&&st.slots[di])||(st.slot&&ds.length===1?st.slot:'');
-   if(!time||slotMin(time)<0||di<0||di>6)return;
-   const date=days[di];
-   const cancel=data.lessons.find(l=>l.cancelled&&l.studentId===st.id&&l.date===date&&(l.time||'')===time);
-   events.push({kind:'student',studentId:st.id,name:st.name,date,time,minutes:60,cancelled:!!cancel,cancelReason:cancel&&cancel.cancelReason||''});
-  });
- });
- // Keep manually added work tasks visible, without duplicating recurring student slots.
- data.tasks.filter(t=>t.time&&slotMin(t.time)>=0&&days.includes(t.date)&&t.category==='Работа'&&!/^Занятие с\s/.test(t.name||'')).forEach(t=>events.push({kind:'task',taskId:t.id,name:t.name,date:t.date,time:t.time,cancelled:!!t.cancelled,cancelReason:t.cancelReason||''}));
- // Legacy generated lesson tasks are shown only when no matching student event exists.
- data.tasks.filter(t=>t.time&&slotMin(t.time)>=0&&days.includes(t.date)&&/^Занятие с\s/.test(t.name||'')).forEach(t=>{
-  const nm=t.name.replace(/^Занятие с\s/,'');
-  if(!events.some(e=>e.date===t.date&&e.time===t.time&&e.name===nm))events.push({kind:'legacy',taskId:t.id,name:nm,date:t.date,time:t.time,cancelled:!!t.cancelled,cancelReason:t.cancelReason||''});
- });
- let html='<div class="wgr"><div class="wgtime"></div>'+days.map((k,i)=>'<div class="wghcell'+(k===today()?' wgnow':'')+'">'+DAYS[i]+'<small>'+(+k.slice(8))+'</small></div>').join('')+'</div>';
- const slots=[];for(let h=9;h<=20;h++){slots.push(h+':00');slots.push(h+':30')}
- slots.forEach(slot=>{
-  const sm=slotMin(slot);
-  html+='<div class="wgr"><div class="wgtime">'+slot+'</div>'+days.map((k,i)=>{
-   const row=events.filter(t=>t.date===k&&Math.floor(slotMin(t.time)/30)===Math.floor(sm/30));
-   const e=row[0];const conf=row.length>1;
-   if(e){const cls='wgc wgev'+(e.cancelled?' wgc-cancelled':'')+(conf?' wgconf':'');return '<div class="'+cls+'" data-wgevent="1" data-wgkind="'+e.kind+'" data-wgkey="'+esc(e.studentId||e.taskId||'')+'" data-wgdate="'+e.date+'" data-wgtime="'+esc(e.time)+'" title="'+esc(e.name+' · '+e.time+(e.cancelReason?' · '+e.cancelReason:''))+'"><span class="wgname">'+esc(e.name)+'</span><small>'+(e.cancelled?'Отменено':esc(e.time))+'</small></div>'}
-   return '<div class="wgc" data-wgslot="'+slot+'" data-wgday="'+i+'" title="Свободно: добавить разовое занятие"></div>'
-  }).join('')+'</div>'
- });
- $('#weekGrid').innerHTML=html;
-}
 function renderZone(){
  const ws=weekStartOf(today());
  const z=(data.zone||[]).filter(k=>k>=ws&&k<=addDays(ws,6));
@@ -1684,4 +1857,34 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 </script>
 
+<style id="release46-work-student-management">
+.students-management>summary,.students-archive>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;font-weight:700;color:#713b42}
+.students-management>summary{font-size:18px}
+.students-archive{margin-top:14px;border-top:1px solid #c9b99f;padding-top:8px}
+.students-archive>summary{font-size:15px;color:#45483f}
+.student-archive-btn,.student-delete-btn{font:700 13px Arial,sans-serif;padding:7px 10px;border:1px solid #b99a72;border-radius:9px;background:#efe4d0;color:#302d2a}
+.student-delete-btn{border-color:#9c6262;color:#713b42}
+.student-archive-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #d8cbb7;color:#302d2a}
+.student-archive-row>div:first-child{display:flex;flex-direction:column;gap:3px}
+.student-archive-row span{font:12px Arial,sans-serif;color:#55584f}
+.student-archive-actions{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:520px){.student-archive-row{align-items:flex-start}.student-archive-actions{width:100%}.student-archive-actions button{flex:1}}
+</style>
+<style id="release46-monthly-comparison">
+.work-month-legend,.work-month-main{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;gap:8px;align-items:center}
+.work-month-legend{padding:8px 4px;color:#68675e;font:12px Arial,sans-serif;border-bottom:1px solid #c9b99f}
+.work-month-legend span:nth-child(n+2),.work-month-main>strong:nth-child(2),.work-month-delta{text-align:right}
+.work-month-compare{padding:11px 4px;border-bottom:1px solid #c9b99f;color:#383a32}
+.work-month-main{font:700 15px Arial,sans-serif}
+.work-month-main>strong:first-child{text-transform:capitalize}
+.work-month-delta.positive{color:#496d50}
+.work-month-delta.negative{color:#8a4c4c}
+.work-month-delta.neutral{color:#77776f}
+.work-month-students{margin-top:7px}
+.work-month-students>summary{cursor:pointer;color:#713b42;font:600 13px Arial,sans-serif;padding:5px 0}
+.work-month-student-list{padding:2px 0 0 8px}
+.work-month-student{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:1px solid rgba(185,154,114,.35);font:14px Arial,sans-serif}
+.work-month-note{font:12px Arial,sans-serif;color:#68675e;line-height:1.45;margin:10px 2px 0}
+@media(max-width:420px){.work-month-legend,.work-month-main{grid-template-columns:minmax(0,1fr) 62px 62px;gap:5px}.work-month-main{font-size:14px}}
+</style>
 </body></html>
