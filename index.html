@@ -343,6 +343,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 .work-event-actions{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
 .work-event-actions button{font:600 12px Arial,sans-serif;padding:6px 8px;min-height:34px}
 .work-event.cancelled{opacity:.72;background:#eee3df}
+.work-event.moved{opacity:.78;background:#f1eee4;border-color:#c9ae79}
 .work-event.done{border-color:#7f9b82;background:#edf3e9}
 .work-empty{font:14px Arial,sans-serif;color:#686b62;padding:8px 2px}
 .work-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -475,7 +476,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <section id="menu" class="section"><div class="hero"><div class="eyebrow">MENU & SHOPPING</div><h2>Меню и покупки</h2><p>Меню недели, банк блюд и список покупок — отдельно от «Дома», чтобы не листать до конца вкладки.</p></div><div class="grid"></div></section>
 
 <div class="modal-back" id="editModal"><div class="modal"><h3>Изменить задачу</h3><label class="tiny">Название</label><input id="eName"><label class="tiny">Раздел</label><select id="eCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select><div class="grid" style="margin:0"><div class="card third" style="padding:0"><label class="tiny">Дата</label><input type="date" id="eDate"></div><div class="card third" style="padding:0"><label class="tiny">Время</label><input type="time" id="eTime"></div><div class="card third" style="padding:0"><label class="tiny">Повтор</label><select id="eRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option></select></div></div><label class="muted" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ePrio" style="width:16px;height:16px">Важная задача</label><div class="between"><button class="primary" id="eSave">Сохранить</button><button class="subtle-btn" id="eCancel">Отмена</button></div></div></div>
-<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.16 · HOUSE RENDER GUARD</div></main><div class="toast" id="toast"></div>
+<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.21 · SOUP ROTATION + COOKING HISTORY + MOVE FIX</div></main><div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -716,7 +717,7 @@ function workEventsForWeek(){
  const normName=v=>String(v||'').trim().toLocaleLowerCase('ru').replace(/\s+/g,' ');
  const studentFor=l=>data.students.find(s=>l.studentId&&s.id===l.studentId)||data.students.find(s=>!s.archived&&normName(s.name)===normName(l.name));
  const sameStudent=(e,st,name)=>!!(st&&e.studentId===st.id)||(!e.studentId&&normName(e.name)===normName(name||st&&st.name));
- const lessonStatus=l=>l.status==='cancelled'||l.cancelled||/^отмена/i.test(String(l.note||''))?'cancelled':l.status==='done'||!l.status?'done':'scheduled';
+ const lessonStatus=l=>l.status==='moved'?'moved':l.status==='cancelled'||l.cancelled||/^отмена/i.test(String(l.note||''))?'cancelled':l.status==='done'||!l.status?'done':'scheduled';
  const taskStatus=t=>t.cancelled?'cancelled':t.done?'done':'scheduled';
  // Effective schedule history: on Thursdays Sonya and Seda exchanged 15:00/16:00
  // starting 2026-12-24. Keep the current student editor unchanged; reconstruct
@@ -748,12 +749,11 @@ function workEventsForWeek(){
    const task=[...data.tasks].reverse().find(t=>t.date===date&&(t.time||'')===time&&t.category==='Работа'&&normName(String(t.name||'').replace(/^Занятие с\s*/,''))===normName(st.name));
    const source=lesson||task;
    const status=lesson?lessonStatus(lesson):task?taskStatus(task):'scheduled';
-   if(status==='moved')return;
-   events.push({id:lesson&&lesson.id||task&&task.id||'r-'+st.id+'-'+date+'-'+time,lessonId:lesson&&lesson.id||'',taskId:task&&task.id||'',kind:lesson?'lesson':task?'legacy':'student',studentId:st.id,name:st.name,grade:st.grade||'',date,time,minutes:source&&(+source.minutes||60)||60,status,cancelReason:(lesson&&lesson.cancelReason)||(lesson&&/^отмена/i.test(String(lesson.note||''))?String(lesson.note||'').replace(/^отмена\s*/i,''):'')||(task&&task.cancelReason)||''});
+   events.push({id:lesson&&lesson.id||task&&task.id||'r-'+st.id+'-'+date+'-'+time,lessonId:lesson&&lesson.id||'',taskId:task&&task.id||'',kind:lesson?'lesson':task?'legacy':'student',studentId:st.id,name:st.name,grade:st.grade||'',date,time,minutes:source&&(+source.minutes||60)||60,status,cancelReason:(lesson&&lesson.cancelReason)||(lesson&&/^отмена/i.test(String(lesson.note||''))?String(lesson.note||'').replace(/^отмена\s*/i,''):'')||(task&&task.cancelReason)||'',movedToDate:lesson&&lesson.movedToDate||'',movedToTime:lesson&&lesson.movedToTime||''});
   });
  });
  // Merge precise historical lessons. Untimed legacy entries are handled separately below.
- data.lessons.filter(l=>days.includes(l.date)&&l.status!=='moved'&&String(l.time||'').trim()).forEach(l=>{
+ data.lessons.filter(l=>days.includes(l.date)&&String(l.time||'').trim()).forEach(l=>{
   const st=studentFor(l),name=st?st.name:(l.name||'Ученик'),status=lessonStatus(l);
   // Ignore stale legacy lesson times when a regular slot exists on that weekday.
   if(st&&!l.oneOff&&!l.originalDate){
@@ -773,8 +773,8 @@ function workEventsForWeek(){
    existing.lessonId=l.id||existing.lessonId;
    existing.kind='lesson';
    existing.id=l.id||existing.id;
-  }else if(status==='done'||status==='cancelled'){
-   events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:st&&st.id||l.studentId||'',name,grade:st&&st.grade||'',date:l.date,time:String(l.time).trim(),minutes:+l.minutes||60,status,cancelReason:l.cancelReason||String(l.note||'').replace(/^отмена\s*/i,'')||''});
+  }else if(status==='done'||status==='cancelled'||status==='moved'||l.oneOff||l.originalDate){
+   events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:st&&st.id||l.studentId||'',name,grade:st&&st.grade||'',date:l.date,time:String(l.time).trim(),minutes:+l.minutes||60,status,cancelReason:l.cancelReason||String(l.note||'').replace(/^отмена\s*/i,'')||'',movedToDate:l.movedToDate||'',movedToTime:l.movedToTime||''});
   }
  });
  // Untimed legacy lesson records must never create a second card when a precise record/slot exists.
@@ -849,7 +849,7 @@ function renderSchedule(){
  renderWeekApproval(ws);
  $('#weekRange').textContent=dateLabel(ws)+' — '+dateLabel(we);
  const byDay=days.map((date,i)=>({date,i,items:events.filter(e=>e.date===date)}));
- $('#weekGrid').innerHTML=byDay.map(d=>`<section class="work-day"><div class="work-day-head"><span>${DAYS[d.i]} · ${dateLabel(d.date)}</span><span>${d.items.length} ${d.items.length===1?'занятие':'занятий'}</span></div><div class="work-day-events">${d.items.length?d.items.map(e=>`<div class="work-event ${e.status==='done'?'done':''} ${e.status==='cancelled'?'cancelled':''}"><div class="work-event-time">${esc(e.time)}</div><div><div class="work-event-name">${esc(e.name)}</div><div class="work-event-sub">${esc(e.grade||'')} ${e.minutes?'· '+e.minutes+' мин':''} · ${e.status==='done'?'Проведено':e.status==='cancelled'?'Отменено': 'Запланировано'}${e.cancelReason?' · '+esc(e.cancelReason):''}</div></div><div class="work-event-actions">${e.status==='scheduled'?`<button data-work-done="${esc(e.id)}">✓ Проведено</button><button data-work-cancel="${esc(e.id)}">Отменить</button><button data-work-move="${esc(e.id)}">Перенести</button>`:e.status==='cancelled'?`<button data-work-restore="${esc(e.id)}">Вернуть</button>`:e.status==='done'?`<button data-work-unmark="${esc(e.id)}">Снять отметку</button><button data-work-cancel="${esc(e.id)}">Отменить</button>`:''}</div></div>`).join(''):'<div class="work-empty">Занятий нет</div>'}</div></section>`).join('');
+ $('#weekGrid').innerHTML=byDay.map(d=>`<section class="work-day"><div class="work-day-head"><span>${DAYS[d.i]} · ${dateLabel(d.date)}</span><span>${d.items.length} ${d.items.length===1?'занятие':'занятий'}</span></div><div class="work-day-events">${d.items.length?d.items.map(e=>`<div class="work-event ${e.status==='done'?'done':''} ${e.status==='cancelled'?'cancelled':''} ${e.status==='moved'?'moved':''}"><div class="work-event-time">${esc(e.time)}</div><div><div class="work-event-name">${esc(e.name)}</div><div class="work-event-sub">${esc(e.grade||'')} ${e.minutes?'· '+e.minutes+' мин':''} · ${e.status==='done'?'Проведено':e.status==='cancelled'?'Отменено':e.status==='moved'?'Перенесено':'Запланировано'}${e.status==='moved'&&e.movedToDate?' · новое время: '+dateLabel(e.movedToDate)+' '+esc(e.movedToTime||''):''}${e.cancelReason?' · '+esc(e.cancelReason):''}</div></div><div class="work-event-actions">${e.status==='scheduled'?`<button data-work-done="${esc(e.id)}">✓ Проведено</button><button data-work-cancel="${esc(e.id)}">Отменить</button><button data-work-move="${esc(e.id)}">Перенести</button>`:e.status==='cancelled'?`<button data-work-restore="${esc(e.id)}">Вернуть</button>`:e.status==='done'?`<button data-work-unmark="${esc(e.id)}">Снять отметку</button><button data-work-cancel="${esc(e.id)}">Отменить</button>`:''}</div></div>`).join(''):'<div class="work-empty">Занятий нет</div>'}</div></section>`).join('');
  const done=events.filter(e=>e.status==='done'),cancel=events.filter(e=>e.status==='cancelled');
  $('#weekHours').textContent=done.length+' проведено · '+cancel.length+' отменено';
  const counts=new Map();done.forEach(e=>counts.set(e.name,(counts.get(e.name)||0)+1));
@@ -924,9 +924,12 @@ function handleWorkEvent(action,id){
  }else if(action==='move'){
   const date=prompt('Новая дата (ГГГГ-ММ-ДД):',e.date);if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
   const time=prompt('Новое время (например 17:30):',e.time==='—'?'17:00':e.time);if(!time||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time))return;
-  if(existing)existing.status='moved';
+  const reason=prompt('Причина переноса (можно оставить пустой):','Перенос занятия');if(reason===null)return;
+  if(existing){existing.status='moved';existing.cancelled=false;existing.movedToDate=date;existing.movedToTime=time;existing.cancelReason=reason.trim();existing.movedAt=today()}
+  else if(e.kind==='student')addWorkRecord(e,'moved',{movedToDate:date,movedToTime:time,cancelReason:reason.trim(),movedAt:today()});
   if(e.kind==='task'||e.kind==='legacy'){const t=data.tasks.find(x=>x.id===e.taskId);if(t){t.originalDate=t.originalDate||t.date;t.history=t.history||[];t.history.push({type:'rescheduled',from:t.date,to:date,fromTime:t.time,toTime:time,at:today()});t.date=date;t.time=time}}
   addWorkRecord({...e,date,time},'scheduled',{originalDate:e.date,originalTime:e.time,oneOff:true});
+  workWeekOffset=Math.round((new Date(weekStartOf(date)+'T12:00:00')-new Date(weekStartOf(today())+'T12:00:00'))/604800000);
   toast('Занятие перенесено; постоянное расписание не изменено');
  }
  save();render();
@@ -1786,7 +1789,14 @@ const CATS=[['soup','Суп'],['second','Второе'],['garnish','Гарнир
 const DURDEF={soup:2,second:2,garnish:2,salad:1,baking:3};
 const HIST0={'Куриный суп':2,'Рассольник':2,'Борщ':1,'Фасолевый суп':1,'Харчо':1,'Солянка':1,'Зелёный суп':1,'Гороховый суп':1,'Чанахи':0,'Отбивные':2,'По-флотски':1,'Плов':1,'По-французски':1,'Грудка запечёная':1,'Печенка':1,'Фунчоза':1,'Минтай жареный':1,'Пирог с курицей':1,'Пицца':1,'Блинчики с мясом':1,'Хачапури':1,'Кекс банановый':2,'Грассини':1,'Слойки с корицей':1,'Творожная запеканка':1,'Ушки':0,'Макароны':9,'Гречка':3,'Рис':2};
 const PERM0=['Молоко','Яйца','Хлеб','Лук','Картошка','Морковь','Масло','Соль','Мука','Чай','Сметана'];
-let v10;try{v10=Object.assign({seeded:false,history:{},plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}},JSON.parse(localStorage.getItem(KEY10)||'{}'))}catch(e){v10={seeded:false,history:{},plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}}}
+let v10;try{v10=Object.assign({seeded:false,history:{},cookingHistory:[],plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}},JSON.parse(localStorage.getItem(KEY10)||'{}'))}catch(e){v10={seeded:false,history:{},cookingHistory:[],plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}}}
+if(!Array.isArray(v10.cookingHistory))v10.cookingHistory=[];
+if(!v10.cookingHistorySeeded){
+ const prior=[['2026-12-21','second','Бедра по-мексикански'],['2026-12-21','garnish','Рис'],['2026-12-22','soup','Рассольник'],['2026-12-23','second','По-флотски'],['2026-12-25','soup','Суп с фрикадельками'],['2026-12-25','baking','Вишнёвый пирог'],['2026-12-26','second','Плов']];
+ prior.forEach((r,i)=>{if(!v10.cookingHistory.some(x=>x.date===r[0]&&x.category===r[1]&&x.dish===r[2]))v10.cookingHistory.push({id:'prior-202612-'+(i+1),date:r[0],category:r[1],dish:r[2],garnishFor:r[1]==='garnish'?'Бедра по-мексикански':undefined})});
+ v10.cookingHistorySeeded=true;
+}
+
 if(!v10.seeded){v10.history=Object.assign({},HIST0,v10.history||{});if(!v10.shop.perm.length)v10.shop.perm=PERM0.slice();v10.seeded=true}
 function save10(){try{localStorage.setItem(KEY10,JSON.stringify(v10))}catch(e){}}
 const st=document.createElement('style');st.textContent=[
@@ -1822,22 +1832,35 @@ function getBank(cat){return BANK[cat].concat((v10.extra&&v10.extra[cat])||[])}
 const MONTHS_R=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function weekLabel(wk){const a=addDays(wk,0),b=addDays(wk,6);const pa=a.split('-'),pb=b.split('-');const ma=+pa[1],mb=+pb[1];
  return ma===mb?(+pa[2])+'–'+(+pb[2])+' '+MONTHS_R[ma-1]:(+pa[2])+' '+MONTHS_R[ma-1]+' – '+(+pb[2])+' '+MONTHS_R[mb-1]}
-function pickDishes(cat,n){const arr=getBank(cat).slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=arr[i];arr[i]=arr[j];arr[j]=t}return arr.slice(0,n)}
+function cookingRecords(){return Array.isArray(v10.cookingHistory)?v10.cookingHistory:[]}
+function lastCooked(name){const rows=cookingRecords().filter(x=>x.dish===name&&x.date).sort((a,b)=>b.date.localeCompare(a.date));return rows[0]?.date||''}
+function cookScore(dish){const last=lastCooked(dish.n);if(!last)return 100;const days=Math.max(0,Math.floor((new Date(today()+'T12:00:00')-new Date(last+'T12:00:00'))/86400000));return Math.min(100,days)}
+function pickDishes(cat,n,exclude=[]){const arr=getBank(cat).filter(x=>!exclude.includes(x.n));if(!arr.length)return [];return arr.map(x=>({x,score:cookScore(x)+Math.random()*18})).sort((a,b)=>b.score-a.score).slice(0,n).map(z=>z.x)}
+// Keep the two pickle-based soups and the two legume soups apart within one week.
+// A pair from the same restricted group is avoided whenever another soup exists.
+function soupGroup(dish){const n=String(dish&&dish.n||dish||'').toLocaleLowerCase('ru');if(/солянк|рассольник/.test(n))return 'pickle';if(/фасолев|горохов/.test(n))return 'legume';return 'other'}
+function pickSoupPair(){const bank=getBank('soup');if(!bank.length)return [];const ranked=bank.map(x=>({x,score:cookScore(x)+Math.random()*18})).sort((a,b)=>b.score-a.score);const first=ranked[0].x;const group=soupGroup(first);let candidates=ranked.filter(z=>z.x.n!==first.n&&!(group!=='other'&&soupGroup(z.x)===group));if(!candidates.length)candidates=ranked.filter(z=>z.x.n!==first.n);return [first,...(candidates.length?[candidates[0].x]:[])];}
+function cookingKey(date,cat,dish){return date+'|'+cat+'|'+dish}
+function isCooked(date,cat,dish){return cookingRecords().some(x=>x.date===date&&x.category===cat&&x.dish===dish)}
+function markCooked(wk,dayIndex,cat){const pl=v10.plans[wk];if(!pl)return;const cell=pl.days[dayIndex]&&pl.days[dayIndex][cat];if(!cell||cell.from!==dayIndex)return;const date=addDays(wk,dayIndex);if(isCooked(date,cat,cell.dish))return;const rec={id:'cook-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),date,category:cat,dish:cell.dish};if(cat==='garnish'){const main=pl.days[dayIndex].second;if(main&&main.from===dayIndex)rec.garnishFor=main.dish}else if(cat==='second'){const garnish=pl.days[dayIndex].garnish;if(garnish&&garnish.from===dayIndex)rec.garnish='';}v10.cookingHistory.push(rec);save10();v10RenderAll();toast('Приготовление записано: '+cell.dish)}
+function ingredientTag(name){const n=String(name||'').toLocaleLowerCase('ru');return {cucumber:/огурц/.test(n),legume:/фасол|горох|чечевиц|нут/.test(n),soup:/суп|борщ|рассольник|харчо|солянк|чанахи/.test(n)}}
 function place(days,cat,dish,start){let cur=start;for(let i=0;i<dish.d&&cur<7;i++,cur++){if(!days[cur][cat])days[cur][cat]={dish:dish.n,from:start}}}
 function genWeek(wk){
  const days=Array.from({length:7},()=>({}));
- const soups=pickDishes('soup',2);
+ const soups=pickSoupPair();
  place(days,'soup',soups[0],0);
  place(days,'soup',soups[1],3+Math.floor(Math.random()*3));
  const nS=3+(Math.random()<0.5?1:0);
  const secs=pickDishes('second',nS);
  const starts=nS===4?[0,2,4,6]:[0,2,4];
- secs.forEach((d,i)=>{place(days,'second',d,starts[i]);place(days,'garnish',pickDishes('garnish',1)[0],starts[i])});
+ secs.forEach((d,i)=>{place(days,'second',d,starts[i]);const preferred=d.n==='Бедра по-мексикански'?'Рис':'';const g=preferred?getBank('garnish').find(x=>x.n===preferred):pickDishes('garnish',1)[0];place(days,'garnish',g||pickDishes('garnish',1)[0],starts[i])});
  const nSal=1+(Math.random()<0.5?1:0);
- pickDishes('salad',nSal).forEach((d,i)=>place(days,'salad',d,1+i*3));
+ const saladPool=pickDishes('salad',Math.max(nSal,1));
+ const selectedSalads=[];
+ if(nSal>1){const bank=getBank('salad');const first=saladPool[0]||bank[0];selectedSalads.push(first);const tag=ingredientTag(first.n);const alternatives=bank.filter(x=>x.n!==first.n&&!((tag.cucumber&&ingredientTag(x.n).cucumber)||(tag.legume&&ingredientTag(x.n).legume)));const second=(alternatives.length?alternatives:bank.filter(x=>x.n!==first.n)).slice().sort((a,b)=>cookScore(b)-cookScore(a))[0];if(second)selectedSalads.push(second)}else if(saladPool[0])selectedSalads.push(saladPool[0]);
+ selectedSalads.forEach((d,i)=>place(days,'salad',d,1+i*3));
  place(days,'baking',pickDishes('baking',1)[0],4+Math.floor(Math.random()*2));
  v10.plans[wk]={days:days};
- days.forEach(r=>Object.values(r).forEach(s=>{v10.history[s.dish]=(v10.history[s.dish]||0)+1}));
  save10();
 }
 function replaceRun(days,di,cat,nd){
@@ -1862,12 +1885,13 @@ function v10RenderMenu(){
    if(!cell){tds+='<td class="v10e" data-v10pick="'+cat+'|'+i+'" title="Поставить блюдо">·</td>'}
    else{
     const fresh=cell.from===i;
-    const badge=fresh?'<span class="v10cook">варим</span>':'<span class="v10l">день '+(i-cell.from+1)+'</span>';
-    tds+='<td data-v10cell="'+cat+'|'+i+'" title="Заменить блюдо">'+esc(cell.dish)+' '+badge+'<span class="tbtn v10x" data-v10clear="'+cat+'|'+i+'" title="Убрать">×</span></td>';
+    const cooked=fresh&&isCooked(date,cat,cell.dish);const badge=fresh?'<span class="v10cook">Готовим</span>':'<span class="v10l">день '+(i-cell.from+1)+'</span>';
+    const cookBtn=fresh?(cooked?'<span class="v10l">✓ приготовлено</span>':'<button type="button" class="subtle-btn" style="font-size:10px;padding:3px 5px;margin-top:4px" data-v10cook="'+cat+'|'+i+'">Приготовлено</button>'):'';
+    tds+='<td data-v10cell="'+cat+'|'+i+'" title="Заменить блюдо">'+esc(cell.dish)+' '+badge+cookBtn+'<span class="tbtn v10x" data-v10clear="'+cat+'|'+i+'" title="Убрать">×</span></td>';
    }});
   rows+='<tr class="'+(isToday?'v10today':'')+'"><td class="v10day">'+DAYS[i]+'<small>'+(+date.slice(8))+'.'+date.slice(5,7)+'</small></td>'+tds+'</tr>';
  }
- const stats=Object.keys(v10.history).length?Object.entries(v10.history).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>esc(x[0])+' · '+x[1]).join(' · '):'';
+ const factStats=Object.entries(cookingRecords().reduce((a,x)=>(a[x.dish]=(a[x.dish]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).slice(0,12);const stats=factStats.map(x=>esc(x[0])+' · '+x[1]).join(' · ');
  const ti=view===cur?( (new Date().getDay()+6)%7 ):-1;
  let cookLine='';
  if(view===cur&&p&&ti>=0){const parts=[];
@@ -1879,7 +1903,7 @@ function v10RenderMenu(){
   +'<div class="addrow" style="margin-top:10px"><button class="primary" data-v10gen>Собрать неделю</button><button class="subtle-btn" data-v10cleanpast>Очистить прошедшие</button><button class="subtle-btn" data-v10wipe>Очистить неделю</button></div>'
   +(cookLine?'<p class="muted" style="font-size:12px;margin:8px 0 0">🍳 Сегодня на кухне: '+cookLine+'</p>':'')
   +'<p class="muted" style="font-size:12px;margin:6px 0 0">Нажми на блюдо или на точку — откроется выбор блюд той же категории (внизу пункт «Убрать блюдо») · долгое нажатие на блюдо — тоже убирает · × — убрать сразу.</p>'
-  +(stats?'<p class="v10stats" style="margin:10px 0 0"><b>Как часто готовим:</b> '+stats+'</p>':'')
+  +(stats?'<p class="v10stats" style="margin:10px 0 0"><b>Фактически готовили:</b> '+stats+'</p>':'')
   +'<div class="addrow" style="margin-top:10px;flex-wrap:wrap"><input id="v10DishName" placeholder="Новое блюдо в банк…" style="flex:1;min-width:130px"><select id="v10DishCat" style="max-width:112px;flex:0 0 auto">'+CATS.map(CC=>'<option value="'+CC[0]+'">'+CC[1]+'</option>').join('')+'</select><button class="primary" data-v10dishadd>В банк</button></div>';
 }
 function v10RenderShop(){
@@ -1897,7 +1921,7 @@ function v10ClearRun(cat,di,wk){
  const cell=pl.days[di][cat];if(!cell)return;const stv=cell.from;
  if(stv===di){for(let i=stv;i<7;i++){if(pl.days[i][cat]&&pl.days[i][cat].dish===cell.dish&&pl.days[i][cat].from===stv)delete pl.days[i][cat]}}
  else{delete pl.days[di][cat]}
- save10();render();
+ save10();v10RenderAll();
 }
 function closePicker10(){const w=document.getElementById('v10PickWrap');if(w)w.remove()}
 function v10OpenPicker(cat,di,wk,has){
@@ -1914,15 +1938,16 @@ function v10OpenPicker(cat,di,wk,has){
  wrap.addEventListener('click',function(e){if(e.target===wrap)closePicker10()});
 }
 function v10RenderAll(){v10RenderMenu();v10RenderShop()}
-document.body.addEventListener('click',function(e){
+document.addEventListener('click',function(e){
  let el;
- if(el=e.target.closest('[data-v10gen]')){genWeek(v10.view||mondayOf(0));render();toast('Меню на неделю собрано — можно править по вкусу');return}
- if(el=e.target.closest('[data-v10wipe]')){const w=v10.view||mondayOf(0);if(v10.plans[w]){delete v10.plans[w];save10();render()}return}
+ if(el=e.target.closest('[data-v10gen]')){genWeek(v10.view||mondayOf(0));v10RenderAll();toast('Меню на неделю собрано — можно править по вкусу');return}
+ if(el=e.target.closest('[data-v10wipe]')){const w=v10.view||mondayOf(0);if(v10.plans[w]){delete v10.plans[w];save10();v10RenderAll()}return}
+ if(el=e.target.closest('[data-v10cook]')){e.preventDefault();e.stopPropagation();const pr=el.dataset.v10cook.split('|');markCooked(v10.view||mondayOf(0),+pr[1],pr[0]);return}
  if(el=e.target.closest('[data-v10sel]')){closePicker10();const p=el.dataset.v10sel.split('|');const n=p[0],cat=p[1],di=+p[2],wk=p[3];const pl=v10.plans[wk];if(!pl)return;
   const d=getBank(cat).find(x=>x.n===n);if(!d)return;
   const cell=pl.days[di][cat];
   if(cell){replaceRun(pl.days,di,cat,d)}else{pl.days[di][cat]={dish:d.n,from:di}}
-  v10.history[d.n]=(v10.history[d.n]||0)+1;save10();render();return}
+  save10();v10RenderAll();return}
  if(el=e.target.closest('[data-v10rm]')){closePicker10();const p=el.dataset.v10rm.split('|');v10ClearRun(p[0],+p[1],p[2]);return}
  if(el=e.target.closest('[data-v10cleanpast]')){const w=v10.view||mondayOf(0);const pl=v10.plans[w];if(!pl){toast('На этой неделе меню не собрано');return}
   const cur=mondayOf(0);let from=0,to=0;
@@ -1930,10 +1955,10 @@ document.body.addEventListener('click',function(e){
   else if(w===cur){to=(new Date().getDay()+6)%7}
   else{toast('Будущая неделя и так пуста 🙂');return}
   let n=0;for(let i=from;i<to;i++){CATS.forEach(CC=>{if(pl.days[i][CC[0]]){delete pl.days[i][CC[0]];n++}})}
-  save10();render();toast(n?('Убрано ячеек: '+n):'Прошедшие дни уже пусты');return}
- if(el=e.target.closest('[data-v10prev]')){const w=v10.view||mondayOf(0);v10.view=addDays(w,-7);save10();render();return}
- if(el=e.target.closest('[data-v10next]')){const w=v10.view||mondayOf(0);v10.view=addDays(w,7);save10();render();return}
- if(el=e.target.closest('[data-v10pick]')){const pr=el.dataset.v10pick.split('|');const cat=pr[0],di=+pr[1];const w=v10.view||mondayOf(0);const pl=v10.plans[w];if(!pl){toast('Сначала нажми «Собрать неделю»');return}
+  save10();v10RenderAll();toast(n?('Убрано ячеек: '+n):'Прошедшие дни уже пусты');return}
+ if(el=e.target.closest('[data-v10prev]')){const w=v10.view||mondayOf(0);v10.view=addDays(w,-7);save10();v10RenderAll();return}
+ if(el=e.target.closest('[data-v10next]')){const w=v10.view||mondayOf(0);v10.view=addDays(w,7);save10();v10RenderAll();return}
+ if(el=e.target.closest('[data-v10pick]')){const pr=el.dataset.v10pick.split('|');const cat=pr[0],di=+pr[1];const w=v10.view||mondayOf(0);let pl=v10.plans[w];if(!pl){pl={days:Array.from({length:7},()=>({}))};v10.plans[w]=pl;save10()}
   v10OpenPicker(cat,di,w,false);return}
  if(el=e.target.closest('[data-v10cell]')){if(lpFired){lpFired=false;return}const pr=el.dataset.v10cell.split('|');const cat=pr[0],di=+pr[1];const w=v10.view||mondayOf(0);const pl=v10.plans[w];if(!pl)return;
   v10OpenPicker(cat,di,w,true);return}
@@ -1941,25 +1966,25 @@ document.body.addEventListener('click',function(e){
   const cell=pl.days[di][cat];if(!cell)return;const stv=cell.from;
   if(cell.from===di){for(let i=stv;i<7;i++){if(pl.days[i][cat]&&pl.days[i][cat].dish===cell.dish&&pl.days[i][cat].from===stv)delete pl.days[i][cat]}}
   else{delete pl.days[di][cat]}
-  save10();render();return}
+  save10();v10RenderAll();return}
  if(el=e.target.closest('[data-v10dishadd]')){const ni=document.getElementById('v10DishName'),ci=document.getElementById('v10DishCat');const n=ni?ni.value.trim():'';const cat=ci?ci.value:'second';
-  if(n){if(!v10.extra[cat])v10.extra[cat]=[];if(!getBank(cat).some(x=>x.n===n)){v10.extra[cat].push({n:n,d:DURDEF[cat]});save10();render();toast('«'+n+'» — в банке блюд')}else toast('Такое блюдо уже есть в банке')}return}
+  if(n){if(!v10.extra[cat])v10.extra[cat]=[];if(!getBank(cat).some(x=>x.n===n)){v10.extra[cat].push({n:n,d:DURDEF[cat]});save10();v10RenderAll();toast('«'+n+'» — в банке блюд')}else toast('Такое блюдо уже есть в банке')}return}
  if(el=e.target.closest('[data-v10buyadd]')){const bi=document.getElementById('v10BuyName');const n=bi?bi.value.trim():'';
-  if(n){if(!v10.shop.perm.includes(n)&&!v10.shop.items.includes(n)){v10.shop.items.push(n);save10();render()}else{v10.done[n]=false;save10();render()}}return}
- if(el=e.target.closest('[data-v10buydel]')){v10.shop.items=v10.shop.items.filter(x=>x!==el.dataset.v10buydel);save10();render();return}
- if(el=e.target.closest('[data-v10buyreset]')){v10.done={};save10();render();return}
+  if(n){if(!v10.shop.perm.includes(n)&&!v10.shop.items.includes(n)){v10.shop.items.push(n);save10();v10RenderAll()}else{v10.done[n]=false;save10();v10RenderAll()}}return}
+ if(el=e.target.closest('[data-v10buydel]')){v10.shop.items=v10.shop.items.filter(x=>x!==el.dataset.v10buydel);save10();v10RenderAll();return}
+ if(el=e.target.closest('[data-v10buyreset]')){v10.done={};save10();v10RenderAll();return}
 });
 let lpTimer=null,lpFired=false;
-document.body.addEventListener('pointerdown',function(e){
+document.addEventListener('pointerdown',function(e){
  const c=e.target.closest('[data-v10cell]');if(!c)return;lpFired=false;
  lpTimer=setTimeout(function(){lpTimer=null;lpFired=true;
   if(navigator.vibrate)navigator.vibrate(30);
   const p=c.dataset.v10cell.split('|');v10ClearRun(p[0],+p[1],v10.view||mondayOf(0))},550);
 });
 ['pointerup','pointercancel','pointerleave','pointermove'].forEach(function(ev){
- document.body.addEventListener(ev,function(){if(lpTimer){clearTimeout(lpTimer);lpTimer=null}});
+ document.addEventListener(ev,function(){if(lpTimer){clearTimeout(lpTimer);lpTimer=null}});
 });
-document.body.addEventListener('change',function(e){
+document.addEventListener('change',function(e){
  const c=e.target.closest('[data-v10buy]');if(!c)return;
  if(c.checked)v10.done[c.dataset.v10buy]=true;else delete v10.done[c.dataset.v10buy];
  save10();v10RenderShop();
@@ -1970,7 +1995,7 @@ render=function(){_render10();v10RenderAll()};
 window.MYLO_V10={
   exportData:()=>JSON.parse(JSON.stringify(v10)),
   renderUI:()=>v10RenderAll(),
-  importData:(x,renderUI=true)=>{if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Некорректные данные меню');const next=Object.assign({seeded:false,history:{},plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}},x),serialized=JSON.stringify(next);localStorage.setItem(KEY10,serialized);if(localStorage.getItem(KEY10)!==serialized)throw Error('Не удалось проверить запись раздела Меню');v10=next;if(renderUI)v10RenderAll()}
+  importData:(x,renderUI=true)=>{if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Некорректные данные меню');const next=Object.assign({seeded:false,history:{},cookingHistory:[],plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}},x),serialized=JSON.stringify(next);localStorage.setItem(KEY10,serialized);if(localStorage.getItem(KEY10)!==serialized)throw Error('Не удалось проверить запись раздела Меню');v10=next;if(renderUI)v10RenderAll()}
 };
 })();
 </script>
