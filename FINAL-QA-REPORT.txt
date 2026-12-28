@@ -1,28 +1,15 @@
-MY LIFE OS 3.0 — Release 46.6.13
-Final static QA report
-Date: 2026-12-28
+Release 46.6.16 — QA report
 
-SCOPE
-This is a static/package-level audit of the accepted 46.6.13 test build. It does not replace the user's successful functional check of the schedule editor or a full Android/tablet acceptance pass.
+PASS: all inline JavaScript blocks pass Node.js syntax checking.
+PASS: renderHouse() checks optional #housePresets and #houseRhythm nodes.
+PASS: v9RenderAll() no longer calls missing legacy functions unconditionally.
+PASS: Chromium mobile-viewport interaction test — Menu opens; previous/next
+      week navigation updates both displayed week label and stored v10.view.
+PASS: no JavaScript page errors or console errors in that interaction test.
+PASS: release stamp identifies TEST RELEASE 46.6.16.
+PASS: sw.js exists and uses release-specific cache identifier.
+PASS: archive integrity verified; contains index, manifest, icons, sw.js and images.
 
-PASSED
-1. All 5 inline JavaScript blocks pass Node.js syntax parsing.
-2. HTML parser found 203 IDs and no duplicate IDs.
-3. All local HTML asset references resolve in the package folder.
-4. No external JavaScript files are required by the HTML.
-5. ZIP integrity test passed; all 10 archive entries are readable.
-6. The packaged index.html exactly matches the audited index.html.
-7. PWA manifest is present; 192x192 and 512x512 PNG icons are present.
-8. All four Twin Peaks images are present.
-9. Full backup JSON parses successfully; backupVersion 4; integrity.complete=true; sections core/home/menu all present.
-10. Backup checksum independently recalculated with the app's FNV-1a JSON algorithm: 1502c95f — MATCH.
-11. Backup data contains 12 students and 28 lesson records; home and menu stores are present.
-12. Existing three-store backup structure is preserved; no fourth store was introduced by the schedule editor.
-
-NOT CLAIMED / STILL REQUIRES DEVICE CHECK
-- Automated headless Chromium smoke test did not complete in this environment (browser process timed out).
-- Android Chrome and tablet visual/responsive behavior have not been independently re-tested by this audit.
-- Real import/export round-trip in the user's installed PWA was not repeated here.
-
-RELEASE STATUS
-Release 46.6.13 remains a test build. Do not publish over the user's working version without explicit approval.
+LIMITATION: Android/PWA installation and real-device touch behavior have not been
+physically tested. No GitHub deployment performed. No localStorage data or backup
+was modified by build/test process.

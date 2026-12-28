@@ -1,24 +1,29 @@
-MY LIFE OS 3.0 — Release 46.6.13 Schedule Approval Test
+MY LIFE OS 3.0 — Release 46.6.16 (test)
 
-Based on the 46.6.12 test package; Twin Peaks assets and PWA structure retained.
+Purpose: repair the shared render() chain that prevented menu navigation from
+redrawing immediately after changing the displayed week.
 
-Schedule editor:
-- Weekly schedule preview with explicit “Утвердить неделю” action.
-- Regular schedule slots appear in the weekly calendar after approval; historical lesson records remain visible.
-- Approved-week markers are stored in the existing core data object; no new localStorage store.
-- Confirmed January 2027 permanent schedule is effective from 2027-01-01. December history is not rewritten.
-- Individual lesson actions remain available after approval (done/cancel/move/restore).
+Root cause confirmed in Release 46.6.15:
+- v9RenderAll() called v9RenderChart(), v9RenderCalendar(), and v9RenderGifts().
+- None of those functions exists in this build.
+- The first missing call threw ReferenceError before the later v10 menu renderer
+  could run. The week value was saved, but the menu DOM stayed on the old week.
 
-Final static QA:
-- All 5 inline JavaScript blocks pass Node.js syntax parsing.
-- 203 HTML IDs; no duplicates.
-- All local asset references resolve; no external JavaScript files required.
-- ZIP integrity passed; packaged HTML matches the audited HTML exactly.
-- PWA manifest, 192/512 icons and all four Twin Peaks images are present.
-- Full backup v4 contains core/home/menu, complete=true; checksum independently verified (1502c95f).
+Changes:
+- v9RenderAll() now invokes only available render functions and safely skips
+  optional legacy renderers that are not present in this release.
+- Preserves the guarded renderHouse() fix from 46.6.15.
+- Preserves the menu-on-entry refresh behavior from 46.6.14.
+- Updates the visible test release stamp and service-worker cache identifier.
 
-Not yet verified by this audit:
-- Android Chrome/tablet visual pass, automated headless browser smoke test, and a fresh import/export round-trip in the installed PWA.
+Data keys, data schema, menu plans, shopping lists, history, schedule, and backup
+format are unchanged. No live GitHub deployment was performed.
 
-TEST BUILD ONLY — do not publish over the working version without explicit approval.
-See FINAL-QA-REPORT.txt for the detailed checklist.
+Automated browser check (Chromium, mobile viewport):
+- Open Menu: PASS
+- Previous week: label and stored view both change immediately — PASS
+- Next week: label and stored view both change immediately — PASS
+- No JavaScript page errors or console errors during these actions — PASS
+
+Still required: user's real Android/PWA test. The browser test is not a substitute
+for testing the installed app on the phone.

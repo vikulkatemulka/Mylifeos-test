@@ -475,7 +475,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <section id="menu" class="section"><div class="hero"><div class="eyebrow">MENU & SHOPPING</div><h2>Меню и покупки</h2><p>Меню недели, банк блюд и список покупок — отдельно от «Дома», чтобы не листать до конца вкладки.</p></div><div class="grid"></div></section>
 
 <div class="modal-back" id="editModal"><div class="modal"><h3>Изменить задачу</h3><label class="tiny">Название</label><input id="eName"><label class="tiny">Раздел</label><select id="eCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select><div class="grid" style="margin:0"><div class="card third" style="padding:0"><label class="tiny">Дата</label><input type="date" id="eDate"></div><div class="card third" style="padding:0"><label class="tiny">Время</label><input type="time" id="eTime"></div><div class="card third" style="padding:0"><label class="tiny">Повтор</label><select id="eRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option></select></div></div><label class="muted" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ePrio" style="width:16px;height:16px">Важная задача</label><div class="between"><button class="primary" id="eSave">Сохранить</button><button class="subtle-btn" id="eCancel">Отмена</button></div></div></div>
-<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.13 · WEEK APPROVAL</div></main><div class="toast" id="toast"></div>
+<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.16 · HOUSE RENDER GUARD</div></main><div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -934,8 +934,12 @@ function handleWorkEvent(action,id){
 function renderHouse(){
  const t0=today();
  const presets=['Полить цветы','Стирка','Влажная уборка','Поменять постельное','Кошачьи дела','Готовка на завтра','Разобрать одну полку','Вынести мусор'];
- $('#housePresets').innerHTML=presets.map(p=>`<button class="chip" data-preset="${esc(p)}">${esc(p)}</button>`).join('');
- $('#houseRhythm').innerHTML=data.tasks.filter(t=>t.repeat&&t.category==='Дом').map(t=>`<div class="rhythmrow"><span>${isDone(t,t0)?'✓ ':'○ '}${esc(t.name)}</span><span class="muted">${t.repeat==='daily'?'каждый день':intervalOf(t)?'каждые '+intervalOf(t)+' дн.':'каждую неделю'}</span></div>`).join('')||'<div class="empty">Добавьте повторяющиеся дела во вкладке «Планирование».</div>'
+ // These legacy home widgets are optional: some release layouts no longer contain them.
+ // Never let an absent optional node abort the shared render() chain.
+ const presetsRoot=$('#housePresets');
+ if(presetsRoot)presetsRoot.innerHTML=presets.map(p=>`<button class="chip" data-preset="${esc(p)}">${esc(p)}</button>`).join('');
+ const rhythmRoot=$('#houseRhythm');
+ if(rhythmRoot)rhythmRoot.innerHTML=data.tasks.filter(t=>t.repeat&&t.category==='Дом').map(t=>`<div class="rhythmrow"><span>${isDone(t,t0)?'✓ ':'○ '}${esc(t.name)}</span><span class="muted">${t.repeat==='daily'?'каждый день':intervalOf(t)?'каждые '+intervalOf(t)+' дн.':'каждую неделю'}</span></div>`).join('')||'<div class="empty">Добавьте повторяющиеся дела во вкладке «Планирование».</div>';
 }
 function workoutCategory(w){
  const v=String(w.category||w.type||'').toLowerCase().trim();
@@ -1068,6 +1072,10 @@ function openPage(page){
  const target=$('[data-page="'+page+'"]');
  $$('.nav button').forEach(x=>x.classList.toggle('active',x===target));
  $$('.section').forEach(x=>x.classList.toggle('active',x===section));
+ // Menu data is stored separately; refresh its visible cards after the section becomes active.
+ if(page==='menu' && window.MYLO_V10 && typeof window.MYLO_V10.renderUI==='function'){
+  requestAnimationFrame(()=>{try{window.MYLO_V10.renderUI()}catch(err){console.error('MY LIFE OS: menu refresh failed',err)}});
+ }
  window.scrollTo({top:0,behavior:'smooth'});
  return true;
 }
@@ -1645,7 +1653,7 @@ function v9RenderDailyRoutines(){
  const chudo=showChudo?'<section class="v9-chudo"><div class="between"><h4>ЧУДо · час уборки дома</h4><span class="tiny">ПЯТНИЦА / СУББОТА</span></div><p class="muted" style="font-size:12px;margin:0 0 8px">Можно разделить на несколько коротких заходов. Не обязательно закрывать весь список.</p>'+V9_CHUDO.map(it=>'<label class="task v9-routine-row"><input type="checkbox" data-chudo="'+it.id+'" '+(chudoLog[it.id]?'checked':'')+'><span class="taskname">'+esc(it.name)+'</span></label>').join('')+'</section>':'';
  root.innerHTML=zone+groups+chudo;
 }
-function v9RenderAll(){v9RenderOverdue();v9RenderHouse();v9RenderHomeCycles();v9RenderHomeSummary();v9RenderDailyRoutines();v9RenderChart();v9RenderCalendar();v9RenderGifts()}
+function v9RenderAll(){[v9RenderOverdue,v9RenderHouse,v9RenderHomeCycles,v9RenderHomeSummary,v9RenderDailyRoutines].forEach(fn=>{if(typeof fn==='function')fn()});if(typeof v9RenderChart==='function')v9RenderChart();if(typeof v9RenderCalendar==='function')v9RenderCalendar();if(typeof v9RenderGifts==='function')v9RenderGifts()}
 const _render=render;
 render=function(){_render();v9RenderAll();renderLaundry()};
 const _rl=renderLaundry;
@@ -1961,6 +1969,7 @@ const _render10=render;
 render=function(){_render10();v10RenderAll()};
 window.MYLO_V10={
   exportData:()=>JSON.parse(JSON.stringify(v10)),
+  renderUI:()=>v10RenderAll(),
   importData:(x,renderUI=true)=>{if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Некорректные данные меню');const next=Object.assign({seeded:false,history:{},plans:{},view:'',done:{},shop:{perm:[],items:[]},extra:{}},x),serialized=JSON.stringify(next);localStorage.setItem(KEY10,serialized);if(localStorage.getItem(KEY10)!==serialized)throw Error('Не удалось проверить запись раздела Меню');v10=next;if(renderUI)v10RenderAll()}
 };
 })();
