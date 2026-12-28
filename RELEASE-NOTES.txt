@@ -1,23 +1,24 @@
-MY LIFE OS 3.0 — Twin Peaks Edition
-RELEASE 46.6.1 · BACKUP FIX TEST BUILD
+MY LIFE OS 3.0 — Release 46.6.13 Schedule Approval Test
 
-Основа:
-- Полная PWA-структура Release45: manifest, иконки, изображения Twin Peaks.
-- index.html и логика недельной/месячной статистики из проверенной пользователем Release46.5.
-- service worker с отдельным идентификатором кэша release46-6-1.
+Based on the 46.6.12 test package; Twin Peaks assets and PWA structure retained.
 
-Сохранение данных:
-- Не менялись ключи localStorage и адаптеры трёх хранилищ.
-- Не выполняется очистка данных или миграция.
-- Полная резервная копия: экспорт сначала использует штатные API модулей, а если API не опубликован — читает те же сохранённые записи localStorage (my-life-os-forest-v9 и my-life-os-forest-v10). Пустые или отсутствующие хранилища не подменяются шаблонами; в таком случае экспорт останавливается с точным сообщением. Формат копии остаётся backupVersion 4 с core, home, menu и контрольной суммой.
+Schedule editor:
+- Weekly schedule preview with explicit “Утвердить неделю” action.
+- Regular schedule slots appear in the weekly calendar after approval; historical lesson records remain visible.
+- Approved-week markers are stored in the existing core data object; no new localStorage store.
+- Confirmed January 2027 permanent schedule is effective from 2027-01-01. December history is not rewritten.
+- Individual lesson actions remain available after approval (done/cancel/move/restore).
 
-Проверки:
-- Все inline JavaScript-блоки проходят node --check.
-- Добавлен безопасный fallback для экспорта Дома и Меню из исходных localStorage-хранилищ без изменения данных и ключей.
-- В HTML присутствуют ссылки на manifest.json и icon-192.png.
-- В архив включены icon-192.png, icon-512.png, manifest.json и все 4 изображения tp-images/.
-- Месячная статистика занятий раскрывается под блоком «Итоги недели» через «Итоги по месяцам и сравнение».
-- Месячные итоги учитывают проведённые занятия и показывают разбивку по ученикам и изменение к предыдущему месяцу.
+Final static QA:
+- All 5 inline JavaScript blocks pass Node.js syntax parsing.
+- 203 HTML IDs; no duplicates.
+- All local asset references resolve; no external JavaScript files required.
+- ZIP integrity passed; packaged HTML matches the audited HTML exactly.
+- PWA manifest, 192/512 icons and all four Twin Peaks images are present.
+- Full backup v4 contains core/home/menu, complete=true; checksum independently verified (1502c95f).
 
-Статус:
-- Тестовая сборка. Не публиковать поверх основной версии без отдельного подтверждения.
+Not yet verified by this audit:
+- Android Chrome/tablet visual pass, automated headless browser smoke test, and a fresh import/export round-trip in the installed PWA.
+
+TEST BUILD ONLY — do not publish over the working version without explicit approval.
+See FINAL-QA-REPORT.txt for the detailed checklist.

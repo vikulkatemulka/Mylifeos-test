@@ -375,10 +375,33 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 @media(max-width:760px){#v9Zones .zone-cycle-row{align-items:flex-start!important}#v9Zones .zone-cycle-row small{font-size:15px!important}#v9Zones .zone-cycle-row .zone-week-tag{font-size:12px!important}#home .card.full>.grid .card.third p.muted{font-size:16px!important}}
 </style>
 
-</head>
+
+<style id="release46-6-2-monthly-contrast-fix">
+/* Keep the month-comparison disclosure readable on parchment cards. */
+.card .work-month-details,.card .work-month-details summary{color:#303a32!important}
+.card .work-month-details summary{font-size:16px!important;font-weight:700!important;opacity:1!important}
+.card #workMonthSummary{color:#303a32!important}
+.card #workMonthSummary *{color:#45483f!important}
+.card #workMonthSummary strong{color:#713b42!important}
+</style>
+
+<style id="release46-6-9-work-nav">
+/* Keep the frequently used Work entry at the front of the horizontally scrollable top navigation. */
+.nav button[data-page="work"]{border-color:#d5b68b!important;background:#713b42!important;color:#fff8ec!important}
+.nav button[data-page="work"].active{background:#e9dec8!important;color:#302d2a!important;border-color:#713b42!important}
+</style>
+<style id="week-approval-editor">
+.week-approval-panel{margin:10px 0 14px;padding:13px;border:1px solid #b99a72;border-radius:13px;background:#f5eddf;color:#302d2a}
+.week-approval-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.week-approval-head>div{display:flex;flex-direction:column;gap:3px}.week-approval-head strong{font-size:16px;color:#25382e}.week-approval-head span{font-size:13px;line-height:1.4;color:#45483f}
+.week-approval-head button{min-height:42px;font-size:14px}.week-approval-head button:disabled{opacity:.7;cursor:default}
+.week-preview-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px;margin-top:10px}
+.week-preview-list>div{display:grid;grid-template-columns:76px 52px 1fr;gap:7px;align-items:center;padding:7px 8px;border-radius:8px;background:#fffaf1;font-size:13px;color:#302d2a}
+.week-preview-list strong{color:#713b42}.week-preview-list p{margin:0;color:#45483f}
+</style></head>
 <body class="winter"><main class="shell">
 <header class="topbar"><div class="brand"><div class="mark">✦</div><div><h1>MY LIFE OS</h1><small>YOUR LIFE · YOUR RHYTHM · FOREST EDITION</small></div></div><div class="topright"><select class="season-select" id="season"><option value="auto">✧ Сезон: автоматически</option><option value="spring">Весна</option><option value="summer">Лето</option><option value="autumn">Осень</option><option value="winter">Зима</option></select><button id="notifyBtn">🔔 Напоминания</button><button id="backup">↧ Резервная копия</button><button id="restore">↥ Загрузить копию</button><input id="file" type="file" accept="application/json" hidden></div></header>
-<nav class="nav"><button class="active" data-page="home">✦ Главная<span class="nbadge" data-badge="home" hidden></span></button><button data-page="plan">▦ План<span class="nbadge" data-badge="plan" hidden></span></button><button data-page="journal">▤ Дневник</button><button data-page="house">♧ Дом<span class="nbadge" data-badge="Дом" hidden></span></button><button data-page="menu">☕ Меню</button><button data-page="more">✧ Моё</button></nav>
+<nav class="nav"><button class="active" data-page="home">✦ Главная<span class="nbadge" data-badge="home" hidden></span></button><button data-page="work">▣ Работа</button><button data-page="plan">▦ План<span class="nbadge" data-badge="plan" hidden></span></button><button data-page="journal">▤ Дневник</button><button data-page="house">♧ Дом<span class="nbadge" data-badge="Дом" hidden></span></button><button data-page="menu">☕ Меню</button><button data-page="more">✧ Моё</button></nav>
 <section id="home" class="section active"><div class="hero"><div class="eyebrow" id="seasonEyebrow">WINTER IN THE FOREST</div><h2 id="greeting">Твой лесной уголок.</h2><p>Здесь собирается твой день — работа, забота о себе, дом и маленькие шаги к важному.</p><div class="hero-bottom"><div class="date-tools"><input type="date" id="date"><button id="today">Сегодня</button></div><div class="season-note" id="seasonText">Тихий зимний лес · можно двигаться в своём ритме</div><button type="button" class="hero-photo-btn" id="heroPhotoOpen">✧ Выбрать заставку</button></div></div>
 <div class="card home-customize" id="homeCustomize"><div class="between"><div><h3>Настроить главную</h3><p class="muted" style="margin:3px 0 0">Скрывай необязательные блоки, когда они не нужны.</p></div><button type="button" id="customizeToggle">Настроить</button></div><div id="customizeBody" hidden><div class="tiny" style="margin:12px 0 6px">БЛОКИ ГЛАВНОЙ</div><div id="homeBlockOptions" class="home-block-options"></div></div></div>
 <div class="card photo-panel" id="photoPanel"><div class="between"><h3>Заставки Twin Peaks</h3><button type="button" id="photoClose">Закрыть</button></div><p class="muted">Выбери атмосферу или загрузи собственную фотографию. Выбор сохраняется на этом устройстве.</p><div class="photo-presets" id="photoPresets">
@@ -409,7 +432,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <article class="card full"><h3>Добавить задачу</h3><div class="grid" style="margin:0"><div class="card third"><label class="tiny">Название</label><input id="taskName" placeholder="Например, полить цветы"></div><div class="card third"><label class="tiny">Раздел</label><select id="taskCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select></div><div class="card third"><label class="tiny">Дата</label><input id="taskDate" type="date"></div></div><div class="grid" style="margin:10px 0 0"><div class="card third"><label class="tiny">Время (необязательно)</label><input id="taskTime" type="time"></div><div class="card third"><label class="tiny">Повтор</label><select id="taskRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option></select></div><div class="card third"><label class="tiny">Приоритет</label><label class="muted" style="display:flex;gap:8px;align-items:center;padding:12px 0"><input type="checkbox" id="taskPrio" style="width:16px;height:16px">Важная задача</label></div></div><button class="primary" id="addTask">＋ Добавить задачу</button></article>
 <article class="card full"><div class="between"><h3>Задачи</h3><span class="tiny" id="planDateLabel"></span></div><div class="chips" id="planChips"></div><div id="allTasks"></div></article></div></section>
 <section id="work" class="section"><div class="hero"><div class="eyebrow">WORK & TUTORING</div><h2>Работа и репетиторство</h2><p>Ученики, занятия и подготовка. Каждое занятие добавляет часы в аналитику нагрузки.</p><div class="hero-bottom"><span class="season-note">План недели строится из постоянного расписания учеников.</span><button type="button" data-scroll-week>К сетке недели ↓</button></div></div><div class="grid">
-<article class="card full" id="workWeekGridCard"><div class="between"><h3>Расписание недели</h3><span class="tiny" id="weekHours"></span></div><div class="work-week-nav"><button type="button" id="workWeekPrev">← Предыдущая</button><button type="button" id="workWeekToday">Сегодня</button><button type="button" id="workWeekNext">Следующая →</button></div><div id="weekRange" class="work-week-range"></div><div class="addrow"><button type="button" class="primary" id="addOneOff">＋ Разовое занятие</button></div><div id="weekGrid" class="work-week-list"></div></article>
+<article class="card full" id="workWeekGridCard"><div class="between"><h3>Расписание недели</h3><span class="tiny" id="weekHours"></span></div><div class="work-week-nav"><button type="button" id="workWeekPrev">← Предыдущая</button><button type="button" id="workWeekToday">Сегодня</button><button type="button" id="workWeekNext">Следующая →</button></div><div id="weekRange" class="work-week-range"></div><div id="weekApprovalPanel" class="week-approval-panel"></div><div class="addrow"><button type="button" class="primary" id="addOneOff">＋ Разовое занятие</button></div><details class="work-history-details" style="margin:10px 0"><summary>Каникулы / отменить занятия за период</summary><p class="muted">Отмены будут записаны для выбранных дат. Постоянное расписание останется прежним.</p><div class="grid" style="margin:0"><div class="card third"><label class="tiny" for="holidayFrom">С даты</label><input type="date" id="holidayFrom"></div><div class="card third"><label class="tiny" for="holidayTo">По дату</label><input type="date" id="holidayTo"></div><div class="card third"><label class="tiny" for="holidayStudent">Кого отменить</label><select id="holidayStudent"><option value="all">Всех учеников</option></select></div></div><div class="addrow"><input id="holidayReason" placeholder="Причина, например каникулы"><button type="button" class="primary" id="applyHoliday">Записать отмены</button></div></details><div id="weekGrid" class="work-week-list"></div></article>
 <article class="card full"><div class="between"><h3>Итоги недели</h3><span class="tiny">Только проведённые занятия</span></div><div id="workWeekSummary"></div><details class="work-month-details"><summary>Итоги по месяцам и сравнение</summary><div id="workMonthSummary"></div></details></article>
 <article class="card full" id="studentsManagementCard"><details class="students-management"><summary><span>Ученики и постоянное расписание</span><span class="tiny" id="activeStudentCount"></span></summary><p class="muted work-help">Карточки находятся здесь, чтобы не мешать ежедневному расписанию. Открой раздел, чтобы добавить ученика или изменить его обычные дни и время. Удаление карточки отправляет ученика в архив — история занятий сохраняется.</p><div id="studentsTable"></div><div class="addrow"><input id="studentName" placeholder="Имя нового ученика…"><button class="primary" id="addStudent">＋ Добавить ученика</button></div><details class="students-archive"><summary>Архив учеников</summary><div id="studentsArchive"></div></details></details></article>
 <article class="card full"><details class="work-history-details"><summary>Добавить занятие в историю вручную</summary><div class="grid" style="margin:8px 0"><div class="card third"><label class="tiny">Ученик</label><select id="lessonStudent"></select></div><div class="card third"><label class="tiny">Дата</label><input type="date" id="lessonDate"></div><div class="card third"><label class="tiny">Минут</label><input id="lessonMin" type="number" min="1" placeholder="60"></div></div><div class="addrow"><input id="lessonNote" placeholder="Заметка (необязательно)"><button class="primary" id="addLesson">＋ Записать проведённое</button></div></details></article>
@@ -452,7 +475,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <section id="menu" class="section"><div class="hero"><div class="eyebrow">MENU & SHOPPING</div><h2>Меню и покупки</h2><p>Меню недели, банк блюд и список покупок — отдельно от «Дома», чтобы не листать до конца вкладки.</p></div><div class="grid"></div></section>
 
 <div class="modal-back" id="editModal"><div class="modal"><h3>Изменить задачу</h3><label class="tiny">Название</label><input id="eName"><label class="tiny">Раздел</label><select id="eCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select><div class="grid" style="margin:0"><div class="card third" style="padding:0"><label class="tiny">Дата</label><input type="date" id="eDate"></div><div class="card third" style="padding:0"><label class="tiny">Время</label><input type="time" id="eTime"></div><div class="card third" style="padding:0"><label class="tiny">Повтор</label><select id="eRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option></select></div></div><label class="muted" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ePrio" style="width:16px;height:16px">Важная задача</label><div class="between"><button class="primary" id="eSave">Сохранить</button><button class="subtle-btn" id="eCancel">Отмена</button></div></div></div>
-<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.1 · BACKUP FIX</div></main><div class="toast" id="toast"></div>
+<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.13 · WEEK APPROVAL</div></main><div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -463,7 +486,7 @@ const CATCOLOR={'Работа':'#a8c0a0','Дом':'#c9ae79','Здоровье':'
 const BOOKSTATES={wish:'Хочу прочитать',reading:'Читаю',done:'Прочитано'};
 const seasons={spring:['Весна в лесу','Пробуждение · свежий воздух · новые ростки'],summer:['Лето в лесу','Свет · энергия · густая зелень'],autumn:['Осень в лесу','Золотой свет · уют · время собирать плоды'],winter:['Зима в лесу','Тишина · снег · время беречь силы']};
 const defaultHabits=['Утренняя зарядка','Тренировка / активность','Питьевой режим','Чтение','Изучение математики','Уход за собой','Вечерняя рефлексия'].map((n,i)=>({id:'h'+i,name:n}));
-const base={version:3,tasks:[],days:{},season:'auto',habits:defaultHabits,students:[],lessons:[],workouts:[],books:[],sessions:[],rituals:[],beautyProducts:[],settings:{notify:false,examDate:'2027-06-01'}};
+const base={version:3,tasks:[],days:{},season:'auto',habits:defaultHabits,students:[],lessons:[],scheduleChanges:[],workouts:[],books:[],sessions:[],rituals:[],beautyProducts:[],settings:{notify:false,examDate:'2027-06-01'}};
 let data;
 try{data={...base,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(LEGACY)||'{}')}}catch(e){data={...base}}
 function migrate(){
@@ -474,14 +497,27 @@ function migrate(){
  }
  if(!Array.isArray(data.habits))data.habits=defaultHabits;
  data.tasks=(data.tasks||[]).map(t=>{const o={...t,id:t.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:t.name||'',category:SECTIONS.includes(t.category)?t.category:'Личное',date:t.date||'',time:t.time||'',priority:t.priority||'',repeat:t.repeat||'',done:!!t.done,postpones:t.postpones||0,history:Array.isArray(t.history)?t.history:[],postponeHistory:Array.isArray(t.postponeHistory)?t.postponeHistory:[]};if(!o.repeat&&+t.repeatEveryDays>=2)o.repeat='every'+Math.round(t.repeatEveryDays);return o});
- ['students','lessons','workouts','books','sessions','rituals','beautyProducts'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
+ ['students','lessons','scheduleChanges','workouts','books','sessions','rituals','beautyProducts'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
  data.students.forEach(s=>{if(!s.slots||typeof s.slots!=='object'||Array.isArray(s.slots))s.slots={};const dl=Array.isArray(s.days)?s.days:(s.day!==undefined&&s.day!==''&&s.day!==null?[+s.day]:[]);dl.forEach(di=>{if(!s.slots[di]&&s.slot){const mm=/(\d{1,2}:\d{2})/.exec(s.slot);if(mm)s.slots[di]=mm[1]}})});if(!data.tasks.some(t=>t.repeat==='m23'&&/Счётчик/.test(t.name)))data.tasks.push({id:'mmeters'+Date.now().toString(36),name:'Счётчики · передать показания до 25-го',category:'Дом',date:'2026-11-23',time:'10:00',repeat:'m23',priority:'high',done:false});data.tasks.forEach(t=>{if(t.repeat==='m25'&&/Налог НПД|Налог.*28-го/i.test(t.name)){t.repeat='m28';t.date='2026-11-28';t.category='Работа';t.time=t.time||'10:00';t.priority=t.priority||'high'}});if(!data.tasks.some(t=>t.repeat==='m28'&&/Налог/.test(t.name)))data.tasks.push({id:'mtax'+Date.now().toString(36),name:'Налог самозанятой · оплатить до 28-го',category:'Работа',date:'2026-11-28',time:'10:00',repeat:'m28',priority:'high',done:false});if(!Array.isArray(data.laundry))data.laundry=[];data.days=data.days||{};data.settings=Object.assign({notify:false,examDate:'2027-06-01'},data.settings||{});
  // Normalize legacy mood symbols to the agreed five emotions without losing the original day records.
  Object.values(data.days).forEach(d=>{if(!d)return;const map={'😞':'😔','😕':'😟','🤩':'😊'};if(map[d.mood])d.mood=map[d.mood];if(!Array.isArray(d.tags))d.tags=[];if(!Array.isArray(d.photos))d.photos=[];if(!Array.isArray(d.photoCaptions))d.photoCaptions=[]});
  if(!Array.isArray(data.settings.journalTags))data.settings.journalTags=['Спокойствие','Воодушевление','Раздражение','Тревожность','Усталость','Грусть','Одиночество','Удовлетворение','Благодарность','Вдохновение','Напряжение'];if(!Array.isArray(data.settings.journalCustomTags))data.settings.journalCustomTags=[];
 }
 migrate();
+// Confirmed January 2027 schedule is a dated change: December history stays intact.
+function applyJan2027Schedule(){
+ if(data.settings.jan2027ScheduleApplied||!data.students.length)return false;
+ const jan={
+  'Вика':{0:'17:00',1:'16:00'},'Артём':{1:'18:00',3:'18:00'},'Седа':{3:'16:00',4:'16:00'},'Даша':{0:'19:40',2:'19:40'},
+  'Соня':{0:'16:00',3:'15:00'},'Андрей':{0:'18:30',2:'18:30',5:'14:00'},'Саша':{2:'16:00'},'Маша':{2:'17:00'},
+  'Лиза':{1:'20:00'},'Максим':{1:'19:00'},'Армен':{3:'17:00',4:'17:00'}
+ };
+ Object.entries(jan).forEach(([name,slots])=>{const st=data.students.find(x=>!x.archived&&String(x.name||'').trim().toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'));if(st){for(let day=0;day<7;day++)data.scheduleChanges.push({id:'jan27-'+st.id+'-'+day,studentId:st.id,effectiveFrom:'2027-01-01',day,time:slots[day]||'',source:'confirmed-jan-2027'});}});
+ data.settings.jan2027ScheduleApplied=true;return true;
+}
+const scheduleMigrationPending=applyJan2027Schedule();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Хранилище почти полно: скачай «Резервную копию» и напиши Алисе')}};
+if(scheduleMigrationPending)save();
 // Twin Peaks home personalization: wallpaper and optional home blocks.
 (()=>{
  const $id=id=>document.getElementById(id);
@@ -638,89 +674,182 @@ function renderWork(){
  $('#studentsTable').innerHTML=activeStudents.length?activeStudents.map(st=>{
   st.slots=st.slots&&typeof st.slots==='object'?st.slots:{};
   if(!Array.isArray(st.days))st.days=st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[];
-  st.days.forEach(di=>{if(!st.slots[di]&&st.slot)st.slots[di]=st.slot});
+  const currentSchedule=scheduleAt(st,today());
   const done=data.lessons.filter(l=>l.studentId===st.id&&!l.cancelled&&(l.status==='done'||!l.status)).length;
-  return `<section class="student-editor" data-student-card="${esc(st.id)}"><div class="student-editor-head"><strong>${esc(st.name)}</strong><button type="button" class="student-archive-btn" data-sarchive="${esc(st.id)}">В архив</button></div><div class="student-meta"><input aria-label="Имя ученика" data-student-name="${esc(st.id)}" value="${esc(st.name)}" placeholder="Имя"><input aria-label="Класс" data-student-grade="${esc(st.id)}" value="${esc(st.grade||'')}" placeholder="Класс"></div><div class="tiny" style="color:#45483f;margin:4px 0 7px">${done} проведённых занятий в истории</div><div class="student-days">${dayNames.map((dn,i)=>{const on=st.days.includes(i),time=st.slots[i]||'';return `<div class="student-day"><label><input type="checkbox" data-student-day="${esc(st.id)}" data-day-index="${i}" ${on?'checked':''}><b>${dn}</b></label><input type="time" aria-label="Время ${dn}" data-student-time="${esc(st.id)}" data-day-index="${i}" value="${esc(time)}" ${on?'':'disabled'}></div>`}).join('')}</div></section>`;
+  return `<section class="student-editor" data-student-card="${esc(st.id)}"><div class="student-editor-head"><strong>${esc(st.name)}</strong><button type="button" class="student-archive-btn" data-sarchive="${esc(st.id)}">В архив</button></div><div class="student-meta"><input aria-label="Имя ученика" data-student-name="${esc(st.id)}" value="${esc(st.name)}" placeholder="Имя"><input aria-label="Класс" data-student-grade="${esc(st.id)}" value="${esc(st.grade||'')}" placeholder="Класс"></div><div class="tiny" style="color:#45483f;margin:4px 0 7px">${done} проведённых занятий в истории</div><div class="student-days">${dayNames.map((dn,i)=>{const on=currentSchedule.days.includes(i),time=currentSchedule.slots[i]||'';return `<div class="student-day"><label><input type="checkbox" data-student-day="${esc(st.id)}" data-day-index="${i}" ${on?'checked':''}><b>${dn}</b></label><input type="time" aria-label="Время ${dn}" data-student-time="${esc(st.id)}" data-day-index="${i}" value="${esc(time)}" ${on?'':'disabled'}></div>`}).join('')}</div><div class="addrow"><button type="button" data-schedule-effective="${esc(st.id)}">Изменить с выбранной даты</button></div></section>`;
  }).join(''):'<div class="empty">Активных учеников пока нет — добавьте первого.</div>';
  const archived=data.students.filter(st=>st.archived);
  $('#studentsArchive').innerHTML=archived.length?archived.map(st=>`<div class="student-archive-row"><div><strong>${esc(st.name)}</strong><span>${esc(st.grade||'Класс не указан')} · история занятий сохранена</span></div><div class="student-archive-actions"><button type="button" data-srestore="${esc(st.id)}">Вернуть</button><button type="button" class="student-delete-btn" data-spermadelete="${esc(st.id)}">Удалить навсегда</button></div></div>`).join(''):'<div class="work-empty">Архив пуст.</div>';
  $('#lessonStudent').innerHTML='<option value="">— выбрать —</option>'+data.students.filter(s=>!s.archived).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ const holidaySel=$('#holidayStudent');if(holidaySel){const keep=holidaySel.value||'all';holidaySel.innerHTML='<option value="all">Всех учеников</option>'+activeStudents.map(st=>`<option value="${esc(st.id)}">${esc(st.name)}</option>`).join('');holidaySel.value=keep}
  renderSchedule();
+}
+// January 2027 baseline: stored as effective-dated changes, so December history remains untouched.
+(function seedJanuary2027Schedule(){
+ if(data.jan2027ScheduleSeeded)return;
+ const base={
+  'Вика':{0:'17:00',1:'16:00'},'Артём':{1:'18:00',3:'18:00'},'Седа':{3:'16:00',4:'16:00'},
+  'Даша':{0:'19:40',2:'19:40'},'Соня':{0:'16:00',3:'15:00'},'Андрей':{0:'18:30',2:'18:30',5:'14:00'},
+  'Саша':{2:'16:00'},'Маша':{2:'17:00'},'Лиза':{1:'20:00'},'Максим':{1:'19:00'},'Армен':{3:'17:00',4:'17:00'}
+ };
+ data.scheduleChanges=Array.isArray(data.scheduleChanges)?data.scheduleChanges:[];
+ Object.entries(base).forEach(([name,slots])=>{
+  const st=data.students.find(x=>String(x.name||'').trim().toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'));
+  if(!st)return;
+  // Replace only the Jan-1 baseline entries for this student; preserve all later edits.
+  data.scheduleChanges=data.scheduleChanges.filter(x=>!(x.studentId===st.id&&x.effectiveFrom==='2027-01-01'));
+  for(let day=0;day<7;day++)data.scheduleChanges.push({id:'jan27-'+st.id+'-'+day,studentId:st.id,effectiveFrom:'2027-01-01',day,time:slots[day]||''});
+ });
+ data.jan2027ScheduleSeeded=true;save();
+})();
+function scheduleAt(st,date){
+ const days=Array.isArray(st.days)?st.days.slice():(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
+ const slots={...(st.slots||{})};
+ (data.scheduleChanges||[]).filter(x=>x.studentId===st.id&&x.effectiveFrom<=date).sort((a,b)=>a.effectiveFrom.localeCompare(b.effectiveFrom)).forEach(x=>{
+  const di=+x.day;if(x.time){if(!days.includes(di))days.push(di);slots[di]=x.time}else{const i=days.indexOf(di);if(i>=0)days.splice(i,1);delete slots[di]}
+ });
+ return {days:days.sort((a,b)=>a-b),slots};
 }
 function workWeekStart(){return weekStartOf(addDays(today(),(workWeekOffset||0)*7))}
 function workEventsForWeek(){
  const ws=workWeekStart(),days=Array.from({length:7},(_,i)=>addDays(ws,i)),events=[];
- data.students.forEach(st=>{
-  const ds=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
-  ds.forEach(di=>{
-   const time=(st.slots&&st.slots[di])||(st.slot&&ds.length===1?st.slot:'');
+ const normName=v=>String(v||'').trim().toLocaleLowerCase('ru').replace(/\s+/g,' ');
+ const studentFor=l=>data.students.find(s=>l.studentId&&s.id===l.studentId)||data.students.find(s=>!s.archived&&normName(s.name)===normName(l.name));
+ const sameStudent=(e,st,name)=>!!(st&&e.studentId===st.id)||(!e.studentId&&normName(e.name)===normName(name||st&&st.name));
+ const lessonStatus=l=>l.status==='cancelled'||l.cancelled||/^отмена/i.test(String(l.note||''))?'cancelled':l.status==='done'||!l.status?'done':'scheduled';
+ const taskStatus=t=>t.cancelled?'cancelled':t.done?'done':'scheduled';
+ // Effective schedule history: on Thursdays Sonya and Seda exchanged 15:00/16:00
+ // starting 2026-12-24. Keep the current student editor unchanged; reconstruct
+ // earlier dates using the former Thursday times.
+ const effectiveSlotTime=(st,weekday,date)=>{
+  const version=scheduleAt(st,date);
+  let time=(version.slots&&version.slots[weekday])||(st.slot&&version.days.length===1?st.slot:'');
+  // Preserve the known pre-2027 Thursday exchange in December history only.
+  if(date<'2027-01-01'&&weekday===3&&(st.name==='Соня'||st.name==='Седа'))time=st.name==='Соня'?'15:00':'16:00';
+  return time;
+ };
+ const slotFor=(st,date)=>{
+  const weekday=(new Date(date+'T12:00:00').getDay()+6)%7;
+  const version=scheduleAt(st,date),time=effectiveSlotTime(st,weekday,date);
+  return version.days.includes(weekday)&&time?time:'';
+ };
+ // A future/current weekly plan appears only after explicit approval. Historical records still merge below.
+ const approvedWeek=(data.approvedWeeks||[]).includes(ws);
+ // Build regular weekly slots, taking exact lesson history first and legacy task marks second.
+ if(approvedWeek)data.students.forEach(st=>{
+  const ds=scheduleAt(st,days[0]).days.slice();
+  // Re-evaluate the schedule at each date so a change can begin mid-week.
+  days.forEach(date=>{
+   const di=(new Date(date+'T12:00:00').getDay()+6)%7;
+   const version=scheduleAt(st,date);if(!version.days.includes(di))return;
+   const time=effectiveSlotTime(st,di,date);
    if(!time||slotMin(time)<0||di<0||di>6)return;
-   const date=days[di];
-   const rec=[...data.lessons].reverse().find(l=>l.studentId===st.id&&l.date===date&&(l.time||'')===time);
-   if(rec&&(rec.status==='moved'||rec.status==='cancelled'||rec.cancelled))return;
-   events.push({id:'r-'+st.id+'-'+date+'-'+time,lessonId:rec&&rec.id||'',kind:'student',studentId:st.id,name:st.name,grade:st.grade||'',date,time,minutes:60,status:rec&&(rec.status==='done'||(!rec.status&&!rec.cancelled))?'done':rec&&(rec.status==='cancelled'||rec.cancelled)?'cancelled':'scheduled',cancelReason:''});
+   const lesson=[...data.lessons].reverse().find(l=>l.date===date&&(l.time||'')===time&&((l.studentId&&l.studentId===st.id)||(!l.studentId&&normName(l.name)===normName(st.name))));
+   const task=[...data.tasks].reverse().find(t=>t.date===date&&(t.time||'')===time&&t.category==='Работа'&&normName(String(t.name||'').replace(/^Занятие с\s*/,''))===normName(st.name));
+   const source=lesson||task;
+   const status=lesson?lessonStatus(lesson):task?taskStatus(task):'scheduled';
+   if(status==='moved')return;
+   events.push({id:lesson&&lesson.id||task&&task.id||'r-'+st.id+'-'+date+'-'+time,lessonId:lesson&&lesson.id||'',taskId:task&&task.id||'',kind:lesson?'lesson':task?'legacy':'student',studentId:st.id,name:st.name,grade:st.grade||'',date,time,minutes:source&&(+source.minutes||60)||60,status,cancelReason:(lesson&&lesson.cancelReason)||(lesson&&/^отмена/i.test(String(lesson.note||''))?String(lesson.note||'').replace(/^отмена\s*/i,''):'')||(task&&task.cancelReason)||''});
   });
  });
- data.lessons.filter(l=>days.includes(l.date)&&l.status!=='moved').forEach(l=>{
-  const st=data.students.find(x=>x.id===l.studentId)||data.students.find(x=>!x.archived&&String(x.name||'').trim().toLocaleLowerCase('ru')===String(l.name||'').trim().toLocaleLowerCase('ru'));
-  // If a learner has a regular slot on this weekday, an old non-one-off
-  // record at a different time is a stale duplicate from the previous generator.
-  // Keep explicit one-off/moved lessons; do not touch stored history.
+ // Merge precise historical lessons. Untimed legacy entries are handled separately below.
+ data.lessons.filter(l=>days.includes(l.date)&&l.status!=='moved'&&String(l.time||'').trim()).forEach(l=>{
+  const st=studentFor(l),name=st?st.name:(l.name||'Ученик'),status=lessonStatus(l);
+  // Ignore stale legacy lesson times when a regular slot exists on that weekday.
   if(st&&!l.oneOff&&!l.originalDate){
-   const weekday=days.indexOf(l.date);
-   const regularDays=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
-   const regularTime=(st.slots&&st.slots[weekday])||(st.slot&&regularDays.length===1?st.slot:'');
-   if(regularDays.includes(weekday)&&regularTime&&String(l.time||'')!==String(regularTime))return;
+   const regularTime=slotFor(st,l.date);
+   if(regularTime&&String(l.time).trim()!==String(regularTime).trim())return;
   }
-  if(l.status==='cancelled'||l.cancelled||l.status==='done'||!l.status){
-   const existing=events.find(e=>e.studentId===l.studentId&&e.date===l.date&&(e.time||'')===(l.time||''));
-   if(existing){existing.status=l.status==='cancelled'||l.cancelled?'cancelled':'done';existing.cancelReason=l.cancelReason||'';existing.minutes=+l.minutes||existing.minutes}
-   else events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:l.studentId,name:st?st.name:(l.name||'Ученик'),grade:st&&st.grade||'',date:l.date,time:l.time||'—',minutes:+l.minutes||60,status:l.status==='cancelled'||l.cancelled?'cancelled':'done',cancelReason:l.cancelReason||''});
-  }else if(l.status==='scheduled'){
-   events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:l.studentId,name:st?st.name:(l.name||'Ученик'),grade:st&&st.grade||'',date:l.date,time:l.time||'—',minutes:+l.minutes||60,status:'scheduled'});
+  // One-off lessons and explicit reschedules are separate events, even when
+  // date/time/person happen to match a regular slot. Only regular history may
+  // enrich the corresponding generated schedule slot.
+  const existing=(!l.oneOff&&!l.originalDate)
+   ?events.find(e=>e.date===l.date&&(e.time||'')===String(l.time).trim()&&sameStudent(e,st,name))
+   :null;
+  if(existing){
+   existing.status=status;
+   existing.cancelReason=l.cancelReason||(/^отмена/i.test(String(l.note||''))?String(l.note).replace(/^отмена\s*/i,''):'')||existing.cancelReason||'';
+   existing.minutes=+l.minutes||existing.minutes;
+   existing.lessonId=l.id||existing.lessonId;
+   existing.kind='lesson';
+   existing.id=l.id||existing.id;
+  }else if(status==='done'||status==='cancelled'){
+   events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:st&&st.id||l.studentId||'',name,grade:st&&st.grade||'',date:l.date,time:String(l.time).trim(),minutes:+l.minutes||60,status,cancelReason:l.cancelReason||String(l.note||'').replace(/^отмена\s*/i,'')||''});
   }
  });
- data.tasks.filter(t=>t.time&&days.includes(t.date)&&t.category==='Работа'&&!/^Занятие с\s/.test(t.name||'')).forEach(t=>events.push({id:t.id,kind:'task',taskId:t.id,name:t.name,date:t.date,time:t.time,minutes:t.minutes||60,status:t.cancelled?'cancelled':'scheduled',cancelReason:t.cancelReason||''}));
- data.tasks.filter(t=>t.time&&days.includes(t.date)&&/^Занятие с\s/.test(t.name||'')).forEach(t=>{
-  const nm=t.name.replace(/^Занятие с\s/,'');
-  const st=data.students.find(s=>!s.archived&&String(s.name||'').trim().toLocaleLowerCase('ru')===nm.trim().toLocaleLowerCase('ru'));
-  if(st&&!t.oneOff&&!t.originalDate){
-   const weekday=days.indexOf(t.date);
-   const regularDays=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
-   const regularTime=(st.slots&&st.slots[weekday])||(st.slot&&regularDays.length===1?st.slot:'');
-   if(regularDays.includes(weekday)&&regularTime&&String(t.time||'')!==String(regularTime))return;
+ // Untimed legacy lesson records must never create a second card when a precise record/slot exists.
+ data.lessons.filter(l=>days.includes(l.date)&&l.status!=='moved'&&!String(l.time||'').trim()).forEach(l=>{
+  const st=studentFor(l),name=st?st.name:(l.name||'Ученик');
+  if(st){
+   const matching=events.filter(e=>e.date===l.date&&e.studentId===st.id);
+   const hasPreciseLesson=data.lessons.some(x=>x!==l&&x.date===l.date&&String(x.time||'').trim()&&((x.studentId&&x.studentId===st.id)||(!x.studentId&&normName(x.name)===normName(st.name))));
+   // A precise historical lesson is canonical. Never render an additional
+   // untimed legacy card beside it, even if other same-day events exist.
+   if(hasPreciseLesson)return;
+   // Without a precise record, an untimed legacy status may enrich a single
+   // unambiguous regular slot only. Ambiguous cases are kept out of the grid.
+   if(matching.length===1){
+    const status=lessonStatus(l);
+    if(status==='done'||status==='cancelled'){matching[0].status=status;matching[0].cancelReason=l.cancelReason||String(l.note||'').replace(/^отмена\s*/i,'')||matching[0].cancelReason}
+    return;
+   }
+   if(slotFor(st,l.date))return;
   }
-  if(!events.some(e=>e.date===t.date&&e.time===t.time&&e.name===nm))events.push({id:t.id,kind:'legacy',taskId:t.id,name:nm,date:t.date,time:t.time,minutes:t.minutes||60,status:t.cancelled?'cancelled':'scheduled',cancelReason:t.cancelReason||''});
+  // Preserve a truly untimed one-off historical record only when it cannot be tied to a regular slot.
+  const status=lessonStatus(l);
+  if(status==='done'||status==='cancelled')events.push({id:l.id,kind:'lesson',lessonId:l.id,studentId:st&&st.id||l.studentId||'',name,grade:st&&st.grade||'',date:l.date,time:'—',minutes:+l.minutes||60,status,cancelReason:l.cancelReason||String(l.note||'').replace(/^отмена\s*/i,'')||''});
  });
-
- // Merge duplicate entries from recurring slots and legacy lesson history by date/time/name.
- // Source records remain untouched; only the weekly display and totals are deduplicated.
+ // Legacy task records carry completion state in done; merge by exact slot or by a unique untimed regular slot.
+ data.tasks.filter(t=>days.includes(t.date)&&t.category==='Работа'&&/^Занятие с\s/.test(t.name||'')).forEach(t=>{
+  const name=String(t.name).replace(/^Занятие с\s*/,'').trim(),st=data.students.find(s=>!s.archived&&normName(s.name)===normName(name));
+  const time=String(t.time||'').trim(),status=taskStatus(t);
+  if(time){
+   const existing=events.find(e=>e.date===t.date&&(e.time||'')===time&&normName(e.name)===normName(name));
+   if(existing){
+    if(existing.kind!=='lesson'&&(existing.status==='scheduled'||status==='cancelled'))existing.status=status;
+    if(existing.kind!=='lesson'&&t.cancelReason)existing.cancelReason=t.cancelReason;
+    existing.taskId=t.id||existing.taskId;
+   }else if(!st||!slotFor(st,t.date)){
+    events.push({id:t.id,kind:'legacy',taskId:t.id,name,date:t.date,time,minutes:t.minutes||60,status,cancelReason:t.cancelReason||''});
+   }
+  }else if(st){
+   const matches=events.filter(e=>e.date===t.date&&e.studentId===st.id);
+   if(matches.length===1&&matches[0].status==='scheduled')matches[0].status=status;
+  }
+ });
+ data.tasks.filter(t=>t.time&&days.includes(t.date)&&t.category==='Работа'&&!/^Занятие с\s/.test(t.name||'')).forEach(t=>events.push({id:t.id,kind:'task',taskId:t.id,name:t.name,date:t.date,time:t.time,minutes:t.minutes||60,status:t.cancelled?'cancelled':t.done?'done':'scheduled',cancelReason:t.cancelReason||''}));
+ // Do not collapse distinct events by date/time/person. The regular slot
+ // and legacy-task merges above already happen at their source; any remaining
+ // records are kept separate unless they share the same stable event ID.
  const unique=new Map();
  events.forEach(e=>{
-  const norm=String(e.name||'').trim().toLocaleLowerCase('ru').replace(/\\s+/g,' ');
-  const key=[e.date,String(e.time||'').trim(),norm].join('|');
-  const prev=unique.get(key);
-  if(!prev){unique.set(key,{...e});return}
-  const rank=s=>s==='done'?3:s==='cancelled'?2:1;
-  const winner=rank(e.status)>rank(prev.status)?e:prev;
-  const merged={...winner};
-  merged.studentId=winner.studentId||prev.studentId||e.studentId||'';
-  merged.grade=winner.grade||prev.grade||e.grade||'';
-  merged.minutes=winner.minutes||prev.minutes||e.minutes||60;
-  merged.cancelReason=winner.cancelReason||prev.cancelReason||e.cancelReason||'';
-  if(!merged.lessonId)merged.lessonId=e.lessonId||prev.lessonId||'';
-  if(merged.kind!=='lesson'&&e.kind==='lesson')Object.assign(merged,{kind:e.kind,lessonId:e.lessonId,id:e.id});
-  unique.set(key,merged);
+  const stableId=e.lessonId||e.taskId||e.id;
+  const key=stableId?String(stableId):'event-'+unique.size;
+  if(!unique.has(key))unique.set(key,{...e});
  });
  const cleanEvents=[...unique.values()];
-
  return {ws,days,events:cleanEvents.sort((a,b)=>a.date.localeCompare(b.date)||slotMin(a.time)-slotMin(b.time))};
+}
+function renderWeekApproval(ws){
+ const el=$('#weekApprovalPanel');if(!el)return;
+ const approved=(data.approvedWeeks||[]).includes(ws);
+ const days=Array.from({length:7},(_,i)=>addDays(ws,i));
+ const rows=[];
+ data.students.filter(st=>!st.archived).forEach(st=>days.forEach(date=>{
+  const di=(new Date(date+'T12:00:00').getDay()+6)%7,sch=scheduleAt(st,date);
+  if(!sch.days.includes(di))return;const time=(sch.slots&&sch.slots[di])||'';if(!time)return;
+  rows.push({date,time,name:st.name});
+ }));
+ rows.sort((a,b)=>a.date.localeCompare(b.date)||slotMin(a.time)-slotMin(b.time));
+ el.innerHTML=`<div class="week-approval-head"><div><strong>${approved?'Неделя утверждена':'Проверь план недели'}</strong><span>${approved?'Можно менять отдельные занятия ниже.':'Постоянные слоты показаны для проверки. В календарь они попадут после утверждения.'}</span></div><button type="button" class="primary" id="approveCurrentWeek">${approved?'Неделя утверждена ✓':'Утвердить неделю'}</button></div><div class="week-preview-list">${rows.length?rows.map(r=>`<div><span>${dateLabel(r.date)}</span><strong>${esc(r.time)}</strong><span>${esc(r.name)}</span></div>`).join(''):'<p class="muted">На эту неделю постоянных занятий нет.</p>'}</div>`;
+ const b=$('#approveCurrentWeek');if(b){b.disabled=approved;b.addEventListener('click',()=>{data.approvedWeeks=Array.isArray(data.approvedWeeks)?data.approvedWeeks:[];if(!data.approvedWeeks.includes(ws))data.approvedWeeks.push(ws);save();renderSchedule();toast('Неделя утверждена. Теперь можно менять отдельные занятия.');});}
 }
 function renderSchedule(){
  const {ws,days,events}=workEventsForWeek(),we=addDays(ws,6);
+ renderWeekApproval(ws);
  $('#weekRange').textContent=dateLabel(ws)+' — '+dateLabel(we);
  const byDay=days.map((date,i)=>({date,i,items:events.filter(e=>e.date===date)}));
- $('#weekGrid').innerHTML=byDay.map(d=>`<section class="work-day"><div class="work-day-head"><span>${DAYS[d.i]} · ${dateLabel(d.date)}</span><span>${d.items.length} ${d.items.length===1?'занятие':'занятий'}</span></div><div class="work-day-events">${d.items.length?d.items.map(e=>`<div class="work-event ${e.status==='done'?'done':''} ${e.status==='cancelled'?'cancelled':''}"><div class="work-event-time">${esc(e.time)}</div><div><div class="work-event-name">${esc(e.name)}</div><div class="work-event-sub">${esc(e.grade||'')} ${e.minutes?'· '+e.minutes+' мин':''} · ${e.status==='done'?'Проведено':e.status==='cancelled'?'Отменено': 'Запланировано'}${e.cancelReason?' · '+esc(e.cancelReason):''}</div></div><div class="work-event-actions">${e.status==='scheduled'?`<button data-work-done="${esc(e.id)}">✓ Проведено</button><button data-work-cancel="${esc(e.id)}">Отменить</button><button data-work-move="${esc(e.id)}">Перенести</button>`:e.status==='cancelled'?`<button data-work-restore="${esc(e.id)}">Вернуть</button>`:''}</div></div>`).join(''):'<div class="work-empty">Занятий нет</div>'}</div></section>`).join('');
+ $('#weekGrid').innerHTML=byDay.map(d=>`<section class="work-day"><div class="work-day-head"><span>${DAYS[d.i]} · ${dateLabel(d.date)}</span><span>${d.items.length} ${d.items.length===1?'занятие':'занятий'}</span></div><div class="work-day-events">${d.items.length?d.items.map(e=>`<div class="work-event ${e.status==='done'?'done':''} ${e.status==='cancelled'?'cancelled':''}"><div class="work-event-time">${esc(e.time)}</div><div><div class="work-event-name">${esc(e.name)}</div><div class="work-event-sub">${esc(e.grade||'')} ${e.minutes?'· '+e.minutes+' мин':''} · ${e.status==='done'?'Проведено':e.status==='cancelled'?'Отменено': 'Запланировано'}${e.cancelReason?' · '+esc(e.cancelReason):''}</div></div><div class="work-event-actions">${e.status==='scheduled'?`<button data-work-done="${esc(e.id)}">✓ Проведено</button><button data-work-cancel="${esc(e.id)}">Отменить</button><button data-work-move="${esc(e.id)}">Перенести</button>`:e.status==='cancelled'?`<button data-work-restore="${esc(e.id)}">Вернуть</button>`:e.status==='done'?`<button data-work-unmark="${esc(e.id)}">Снять отметку</button><button data-work-cancel="${esc(e.id)}">Отменить</button>`:''}</div></div>`).join(''):'<div class="work-empty">Занятий нет</div>'}</div></section>`).join('');
  const done=events.filter(e=>e.status==='done'),cancel=events.filter(e=>e.status==='cancelled');
  $('#weekHours').textContent=done.length+' проведено · '+cancel.length+' отменено';
  const counts=new Map();done.forEach(e=>counts.set(e.name,(counts.get(e.name)||0)+1));
@@ -737,11 +866,12 @@ function renderWorkMonthSummary(){
   const st=data.students.find(x=>x.id===l.studentId)||data.students.find(x=>!x.archived&&String(x.name||'').trim().toLocaleLowerCase('ru')===String(l.name||'').trim().toLocaleLowerCase('ru')),name=st?st.name:(l.name||'Без ученика');
   if(st&&!l.oneOff&&!l.originalDate){
    const wd=(new Date(l.date+'T12:00:00').getDay()+6)%7;
-   const ds=Array.isArray(st.days)?st.days:(st.day!==undefined&&st.day!==''&&st.day!==null?[+st.day]:[]);
-   const tm=(st.slots&&st.slots[wd])||(st.slot&&ds.length===1?st.slot:'');
+   const effective=scheduleAt(st,l.date),ds=effective.days;
+   const tm=(effective.slots&&effective.slots[wd])||(st.slot&&ds.length===1?st.slot:'');
    if(ds.includes(wd)&&tm&&String(l.time||'')!==String(tm))return;
   }
-  const key=[l.date,String(l.time||'').trim(),String(name).trim().toLocaleLowerCase('ru')].join('|');
+  // Distinct lesson records remain distinct; deduplicate only repeated stable IDs.
+  const key=String(l.id||('lesson-'+seenLessons.size));
   if(seenLessons.has(key))return;seenLessons.add(key);
   if(!months.has(month))months.set(month,{total:0,by:{}});
   const m=months.get(month);m.total++;m.by[name]=(m.by[name]||0)+1;
@@ -786,6 +916,11 @@ function handleWorkEvent(action,id){
   if(existing){existing.status='scheduled';existing.cancelled=false;existing.cancelReason=''}
   else addWorkRecord(e,'scheduled');
   toast('Занятие возвращено в расписание');
+ }else if(action==='unmark'){
+  if(existing){existing.status='scheduled';existing.cancelled=false;existing.cancelReason='';}
+  else addWorkRecord(e,'scheduled');
+  if(e.kind==='task'||e.kind==='legacy'){const t=data.tasks.find(x=>x.id===e.taskId);if(t){t.done=false;t.completedAt='';t.cancelled=false;t.cancelReason=''}}
+  toast('Отметка «Проведено» снята. Занятие снова запланировано');
  }else if(action==='move'){
   const date=prompt('Новая дата (ГГГГ-ММ-ДД):',e.date);if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
   const time=prompt('Новое время (например 17:30):',e.time==='—'?'17:00':e.time);if(!time||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time))return;
@@ -949,11 +1084,27 @@ document.body.addEventListener('click',e=>{
  const wprev=e.target.closest('#workWeekPrev');if(wprev){workWeekOffset=(workWeekOffset||0)-1;renderSchedule();return}
  const wnext=e.target.closest('#workWeekNext');if(wnext){workWeekOffset=(workWeekOffset||0)+1;renderSchedule();return}
  const wtoday=e.target.closest('#workWeekToday');if(wtoday){workWeekOffset=0;renderSchedule();return}
+ const scheduleEffective=e.target.closest('[data-schedule-effective]');if(scheduleEffective){
+  const st=data.students.find(x=>x.id===scheduleEffective.dataset.scheduleEffective);if(!st)return;
+  const start=prompt('С какой даты действует изменение? (ГГГГ-ММ-ДД)','2027-01-01');if(!start||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(start))return;
+  const diRaw=prompt('Какой день недели изменить? 1 — Пн, 2 — Вт, 3 — Ср, 4 — Чт, 5 — Пт, 6 — Сб, 7 — Вс','1');if(diRaw===null)return;const di=Number(diRaw)-1;if(!Number.isInteger(di)||di<0||di>6){toast('Укажи день от 1 до 7');return}
+  const cur=scheduleAt(st,start),old=cur.days.includes(di)?(cur.slots[di]||''):'',tv=prompt('Новое время для '+DAYS[di]+' (например 17:00). Оставь пустым, чтобы убрать этот день.',old);if(tv===null)return;if(tv.trim()&&!/^([01]?\d|2[0-3]):[0-5]\d$/.test(tv.trim())){toast('Проверь формат времени');return}
+  data.scheduleChanges=data.scheduleChanges||[];data.scheduleChanges=data.scheduleChanges.filter(x=>!(x.studentId===st.id&&x.effectiveFrom===start&&+x.day===di));data.scheduleChanges.push({id:'sc-'+Date.now().toString(36),studentId:st.id,effectiveFrom:start,day:di,time:tv.trim()});save();renderWork();renderSchedule();toast('Изменение расписания '+st.name+' сохранено с '+dateLabel(start));return;
+ }
+ const holiday=e.target.closest('#applyHoliday');if(holiday){
+  const from=$('#holidayFrom').value,to=$('#holidayTo').value,who=$('#holidayStudent').value,reason=$('#holidayReason').value.trim()||'Каникулы';
+  if(!from||!to||to<from){toast('Укажи корректный период');return}
+  const span=Math.round((new Date(to+'T12:00:00')-new Date(from+'T12:00:00'))/86400000)+1;if(span>62){toast('За один раз можно отметить не более 62 дней');return}
+  const students=data.students.filter(st=>!st.archived&&(who==='all'||st.id===who));let added=0,updated=0;
+  for(let n=0;n<span;n++){const date=addDays(from,n),wd=(new Date(date+'T12:00:00').getDay()+6)%7;students.forEach(st=>{const sch=scheduleAt(st,date);if(!sch.days.includes(wd))return;const time=sch.slots[wd]||'';if(!time)return;let rec=data.lessons.find(l=>l.date===date&&(l.time||'')===time&&((l.studentId&&l.studentId===st.id)||(!l.studentId&&String(l.name||'').trim().toLocaleLowerCase('ru')===String(st.name||'').trim().toLocaleLowerCase('ru'))));if(rec){if(rec.status==='done'||(!rec.status&&!rec.cancelled))return;rec.status='cancelled';rec.cancelled=true;rec.cancelReason=reason;updated++}else{data.lessons.push({id:'hol-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),studentId:st.id,name:st.name,date,time,minutes:60,status:'cancelled',cancelled:true,cancelReason:reason,oneOff:false});added++}})}
+  save();renderSchedule();toast('Отмены записаны: '+(added+updated)+' занятий. Постоянное расписание не изменено.');return;
+ }
  const oneoff=e.target.closest('#addOneOff');if(oneoff){const date=prompt('Дата занятия (ГГГГ-ММ-ДД):',today());if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const time=prompt('Время занятия (например 17:30):','17:00');if(!time||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time))return;const name=prompt('Имя ученика:');if(!name||!name.trim())return;const st=data.students.find(x=>x.name.toLowerCase()===name.trim().toLowerCase());addWorkRecord({studentId:st?st.id:'',name:name.trim(),date,time,minutes:60},'scheduled',{oneOff:true});workWeekOffset=Math.round((new Date(weekStartOf(date)+'T12:00:00')-new Date(weekStartOf(today())+'T12:00:00'))/604800000);save();render();return}
  const wd=e.target.closest('[data-work-done]');if(wd){handleWorkEvent('done',wd.dataset.workDone);return}
  const wcx=e.target.closest('[data-work-cancel]');if(wcx){handleWorkEvent('cancel',wcx.dataset.workCancel);return}
  const wmv=e.target.closest('[data-work-move]');if(wmv){handleWorkEvent('move',wmv.dataset.workMove);return}
  const wrs=e.target.closest('[data-work-restore]');if(wrs){handleWorkEvent('restore',wrs.dataset.workRestore);return}
+ const wun=e.target.closest('[data-work-unmark]');if(wun){handleWorkEvent('unmark',wun.dataset.workUnmark);return}
  const we=e.target.closest('[data-wgevent]');if(we){
   const date=we.dataset.wgdate,time=we.dataset.wgtime,kind=we.dataset.wgkind,key=we.dataset.wgkey;
   if(we.classList.contains('wgc-cancelled')){toast('Занятие уже отменено. Причина сохранена в журнале.');return}
@@ -995,11 +1146,10 @@ $('#studentsTable').addEventListener('change',e=>{
  if(nameBox||gradeBox){const st=data.students.find(x=>x.id===(nameBox?nameBox.dataset.studentName:gradeBox.dataset.studentGrade));if(st){if(nameBox&&nameBox.value.trim())st.name=nameBox.value.trim();if(gradeBox)st.grade=gradeBox.value.trim();save();renderWork();renderSchedule()}return}
 
  const dayBox=e.target.closest('[data-student-day]');
- if(dayBox){const st=data.students.find(x=>x.id===dayBox.dataset.studentDay);if(!st)return;const di=+dayBox.dataset.dayIndex;st.days=Array.isArray(st.days)?st.days:[];st.slots=st.slots||{};
-  if(dayBox.checked){if(!st.days.includes(di))st.days.push(di);st.days.sort((a,b)=>a-b);if(!st.slots[di])st.slots[di]=st.slot||'17:00'}else{st.days=st.days.filter(x=>x!==di);delete st.slots[di]}
-  st.day=st.days.length?String(st.days[0]):'';save();renderWork();renderSchedule();toast('Расписание '+st.name+' обновлено');return}
+ if(dayBox){const st=data.students.find(x=>x.id===dayBox.dataset.studentDay);if(!st)return;const di=+dayBox.dataset.dayIndex,cur=scheduleAt(st,today()),time=cur.slots[di]||'17:00';
+  const value=dayBox.checked?time:'';data.scheduleChanges=data.scheduleChanges||[];data.scheduleChanges=data.scheduleChanges.filter(x=>!(x.studentId===st.id&&x.effectiveFrom===today()&&+x.day===di));data.scheduleChanges.push({id:'sc-'+Date.now().toString(36),studentId:st.id,effectiveFrom:today(),day:di,time:value});save();renderWork();renderSchedule();toast('Расписание '+st.name+' обновлено с сегодняшней даты');return}
  const timeBox=e.target.closest('[data-student-time]');
- if(timeBox){const st=data.students.find(x=>x.id===timeBox.dataset.studentTime);if(!st)return;const di=+timeBox.dataset.dayIndex;st.slots=st.slots||{};if(timeBox.value)st.slots[di]=timeBox.value;else delete st.slots[di];save();renderSchedule();toast('Время сохранено');return}
+ if(timeBox){const st=data.students.find(x=>x.id===timeBox.dataset.studentTime);if(!st)return;const di=+timeBox.dataset.dayIndex;data.scheduleChanges=data.scheduleChanges||[];data.scheduleChanges=data.scheduleChanges.filter(x=>!(x.studentId===st.id&&x.effectiveFrom===today()&&+x.day===di));data.scheduleChanges.push({id:'sc-'+Date.now().toString(36),studentId:st.id,effectiveFrom:today(),day:di,time:timeBox.value||''});save();renderWork();renderSchedule();toast('Время сохранено с сегодняшней даты');return}
 });
 document.body.addEventListener('change',e=>{
  if(e.target.dataset.task){const t=data.tasks.find(x=>x.id===e.target.dataset.task);const k=e.target.dataset.tdate;if(t){t.history=t.history||[];if(t.repeat){const due=t.date;getDay(k,true).rdone[t.id]=e.target.checked;if(e.target.checked){t.history.push({type:'completed',dueDate:due,completedAt:k});if(intervalOf(t))t.date=addDays(k,intervalOf(t))}else{t.history.push({type:'reopened',date:k});if(intervalOf(t))t.date=due}}else{t.done=e.target.checked;if(e.target.checked){t.completedAt=k;t.history.push({type:'completed',completedAt:k})}else{t.history.push({type:'reopened',date:k});t.completedAt=''}}save()}render();return}
@@ -1171,29 +1321,42 @@ $('#file').onchange=e=>{
    const core=full?raw.stores.core:raw;
    validateCoreStore(core);
    if(full){validateHomeStore(raw.stores.home);validateMenuStore(raw.stores.menu)}
-   if(full&&(typeof window.MYLO_V9?.importData!=='function'||typeof window.MYLO_V10?.importData!=='function'))throw Error('Не загружены модули восстановления Дома или Меню');
-   if(!confirm(full?'Заменить все три хранилища данными из полной копии?':'Это старая копия: будут восстановлены основные данные. Дом и меню останутся без изменений. Продолжить?'))return;
-   // Снимок текущего состояния позволяет откатить все разделы, если любой импорт завершится ошибкой.
+   // Снимок текущего состояния. Если API модулей недоступны (например, при открытии
+   // распакованного файла через content://), используем те же постоянные ключи хранилищ.
    const beforeCore=JSON.parse(JSON.stringify(data));
-   const beforeHome=full?window.MYLO_V9.exportData():null;
-   const beforeMenu=full?window.MYLO_V10.exportData():null;
+   const homeApi=window.MYLO_V9, menuApi=window.MYLO_V10;
+   const directStoreFallback=full&&(typeof homeApi?.importData!=='function'||typeof menuApi?.importData!=='function');
+   const beforeHomeRaw=full?localStorage.getItem('my-life-os-forest-v9'):null;
+   const beforeMenuRaw=full?localStorage.getItem('my-life-os-forest-v10'):null;
+   const beforeHome=full&&!directStoreFallback?homeApi.exportData():null;
+   const beforeMenu=full&&!directStoreFallback?menuApi.exportData():null;
    try{
-    data={...base,...core};migrate();persistCoreStrict();
-    if(full){window.MYLO_V9.importData(raw.stores.home);window.MYLO_V10.importData(raw.stores.menu)}
-    // Финальная перерисовка — часть транзакции: при её сбое тоже выполняется откат.
+    data={...base,...core};migrate();applyJan2027Schedule();persistCoreStrict();
+    if(full){
+     if(directStoreFallback){
+      localStorage.setItem('my-life-os-forest-v9',JSON.stringify(raw.stores.home));
+      localStorage.setItem('my-life-os-forest-v10',JSON.stringify(raw.stores.menu));
+      if(localStorage.getItem('my-life-os-forest-v9')!==JSON.stringify(raw.stores.home)||localStorage.getItem('my-life-os-forest-v10')!==JSON.stringify(raw.stores.menu))throw Error('Не удалось проверить запись Дома или Меню');
+     }else{homeApi.importData(raw.stores.home);menuApi.importData(raw.stores.menu)}
+    }
+    // При прямой записи модулей перезагружаем страницу, чтобы их внутренние
+    // состояния перечитали новые значения из localStorage.
+    if(directStoreFallback){toast('Все три раздела записаны. Обновляем приложение…');location.reload();return}
     render();renderTopNote();
    }catch(applyError){
-    // Каждый раздел откатывается независимо: ошибка одного отката не должна мешать остальным.
     const rollbackErrors=[];
     try{data=beforeCore;persistCoreStrict()}catch(rollbackCore){rollbackErrors.push('Основные данные');console.error('Откат основных данных не удался',rollbackCore)}
     if(full){
-     try{window.MYLO_V9.importData(beforeHome,false)}catch(rollbackHome){rollbackErrors.push('Дом');console.error('Откат Дома не удался',rollbackHome)}
-     try{window.MYLO_V10.importData(beforeMenu,false)}catch(rollbackMenu){rollbackErrors.push('Меню');console.error('Откат Меню не удался',rollbackMenu)}
+     if(directStoreFallback){
+      try{if(beforeHomeRaw===null)localStorage.removeItem('my-life-os-forest-v9');else localStorage.setItem('my-life-os-forest-v9',beforeHomeRaw)}catch(rollbackHome){rollbackErrors.push('Дом');console.error('Откат Дома не удался',rollbackHome)}
+      try{if(beforeMenuRaw===null)localStorage.removeItem('my-life-os-forest-v10');else localStorage.setItem('my-life-os-forest-v10',beforeMenuRaw)}catch(rollbackMenu){rollbackErrors.push('Меню');console.error('Откат Меню не удался',rollbackMenu)}
+     }else{
+      try{homeApi.importData(beforeHome,false)}catch(rollbackHome){rollbackErrors.push('Дом');console.error('Откат Дома не удался',rollbackHome)}
+      try{menuApi.importData(beforeMenu,false)}catch(rollbackMenu){rollbackErrors.push('Меню');console.error('Откат Меню не удался',rollbackMenu)}
+     }
     }
     try{render();renderTopNote()}catch(rollbackRender){rollbackErrors.push('отображение');console.error('Не удалось обновить интерфейс после ошибки импорта',rollbackRender)}
-    if(rollbackErrors.length){
-     throw Error((applyError.message||'ошибка импорта')+'. ВНИМАНИЕ: не удалось подтвердить полный откат: '+rollbackErrors.join(', ')+'. Не закрывайте приложение; проверьте данные и создайте резервную копию.')
-    }
+    if(rollbackErrors.length)throw Error((applyError.message||'ошибка импорта')+'. ВНИМАНИЕ: не удалось подтвердить полный откат: '+rollbackErrors.join(', ')+'. Не закрывайте приложение; проверьте данные и создайте резервную копию.');
     throw Error((applyError.message||'ошибка импорта')+'. Предыдущие данные восстановлены.');
    }
    toast(full?'Все три раздела восстановлены':'Основные данные восстановлены; Дом и Меню не изменялись');
