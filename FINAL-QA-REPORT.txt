@@ -1,10 +1,10 @@
-QA REPORT — RELEASE 46.6.21
+QA REPORT — RELEASE 46.6.22
 
 PASS
 - All inline JavaScript blocks pass Node.js syntax checking.
 - Isolated soup-pair selection test passes: solyanka/rassolnik are not paired together when another soup exists; bean/pea soups are not paired together when another soup exists.
 - Existing cooking-history and lesson-move code remains present from 46.6.20 base.
-- Service worker cache identifier bumped to release46-6-21.
+- Service worker cache identifier bumped to release46-6-22 (cache name my-life-os-offline-v2).
 - ZIP archive contains one clean root-level PWA bundle, including all four Twin Peaks images, both icons, manifest, and service worker.
 
 NOT VERIFIED
