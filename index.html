@@ -399,6 +399,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 .week-preview-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px;margin-top:10px}
 .week-preview-list>div{display:grid;grid-template-columns:76px 52px 1fr;gap:7px;align-items:center;padding:7px 8px;border-radius:8px;background:#fffaf1;font-size:13px;color:#302d2a}
 .week-preview-list strong{color:#713b42}.week-preview-list p{margin:0;color:#45483f}
+.week-approval-actions{display:flex;gap:8px;align-items:center}.week-approval-actions .tbtn{font-size:14px;padding:6px 10px;line-height:1}
 </style></head>
 <body class="winter"><main class="shell">
 <header class="topbar"><div class="brand"><div class="mark">✦</div><div><h1>MY LIFE OS</h1><small>YOUR LIFE · YOUR RHYTHM · FOREST EDITION</small></div></div><div class="topright"><select class="season-select" id="season"><option value="auto">✧ Сезон: автоматически</option><option value="spring">Весна</option><option value="summer">Лето</option><option value="autumn">Осень</option><option value="winter">Зима</option></select><button id="notifyBtn">🔔 Напоминания</button><button id="backup">↧ Резервная копия</button><button id="restore">↥ Загрузить копию</button><input id="file" type="file" accept="application/json" hidden></div></header>
@@ -599,6 +600,22 @@ function taskHiddenOn(t,k){return !!t.planHidden}
 function tasksFor(k){return data.tasks.filter(t=>(t.repeat?matchRepeat(t,k):t.date===k)&&!taskHiddenOn(t,k))}
 function isDone(t,k){return t.repeat?!!getDay(k).rdone[t.id]:!!t.done}
 function overdueList(){const t0=today();return data.tasks.filter(t=>!t.planHidden&&t.date&&t.date<t0&&((!t.repeat&&!t.done)||(intervalOf(t)&&!isDone(t,t.date)))).sort((a,b)=>a.date<b.date?-1:1)}
+function autoCarryOverdue(){
+ const t0=today();let n=0;
+ data.tasks.forEach(t=>{
+  if(t.planHidden||t.repeat||t.done||!t.date||t.date>=t0)return;
+  if(intervalOf(t))return;
+  if(t.category==='Работа')return;
+  if(!t.originalDate)t.originalDate=t.date;
+  t.postponeHistory=t.postponeHistory||[];
+  t.postponeHistory.push({from:t.date,to:t0,at:t0,auto:true});
+  t.date=t0;
+  t.history=t.history||[];
+  t.history.push({type:'autocarried',from:t.originalDate,to:t0,at:t0});
+  n++;
+ });
+ if(n){save();toast('Автоперенос: '+n+' дел из прошлых дней вернулись в план на сегодня')}
+}
 function taskHTML(t,k,full){
  const done=isDone(t,k),hidden=taskHiddenOn(t,k),original=t.originalDate&&t.originalDate!==t.date?' · первоначально '+dateLabel(t.originalDate):'';
  const meta=esc(t.category)+(t.time?' · '+esc(t.time):'')+(t.repeat?' · повторяется':'')+(t.postpones?' · ↻'+t.postpones:'')+(t.postponeHistory&&t.postponeHistory.length?' · переносов: '+t.postponeHistory.length:'')+original;
@@ -830,6 +847,7 @@ function workEventsForWeek(){
  const cleanEvents=[...unique.values()];
  return {ws,days,events:cleanEvents.sort((a,b)=>a.date.localeCompare(b.date)||slotMin(a.time)-slotMin(b.time))};
 }
+let weekApprovalOpen=false;
 function renderWeekApproval(ws){
  const el=$('#weekApprovalPanel');if(!el)return;
  const approved=(data.approvedWeeks||[]).includes(ws);
@@ -841,8 +859,9 @@ function renderWeekApproval(ws){
   rows.push({date,time,name:st.name});
  }));
  rows.sort((a,b)=>a.date.localeCompare(b.date)||slotMin(a.time)-slotMin(b.time));
- el.innerHTML=`<div class="week-approval-head"><div><strong>${approved?'Неделя утверждена':'Проверь план недели'}</strong><span>${approved?'Можно менять отдельные занятия ниже.':'Постоянные слоты показаны для проверки. В календарь они попадут после утверждения.'}</span></div><button type="button" class="primary" id="approveCurrentWeek">${approved?'Неделя утверждена ✓':'Утвердить неделю'}</button></div><div class="week-preview-list">${rows.length?rows.map(r=>`<div><span>${dateLabel(r.date)}</span><strong>${esc(r.time)}</strong><span>${esc(r.name)}</span></div>`).join(''):'<p class="muted">На эту неделю постоянных занятий нет.</p>'}</div>`;
+ el.innerHTML=`<div class="week-approval-head"><div><strong>${approved?'Неделя утверждена':'Проверь план недели'}</strong>${weekApprovalOpen?`<span>${approved?'Можно менять отдельные занятия ниже.':'Постоянные слоты показаны для проверки. В календарь они попадут после утверждения.'}</span>`:''}</div><div class="week-approval-actions"><button type="button" class="primary" id="approveCurrentWeek">${approved?'Неделя утверждена ✓':'Утвердить неделю'}</button><button type="button" class="tbtn" id="weekApprovalToggle" title="${weekApprovalOpen?'Свернуть план':'Развернуть план'}">${weekApprovalOpen?'▴':'▾'}</button></div></div>${weekApprovalOpen?`<div class="week-preview-list">${rows.length?rows.map(r=>`<div><span>${dateLabel(r.date)}</span><strong>${esc(r.time)}</strong><span>${esc(r.name)}</span></div>`).join(''):'<p class="muted">На эту неделю постоянных занятий нет.</p>'}</div>`:''}`;
  const b=$('#approveCurrentWeek');if(b){b.disabled=approved;b.addEventListener('click',()=>{data.approvedWeeks=Array.isArray(data.approvedWeeks)?data.approvedWeeks:[];if(!data.approvedWeeks.includes(ws))data.approvedWeeks.push(ws);save();renderSchedule();toast('Неделя утверждена. Теперь можно менять отдельные занятия.');});}
+ const tg=$('#weekApprovalToggle');if(tg)tg.addEventListener('click',()=>{weekApprovalOpen=!weekApprovalOpen;renderWeekApproval(ws);});
 }
 function renderSchedule(){
  const {ws,days,events}=workEventsForWeek(),we=addDays(ws,6);
@@ -1231,6 +1250,7 @@ function checkDue(){
  tasksFor(k).forEach(task=>{if(!isDone(task,k)&&task.time===t&&!sessionStorage.getItem('nf-'+task.id)){try{new Notification('MY LIFE OS',{body:'Пора: '+task.name})}catch(e){}try{sessionStorage.setItem('nf-'+task.id,'1')}catch(e){}}})
 }
 setInterval(checkDue,30000);
+setInterval(autoCarryOverdue,60000);
 function backupChecksum(value){
  // FNV-1a checksum detects accidental corruption; it is not a security signature.
  const str=JSON.stringify(value);let h=0x811c9dc5;
@@ -1404,7 +1424,7 @@ function renderLaundry(){
  $('#laundryHistory').innerHTML=items.length?items.map(x=>`<div class="task"><div class="taskname">${esc(dateLabel(x.k))}<small>${x.list.map(l=>esc(l.type)).join(' · ')}</small></div>${x.list.map(l=>`<button class="tbtn" data-ladel="${l.id}" title="Убрать запись">×</button>`).join('')}</div>`).join(''):'<div class="empty">Записей пока нет. Нажми на тип стирки выше — он появится здесь с датой. Можно отметить несколько видов за один день.</div>'}
 
 
-render();renderTopNote();checkDue();
+autoCarryOverdue();render();renderTopNote();checkDue();
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(e){})}
 </script>
 <script>
@@ -1886,7 +1906,7 @@ function v10RenderMenu(){
    else{
     const fresh=cell.from===i;
     const cooked=fresh&&isCooked(date,cat,cell.dish);const badge=fresh?'<span class="v10cook">Готовим</span>':'<span class="v10l">день '+(i-cell.from+1)+'</span>';
-    const cookBtn=fresh?(cooked?'<span class="v10l">✓ приготовлено</span>':'<button type="button" class="subtle-btn" style="font-size:10px;padding:3px 5px;margin-top:4px" data-v10cook="'+cat+'|'+i+'">Приготовлено</button>'):'';
+    const cookBtn=fresh?(cooked?'<span class="v10l" style="font-size:9px">✓ приготовлено</span>':'<button type="button" class="subtle-btn" style="font-size:9px;padding:2px 4px;margin-top:2px" data-v10cook="'+cat+'|'+i+'">Приготовлено</button>'):'';
     tds+='<td data-v10cell="'+cat+'|'+i+'" title="Заменить блюдо">'+esc(cell.dish)+' '+badge+cookBtn+'<span class="tbtn v10x" data-v10clear="'+cat+'|'+i+'" title="Убрать">×</span></td>';
    }});
   rows+='<tr class="'+(isToday?'v10today':'')+'"><td class="v10day">'+DAYS[i]+'<small>'+(+date.slice(8))+'.'+date.slice(5,7)+'</small></td>'+tds+'</tr>';

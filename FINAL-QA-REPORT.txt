@@ -1,15 +1,16 @@
-Release 46.6.16 — QA report
+QA REPORT — RELEASE 46.6.21
 
-PASS: all inline JavaScript blocks pass Node.js syntax checking.
-PASS: renderHouse() checks optional #housePresets and #houseRhythm nodes.
-PASS: v9RenderAll() no longer calls missing legacy functions unconditionally.
-PASS: Chromium mobile-viewport interaction test — Menu opens; previous/next
-      week navigation updates both displayed week label and stored v10.view.
-PASS: no JavaScript page errors or console errors in that interaction test.
-PASS: release stamp identifies TEST RELEASE 46.6.16.
-PASS: sw.js exists and uses release-specific cache identifier.
-PASS: archive integrity verified; contains index, manifest, icons, sw.js and images.
+PASS
+- All inline JavaScript blocks pass Node.js syntax checking.
+- Isolated soup-pair selection test passes: solyanka/rassolnik are not paired together when another soup exists; bean/pea soups are not paired together when another soup exists.
+- Existing cooking-history and lesson-move code remains present from 46.6.20 base.
+- Service worker cache identifier bumped to release46-6-21.
+- ZIP archive contains one clean root-level PWA bundle, including all four Twin Peaks images, both icons, manifest, and service worker.
 
-LIMITATION: Android/PWA installation and real-device touch behavior have not been
-physically tested. No GitHub deployment performed. No localStorage data or backup
-was modified by build/test process.
+NOT VERIFIED
+- Full browser interaction flow and IndexedDB/localStorage persistence.
+- Mobile PWA behavior on Android.
+- End-to-end lesson reschedule rendering in weekly and monthly views.
+- All menu generator constraints across repeated randomized runs.
+
+Do not treat this report as confirmation of Android testing.

@@ -1,29 +1,9 @@
-MY LIFE OS 3.0 — Release 46.6.16 (test)
+MY LIFE OS 3.0 — TEST RELEASE 46.6.21
 
-Purpose: repair the shared render() chain that prevented menu navigation from
-redrawing immediately after changing the displayed week.
+Изменение этой сборки:
+- Генератор выбирает два супа с учётом специальных групп: солянка/рассольник и фасолевый/гороховый.
+- Если есть альтернатива, второй суп не будет из той же специальной группы, что и первый.
+- Приоритет давности фактического приготовления сохранён.
+- Остальные изменения меню и переноса занятий унаследованы из тестовой основы 46.6.20.
 
-Root cause confirmed in Release 46.6.15:
-- v9RenderAll() called v9RenderChart(), v9RenderCalendar(), and v9RenderGifts().
-- None of those functions exists in this build.
-- The first missing call threw ReferenceError before the later v10 menu renderer
-  could run. The week value was saved, but the menu DOM stayed on the old week.
-
-Changes:
-- v9RenderAll() now invokes only available render functions and safely skips
-  optional legacy renderers that are not present in this release.
-- Preserves the guarded renderHouse() fix from 46.6.15.
-- Preserves the menu-on-entry refresh behavior from 46.6.14.
-- Updates the visible test release stamp and service-worker cache identifier.
-
-Data keys, data schema, menu plans, shopping lists, history, schedule, and backup
-format are unchanged. No live GitHub deployment was performed.
-
-Automated browser check (Chromium, mobile viewport):
-- Open Menu: PASS
-- Previous week: label and stored view both change immediately — PASS
-- Next week: label and stored view both change immediately — PASS
-- No JavaScript page errors or console errors during these actions — PASS
-
-Still required: user's real Android/PWA test. The browser test is not a substitute
-for testing the installed app on the phone.
+Важно: это тестовая сборка. Проверены синтаксис встроенных скриптов и логика выбора суповой пары изолированным тестом. Полный сценарный тест в реальном мобильном браузере не выполнен.
