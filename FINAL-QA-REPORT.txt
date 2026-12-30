@@ -1,16 +1,17 @@
-QA REPORT — RELEASE 46.6.22
+FINAL QA — Release 46.6.23
 
-PASS
-- All inline JavaScript blocks pass Node.js syntax checking.
-- Isolated soup-pair selection test passes: solyanka/rassolnik are not paired together when another soup exists; bean/pea soups are not paired together when another soup exists.
-- Existing cooking-history and lesson-move code remains present from 46.6.20 base.
-- Service worker cache identifier bumped to release46-6-22 (cache name my-life-os-offline-v2).
-- ZIP archive contains one clean root-level PWA bundle, including all four Twin Peaks images, both icons, manifest, and service worker.
+Проверено по коду:
+- Селекторы повтора (taskRepeat, eRepeat): новые пункты every28, monthly добавлены в обе формы.
+- matchRepeat: ветка monthly с учётом коротких месяцев (Math.min(день, дней в месяце)).
+- every28 использует существующий механизм every-N: следующий повтор = дата выполнения + 28 дней.
+- Просрочка (overdueList) для every28 считается как для остальных every-N.
+- «Приготовлено»: рендер через <label><input type="checkbox">, обработчик отмечает и снимает отметку
+  (снятие удаляет запись из cookingHistory по дате+категории+блюду).
+- save(): попытка записи, при переполнении — удаление LEGACY и повтор, внятный тост вместо «напиши Алисе».
+- Индикатор хранилища в разделе «Моё» (размеры v3/v9/v10 + суммарно).
+- Футер и версия: 46.6.22 → 46.6.23; sw.js: CACHE my-life-os-offline-v2 → v3.
 
-NOT VERIFIED
-- Full browser interaction flow and IndexedDB/localStorage persistence.
-- Mobile PWA behavior on Android.
-- End-to-end lesson reschedule rendering in weekly and monthly views.
-- All menu generator constraints across repeated randomized runs.
-
-Do not treat this report as confirmation of Android testing.
+Ручная проверка на телефоне (после установки):
+1. Создай дело с повтором «Каждый месяц» и «Каждые 4 недели» — проверь, что появляется в списке.
+2. Отметь и сними «Приготовлено» в меню недели.
+3. Раздел «Моё» — посмотри строку «Хранилище данных».
