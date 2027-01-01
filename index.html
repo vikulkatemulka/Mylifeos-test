@@ -415,7 +415,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <div class="overdue-strip" id="overdueStrip" hidden>✧ Незавершённых дел с прошедших дат: <b id="overdueCount">0</b> — <a data-jump-filter="overdue">посмотреть, не пугаясь</a></div>
 <div class="quickstats"><div class="quickstat"><div class="stat" id="taskCount">0/0</div><div class="statlabel">Задачи дня</div></div><div class="quickstat"><div class="stat" id="habitCount">0/7</div><div class="statlabel">Привычки</div></div><div class="quickstat"><div class="stat" id="energyStat">—</div><div class="statlabel">Энергия</div></div></div>
 <div class="grid"><article class="card" data-home-block="tasks"><div class="between"><h3>Главные дела дня</h3><button class="subtle-btn" data-jump="plan">Все задачи →</button></div><div id="todayTasks" class="tasklist"></div><div class="addrow"><input id="quickTask" placeholder="Добавить дело со сроком…"><select id="quickCat" style="max-width:110px"><option value="Личное">Личное</option><option value="Работа">Работа</option><option value="Дом">Дом</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option></select><button class="primary" id="addQuick">＋</button></div></article>
-<article class="card full" data-home-block="routines" id="dailyRoutineCard"><div class="between"><h3>Ежедневные рутины</h3><span class="tiny">ПО ЖЕЛАНИЮ · БЕЗ ПРОСРОЧЕК</span></div><p class="muted" style="margin:2px 0 12px">Небольшие напоминания, чтобы дела попадались на глаза. Пропуск не создаёт долг и не переносится на завтра.</p><div id="dailyRoutines"></div></article>
+<article class="card full" data-home-block="routines" id="dailyRoutineCard"><div class="between"><h3>Ежедневные рутины</h3><div style="display:flex;gap:6px;align-items:center"><span class="tiny">ПО ЖЕЛАНИЮ · БЕЗ ПРОСРОЧЕК</span><button class="tbtn" id="routineSettingsBtn" title="Настроить рутины">⚙</button></div></div><p class="muted" style="margin:2px 0 12px">Небольшие напоминания, чтобы дела попадались на глаза. Пропуск не создаёт долг и не переносится на завтра.</p><div id="dailyRoutines"></div></article>
 <article class="card" data-home-block="habits"><div class="between"><h3>Мои ежедневные опоры</h3><span class="tiny" id="habitPercent">0%</span></div><div id="habits"></div><div class="progress"><i id="habitProgress"></i></div><p class="muted" style="font-size:12px;margin-bottom:0">Не обязательный норматив, а ориентир заботы о себе. Кружки справа — последние 7 дней.</p></article>
 <article class="card" data-home-block="focus"><h3>Один небольшой фокус</h3><div class="focus">Не пытаться вместить всё. Выбери одно дело, которое сделает сегодняшний день немного легче.</div><div class="field" style="margin-top:12px"><input id="focusInput" placeholder="Мой фокус на сегодня…"></div><button id="saveFocus">Сохранить фокус</button></article>
 <article class="card" data-home-block="state"><h3>Моё состояние</h3><div class="tiny">Настроение</div><div class="mood" id="moods" style="display:flex;gap:6px;margin:8px 0 13px"><button data-mood="😊" title="Радость">😊</button><button data-mood="😐" title="Нейтрально">😐</button><button data-mood="😔" title="Грусть">😔</button><button data-mood="😟" title="Тревога">😟</button><button data-mood="😣" title="Усталость">😣</button></div><div class="between"><span class="tiny">Энергия</span><span id="energyLabel" class="muted">Не указана</span></div><div style="display:flex;gap:6px;margin-top:8px" id="energy"><button data-energy="1" style="flex:1">1</button><button data-energy="2" style="flex:1">2</button><button data-energy="3" style="flex:1">3</button><button data-energy="4" style="flex:1">4</button><button data-energy="5" style="flex:1">5</button></div></article>
@@ -477,7 +477,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <section id="menu" class="section"><div class="hero"><div class="eyebrow">MENU & SHOPPING</div><h2>Меню и покупки</h2><p>Меню недели, банк блюд и список покупок — отдельно от «Дома», чтобы не листать до конца вкладки.</p></div><div class="grid"></div></section>
 
 <div class="modal-back" id="editModal"><div class="modal"><h3>Изменить задачу</h3><label class="tiny">Название</label><input id="eName"><label class="tiny">Раздел</label><select id="eCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select><div class="grid" style="margin:0"><div class="card third" style="padding:0"><label class="tiny">Дата</label><input type="date" id="eDate"></div><div class="card third" style="padding:0"><label class="tiny">Время</label><input type="time" id="eTime"></div><div class="card third" style="padding:0"><label class="tiny">Повтор</label><select id="eRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option><option value="every28">Каждые 4 недели</option><option value="monthly">Каждый месяц</option></select></div></div><label class="muted" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ePrio" style="width:16px;height:16px">Важная задача</label><div class="between"><button class="primary" id="eSave">Сохранить</button><button class="subtle-btn" id="eCancel">Отмена</button></div></div></div>
-<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.25 · MONTHLY & 4-WEEK REPEATS + IDB MIRROR + RESCUE LOCK + COOKED CHECKBOX + STORAGE METER + LIGHTER PHOTOS</div></main><div class="toast" id="toast"></div>
+<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.7.0 · LOGIC OVERHAUL · NO AUTOCARRY · EDITABLE ROUTINES · QUICK WEEKEND CLEAN · EDITABLE ZONE CYCLE</div></main><div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -590,9 +590,10 @@ function shortLabel(k){const d=new Date(k+'T12:00:00');return d.getDate()+'.'+(d
 function addDays(k,n){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return localISODate(d)}
 function lastNDays(n,end){end=end||selected;const a=[];for(let i=n-1;i>=0;i--)a.push(addDays(end,-i));return a}
 function weekStartOf(k){const d=new Date(k+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return localISODate(d)}
-const V9_ZONE_CYCLE_START='2026-12-28';
-const V9_ZONE_CYCLE=['Кухня','Санузел + прихожая','Спальня','Детская','Зал'];
-function v9ZoneCycleInfo(k){const ws=weekStartOf(k||selected);const a=new Date(V9_ZONE_CYCLE_START+'T12:00:00'),b=new Date(ws+'T12:00:00');const weeks=Math.round((b-a)/604800000);if(weeks<0)return null;const idx=weeks%V9_ZONE_CYCLE.length;return {zone:V9_ZONE_CYCLE[idx],index:idx,weekStart:ws,weekEnd:addDays(ws,6),cycleWeek:idx+1};}
+let V9_ZONE_CYCLE_START='2026-12-28';
+let V9_ZONE_CYCLE=['Кухня','Санузел + прихожая','Спальня','Детская','Зал'];
+function v9ZoneCycleCfg(){return (window.MYLO_ZONE_CYCLE_GET&&window.MYLO_ZONE_CYCLE_GET())||{start:V9_ZONE_CYCLE_START,zones:V9_ZONE_CYCLE};}
+function v9ZoneCycleInfo(k){const zc=v9ZoneCycleCfg();const ws=weekStartOf(k||selected);const a=new Date(zc.start+'T12:00:00'),b=new Date(ws+'T12:00:00');const weeks=Math.round((b-a)/604800000);if(weeks<0)return null;const idx=weeks%zc.zones.length;return {zone:zc.zones[idx],index:idx,weekStart:ws,weekEnd:addDays(ws,6),cycleWeek:idx+1};}
 function v9ZoneDateRange(a){return shortLabel(a.weekStart)+'–'+shortLabel(a.weekEnd)}
 function intervalOf(t){const m=/^every(\d+)$/.exec(t.repeat||'');return m?+m[1]:0}
 function matchRepeat(t,k){if(!t.repeat)return false;if(k<t.date)return false;const iv=intervalOf(t);if(iv)return k===t.date;if(t.repeat==='m23'||t.repeat==='m25'||t.repeat==='m28'){return new Date(k+'T12:00:00').getDate()===(t.repeat==='m23'?23:t.repeat==='m25'?25:28)}if(t.repeat==='daily')return true;if(t.repeat==='monthly'){const a=new Date(t.date+'T12:00:00'),b=new Date(k+'T12:00:00');const last=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();return b.getDate()===Math.min(a.getDate(),last)}const a=new Date(t.date+'T12:00:00'),b=new Date(k+'T12:00:00');return a.getDay()===b.getDay()}
@@ -600,22 +601,6 @@ function taskHiddenOn(t,k){return !!t.planHidden}
 function tasksFor(k){return data.tasks.filter(t=>(t.repeat?matchRepeat(t,k):t.date===k)&&!taskHiddenOn(t,k))}
 function isDone(t,k){return t.repeat?!!getDay(k).rdone[t.id]:!!t.done}
 function overdueList(){const t0=today();return data.tasks.filter(t=>!t.planHidden&&t.date&&t.date<t0&&((!t.repeat&&!t.done)||(intervalOf(t)&&!isDone(t,t.date)))).sort((a,b)=>a.date<b.date?-1:1)}
-function autoCarryOverdue(){
- const t0=today();let n=0;
- data.tasks.forEach(t=>{
-  if(t.planHidden||t.repeat||t.done||!t.date||t.date>=t0)return;
-  if(intervalOf(t))return;
-  if(t.category==='Работа')return;
-  if(!t.originalDate)t.originalDate=t.date;
-  t.postponeHistory=t.postponeHistory||[];
-  t.postponeHistory.push({from:t.date,to:t0,at:t0,auto:true});
-  t.date=t0;
-  t.history=t.history||[];
-  t.history.push({type:'autocarried',from:t.originalDate,to:t0,at:t0});
-  n++;
- });
- if(n){save();toast('Автоперенос: '+n+' дел из прошлых дней вернулись в план на сегодня')}
-}
 function taskHTML(t,k,full){
  const done=isDone(t,k),hidden=taskHiddenOn(t,k),original=t.originalDate&&t.originalDate!==t.date?' · первоначально '+dateLabel(t.originalDate):'';
  const meta=esc(t.category)+(t.time?' · '+esc(t.time):'')+(t.repeat?' · повторяется':'')+(t.postpones?' · ↻'+t.postpones:'')+(t.postponeHistory&&t.postponeHistory.length?' · переносов: '+t.postponeHistory.length:'')+original;
@@ -623,7 +608,7 @@ function taskHTML(t,k,full){
  const planAction=full?(hidden?`<button class="tbtn" data-restore-plan="${t.id}" title="Вернуть в главный план">↶</button>`:`<button class="tbtn" data-delete="${t.id}" title="Удалить дело полностью">×</button>`):(!hidden?`<button class="tbtn" data-hide-plan="${t.id}" title="Убрать из главного плана, сохранить в Доме">×</button>`:'');
  return `<div class="task ${done?'done':''}${t.priority?' bright':''}">${t.priority?'<span class="prio" title="Важная"></span>':''}${checkbox}<div class="taskname">${esc(t.name)}<small>${meta}</small></div>${!hidden&&(!t.repeat||intervalOf(t))?`<button class="tbtn" data-postpone="${t.id}" title="Перенести на завтра">→</button>`:''}<button class="tbtn" data-edit="${t.id}" title="Изменить">✎</button>${planAction}</div>`
 }
-function renderTasks(){/* Занятия учеников остаются только во вкладке «Работа»; ручные рабочие задачи категории «Работа» остаются в общем плане. */const arr=tasksFor(selected).filter(t=>!/^Занятие с\s/.test(t.name||'')).slice().sort((a,b)=>{const at=a.time||'99:99',bt=b.time||'99:99';return at<bt?-1:at>bt?1:0});const zi=v9ZoneCycleInfo(selected);const focus=zi?'<div class="zone-week-focus"><span class="zwf-icon">✦</span><div><strong>Работа в зоне: '+esc(zi.zone)+'</strong><small>Задача-фокус на всю неделю · '+esc(dateLabel(zi.weekStart))+' — '+esc(dateLabel(zi.weekEnd))+'</small></div></div>':(selected<V9_ZONE_CYCLE_START?'<div class="zone-week-focus"><span class="zwf-icon">✦</span><div><strong>Зональное планирование начнётся 28 декабря</strong><small>Первой будет неделя кухни.</small></div></div>':'');$('#todayTasks').innerHTML=focus+(arr.length?arr.map(t=>taskHTML(t,selected,false)).join(''):'<div class="empty">На этот день пока нет задач. Можно оставить пространство свободным.</div>');let done=arr.filter(t=>isDone(t,selected)).length;$('#taskCount').textContent=done+'/'+arr.length}
+function renderTasks(){/* Занятия учеников остаются только во вкладке «Работа»; ручные рабочие задачи категории «Работа» остаются в общем плане. */const arr=tasksFor(selected).filter(t=>!/^Занятие с\s/.test(t.name||'')).slice().sort((a,b)=>{const at=a.time||'99:99',bt=b.time||'99:99';return at<bt?-1:at>bt?1:0});const zi=v9ZoneCycleInfo(selected);const focus=zi?'<div class="zone-week-focus"><span class="zwf-icon">✦</span><div><strong>Работа в зоне: '+esc(zi.zone)+'</strong><small>Задача-фокус на всю неделю · '+esc(dateLabel(zi.weekStart))+' — '+esc(dateLabel(zi.weekEnd))+'</small></div></div>':(selected<v9ZoneCycleCfg().start?'<div class="zone-week-focus"><span class="zwf-icon">✦</span><div><strong>Зональное планирование начнётся '+dateLabel(v9ZoneCycleCfg().start)+'</strong><small>Первой будет неделя зоны: '+esc(v9ZoneCycleCfg().zones[0])+'.</small></div></div>':'');$('#todayTasks').innerHTML=focus+(arr.length?arr.map(t=>taskHTML(t,selected,false)).join(''):'<div class="empty">На этот день пока нет задач. Можно оставить пространство свободным.</div>');let done=arr.filter(t=>isDone(t,selected)).length;$('#taskCount').textContent=done+'/'+arr.length}
 function renderChips(){const chips=[['all','Все'],['overdue','Просроченные'],['today','Сегодня'],['week','Неделя'],...SECTIONS.map(s=>[s,s])];$('#planChips').innerHTML=chips.map(([v,l])=>`<button class="chip ${planFilter===v?'active':''}" data-chip="${v}">${l}</button>`).join('')}
 function renderPlan(){
  const t0=today();let groups=[];
@@ -1250,7 +1235,6 @@ function checkDue(){
  tasksFor(k).forEach(task=>{if(!isDone(task,k)&&task.time===t&&!sessionStorage.getItem('nf-'+task.id)){try{new Notification('MY LIFE OS',{body:'Пора: '+task.name})}catch(e){}try{sessionStorage.setItem('nf-'+task.id,'1')}catch(e){}}})
 }
 setInterval(checkDue,30000);
-setInterval(autoCarryOverdue,60000);
 function backupChecksum(value){
  // FNV-1a checksum detects accidental corruption; it is not a security signature.
  const str=JSON.stringify(value);let h=0x811c9dc5;
@@ -1424,7 +1408,7 @@ function renderLaundry(){
  $('#laundryHistory').innerHTML=items.length?items.map(x=>`<div class="task"><div class="taskname">${esc(dateLabel(x.k))}<small>${x.list.map(l=>esc(l.type)).join(' · ')}</small></div>${x.list.map(l=>`<button class="tbtn" data-ladel="${l.id}" title="Убрать запись">×</button>`).join('')}</div>`).join(''):'<div class="empty">Записей пока нет. Нажми на тип стирки выше — он появится здесь с датой. Можно отметить несколько видов за один день.</div>'}
 
 
-autoCarryOverdue();render();renderTopNote();checkDue();
+render();renderTopNote();checkDue();
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(e){})}
 </script>
 <script>
@@ -1433,7 +1417,7 @@ if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().cat
 'use strict';
 const VKEY='my-life-os-forest-v9';
 const VBASE=['Спортивное','Чёрное','Белое','Цветное','Постельное','Полотенца','Тряпочки','Флисовки'];
-const VDEF={seeded:false,laundryCustom:[],zones:[],waterRooms:[],cooking:[],chk:[],chkLog:{},monthOffset:0};
+const VDEF={seeded:false,laundryCustom:[],zones:[],waterRooms:[],cooking:[],chk:[],chkLog:{},monthOffset:0,routines:null,quickClean:null,zonesCycle:null};
 let v9;try{v9=Object.assign({},VDEF,JSON.parse(localStorage.getItem(VKEY)||'{}'))}catch(e){v9=Object.assign({},VDEF)}
 function saveV9(){try{localStorage.setItem(VKEY,JSON.stringify(v9))}catch(e){}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1589,16 +1573,18 @@ function v9FlyladySeed(){
 function v9RenderHouse(){
  const c=ensureCard('house','v9Zones','FlyLady · планирование по зонам');if(!c)return;
  const base=v9ZoneCycleInfo(today());
- let html='<p class="muted" style="margin:0 0 8px">Пять зон проходят по очереди — одна зона на неделю. Не нужно выполнять всё сразу: это ориентир, а не обязательный список.</p>';
- const first=base?base.weekStart:V9_ZONE_CYCLE_START;
+ const zc=v9ZoneCycleCfg();
+ let html='<div class="between" style="margin:0 0 8px"><span class="tiny">ЦИКЛ · РЕДАКТИРУЕМЫЙ</span><button class="tbtn" id="zoneCycleSettingsBtn" title="Настроить цикл зон">⚙ Настроить цикл</button></div>';
+ html+='<p class="muted" style="margin:0 0 8px">Зоны проходят по очереди — одна зона на неделю. Не нужно выполнять всё сразу: это ориентир, а не обязательный список.</p>';
+ const first=base?base.weekStart:zc.start;
  html+='<div class="zone-cycle-list">';
- for(let i=0;i<5;i++){
+ for(let i=0;i<zc.zones.length;i++){
   const ws=addDays(first,i*7),we=addDays(ws,6),info=v9ZoneCycleInfo(ws),active=!!(base&&ws===base.weekStart);
-  const zone=info?info.zone:V9_ZONE_CYCLE[i];
+  const zone=info?info.zone:zc.zones[i];
   html+='<div class="zone-cycle-row '+(active?'active':'')+'"><div><b>'+esc(zone)+'</b><small>'+esc(dateLabel(ws))+' — '+esc(dateLabel(we))+'</small></div><span class="zone-week-tag">'+(active?'ТЕКУЩАЯ НЕДЕЛЯ':'НЕДЕЛЯ '+(i+1))+'</span></div>';
  }
  html+='</div>';
- html+='<p class="muted" style="font-size:12px;margin:10px 0 0">Цикл начинается 28 декабря 2026 года и повторяется каждые пять недель. Подробные списки объектов временно оставлены за пределами приложения — их добавим после обновления Google Таблицы.</p>';
+ html+='<p class="muted" style="font-size:12px;margin:10px 0 0">Цикл начинается '+esc(dateLabel(zc.start))+' и повторяется каждые '+zc.zones.length+' недель; первая зона — '+esc(zc.zones[0])+'. Подробные списки объектов временно оставлены за пределами приложения — их добавим после обновления Google Таблицы.</p>';
  c.querySelector('.v9body').innerHTML=html;
 }
 function v9RenderHomeCycles(){
@@ -1652,28 +1638,30 @@ const V9_ROUTINE_DEFAULTS=[
   {id:'joy',name:'Найти радость дня'}
  ]}
 ];
-const V9_CHUDO=[
- {id:'things',name:'Убрать вещи'},
- {id:'dust',name:'Стереть пыль'},
- {id:'sweep',name:'Подмести пол'},
- {id:'zonefloor',name:'Вымыть пол в зоне'},
- {id:'restfloor',name:'Вымыть оставшийся пол в квартире'}
-];
 if(!v9.routineLog||typeof v9.routineLog!=='object'||Array.isArray(v9.routineLog))v9.routineLog={};
 if(!v9.chudoLog||typeof v9.chudoLog!=='object'||Array.isArray(v9.chudoLog))v9.chudoLog={};
+if(!Array.isArray(v9.routines)||!v9.routines.length){v9.routines=[];V9_ROUTINE_DEFAULTS.forEach(g=>{g.items.forEach(it=>{v9.routines.push({id:it.id,name:it.name,group:g.group,time:it.time||'',freq:'daily',hidden:false})})})}
+if(!v9.quickClean||typeof v9.quickClean!=='object'||!Array.isArray(v9.quickClean.items))v9.quickClean={day:'fri',items:[{id:'things',name:'Убрать вещи'},{id:'dust',name:'Стереть пыль'},{id:'sweep',name:'Подмести пол'},{id:'zonefloor',name:'Вымыть пол в зоне'},{id:'restfloor',name:'Вымыть оставшийся пол в квартире'}]};
+if(!v9.quickClean.day)v9.quickClean.day='fri';
+if(!v9.zonesCycle||!Array.isArray(v9.zonesCycle.zones)||!v9.zonesCycle.zones.length)v9.zonesCycle={start:'2026-12-28',zones:['Кухня','Санузел + прихожая','Спальня','Детская','Зал']};
+if(!v9.zonesCycle.start)v9.zonesCycle.start='2026-12-28';
+function v9RoutineFor(day){const d=new Date(day+'T12:00:00'),dow=d.getDay(),isWe=(dow===0||dow===6);return v9.routines.filter(it=>it&&!it.hidden&&it.freq!=='hidden'&&(it.freq==='daily'||(it.freq==='weekdays'&&!isWe)||(it.freq==='weekend'&&isWe)||(it.freq==='fri'&&dow===5)||(it.freq==='sat'&&dow===6)))}
+function v9GroupsFor(day){const items=v9RoutineFor(day),groups=[];V9_ROUTINE_DEFAULTS.forEach(g=>{const rows=items.filter(it=>it.group===g.group);if(rows.length)groups.push({group:g.group,items:rows})});items.forEach(it=>{if(!V9_ROUTINE_DEFAULTS.some(g=>g.group===it.group)){let gr=groups.find(x=>x.group===it.group);if(!gr){gr={group:it.group,items:[]};groups.push(gr)}gr.items.push(it)}});return groups}
+const ROUTINE_GROUPS=Array.from(new Set(v9.routines.map(r=>r.group)));
+const ROUTINE_FREQS=[['daily','Каждый день'],['weekdays','Будни'],['weekend','Выходные'],['fri','Пятница'],['sat','Суббота'],['hidden','Скрыто']];
 function v9RenderDailyRoutines(){
  const root=document.getElementById('dailyRoutines');if(!root)return;
  const day=(typeof selected==='string'&&selected)?selected:today();
  const log=v9.routineLog[day]||{};
- const groups=V9_ROUTINE_DEFAULTS.map(g=>{
+ const groups=v9GroupsFor(day).map(g=>{
   const rows=g.items.map(it=>'<label class="task v9-routine-row"><input type="checkbox" data-routine="'+it.id+'" '+(log[it.id]?'checked':'')+'><span class="taskname">'+esc(it.name)+(it.time?'<small>'+esc(it.time)+'</small>':'')+'</span></label>').join('');
   return '<section class="v9-routine-group"><h4>'+esc(g.group)+'</h4>'+rows+'</section>';
  }).join('');
  const info=v9ZoneCycleInfo(day);
  const zone=info?'<div class="zone-week-focus v9-zone-reminder"><span class="zwf-icon">✦</span><div><strong>Работа в зоне: '+esc(info.zone)+'</strong><small>Ориентир: 15 минут в рабочие дни; в выходные — хотя бы один заход на 15 минут.</small></div></div>':'';
- const d=new Date(day+'T12:00:00'),dow=d.getDay(),showChudo=dow===5||dow===6;
+ const d=new Date(day+'T12:00:00'),dow=d.getDay();const qcd=(v9.quickClean||{}).day||'fri';const showChudo=qcd==='fri'?dow===5:qcd==='sat'?dow===6:(dow===0||dow===6);
  const chudoLog=v9.chudoLog[day]||{};
- const chudo=showChudo?'<section class="v9-chudo"><div class="between"><h4>ЧУДо · час уборки дома</h4><span class="tiny">ПЯТНИЦА / СУББОТА</span></div><p class="muted" style="font-size:12px;margin:0 0 8px">Можно разделить на несколько коротких заходов. Не обязательно закрывать весь список.</p>'+V9_CHUDO.map(it=>'<label class="task v9-routine-row"><input type="checkbox" data-chudo="'+it.id+'" '+(chudoLog[it.id]?'checked':'')+'><span class="taskname">'+esc(it.name)+'</span></label>').join('')+'</section>':'';
+ const chudo=showChudo?'<section class="v9-chudo"><div class="between"><h4>Быстрая уборка выходных</h4><span class="tiny">'+(qcd==='fri'?'ПЯТНИЦА':qcd==='sat'?'СУББОТА':'ВЫХОДНЫЕ')+'</span></div><p class="muted" style="font-size:12px;margin:0 0 8px">Можно разделить на несколько коротких заходов. Не обязательно закрывать весь список.</p>'+((v9.quickClean&&v9.quickClean.items)||[]).map(it=>'<label class="task v9-routine-row"><input type="checkbox" data-chudo="'+esc(it.id)+'" '+(chudoLog[it.id]?'checked':'')+'><span class="taskname">'+esc(it.name)+'</span></label>').join('')+'</section>':'';
  root.innerHTML=zone+groups+chudo;
 }
 function v9RenderAll(){[v9RenderOverdue,v9RenderHouse,v9RenderHomeCycles,v9RenderHomeSummary,v9RenderDailyRoutines].forEach(fn=>{if(typeof fn==='function')fn()});if(typeof v9RenderChart==='function')v9RenderChart();if(typeof v9RenderCalendar==='function')v9RenderCalendar();if(typeof v9RenderGifts==='function')v9RenderGifts()}
@@ -1786,6 +1774,47 @@ document.body.addEventListener('change',function(e){
  const c=e.target.closest('[data-chk]');if(!c)return;
  const k=today();if(!v9.chkLog[k])v9.chkLog[k]={};v9.chkLog[k][c.dataset.chk]=c.checked;saveV9();
 });
+
+function v9SettingsOverlay(){let ov=document.getElementById('v9SettingsOverlay');if(!ov){ov=document.createElement('div');ov.className='modal-back open';ov.id='v9SettingsOverlay';document.body.appendChild(ov)}return ov}
+function v9CloseSettings(){const ov=document.getElementById('v9SettingsOverlay');if(ov)ov.remove()}
+function v9RoutineSettingsHTML(){
+ const rows=v9.routines.map((r,i)=>'<div style="display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap"><input value="'+esc(r.name)+'" data-rs-name="'+i+'" style="flex:1;min-width:120px"><select data-rs-freq="'+i+'">'+ROUTINE_FREQS.map(f=>'<option value="'+f[0]+'" '+(r.freq===f[0]?'selected':'')+'>'+f[1]+'</option>').join('')+'</select><input value="'+esc(r.time||'')+'" data-rs-time="'+i+'" placeholder="время" style="width:70px"><select data-rs-group="'+i+'">'+ROUTINE_GROUPS.map(g=>'<option value="'+esc(g)+'" '+(r.group===g?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select><button class="tbtn" data-rs-del="'+i+'" title="Убрать пункт">×</button></div>').join('');
+ const qc=v9.quickClean||{day:'fri',items:[]};
+ const qrows=(qc.items||[]).map((it,i)=>'<div style="display:flex;gap:6px;align-items:center;margin:6px 0"><input value="'+esc(it.name)+'" data-qc-name="'+i+'" style="flex:1"><button class="tbtn" data-qc-del="'+i+'" title="Убрать пункт">×</button></div>').join('');
+ return '<div class="modal"><h3>Настроить рутины</h3><p class="muted" style="font-size:12px;margin:0 0 10px">Пункты, их периодичность и группы. «Скрыто» — пункт не показывается, история отметок сохраняется.</p>'+rows+'<button class="subtle-btn" id="rsAdd" style="margin:8px 0">＋ Добавить пункт</button><hr style="border-color:var(--line);opacity:.4"><h4>Быстрая уборка выходных</h4><select data-qc-day style="margin:6px 0"><option value="fri" '+(qc.day==='fri'?'selected':'')+'>Каждую пятницу</option><option value="sat" '+(qc.day==='sat'?'selected':'')+'>Каждую субботу</option><option value="weekend" '+(qc.day==='weekend'?'selected':'')+'>В выходные (сб+вс)</option></select>'+qrows+'<button class="subtle-btn" id="rsQcAdd" style="margin:8px 0">＋ Добавить пункт уборки</button><div class="between" style="margin-top:12px"><button class="primary" id="rsDone">Готово</button><button class="subtle-btn" id="rsCancel">Отмена</button></div></div>';
+}
+function v9ZoneSettingsHTML(){
+ const zc=v9.zonesCycle;
+ const rows=zc.zones.map((z,i)=>'<div style="display:flex;gap:6px;align-items:center;margin:6px 0"><span class="tiny" style="min-width:70px">Неделя '+(i+1)+'</span><input value="'+esc(z)+'" data-zs-zone="'+i+'" style="flex:1"><button class="tbtn" data-zs-del="'+i+'" title="Убрать зону">×</button></div>').join('');
+ return '<div class="modal"><h3>Настроить цикл зон</h3><p class="muted" style="font-size:12px;margin:0 0 10px">Порядок зон и дата старта цикла. Цикл повторяется по кругу каждые '+zc.zones.length+' недель.</p><label class="tiny">Дата старта</label><input type="date" id="zsStart" value="'+esc(zc.start||'2026-12-28')+'" style="margin-bottom:8px">'+rows+'<button class="subtle-btn" id="zsAdd" style="margin:8px 0">＋ Добавить зону</button><div class="between" style="margin-top:12px"><button class="primary" id="zsDone">Готово</button><button class="subtle-btn" id="zsCancel">Отмена</button></div></div>';
+}
+function v9RenderRoutineSettings(){const ov=v9SettingsOverlay();ov.innerHTML=v9RoutineSettingsHTML()}
+function v9RenderZoneSettings(){const ov=v9SettingsOverlay();ov.innerHTML=v9ZoneSettingsHTML()}
+document.body.addEventListener('click',function(e){
+ const t=e.target;
+ if(t.id==='routineSettingsBtn'){v9RenderRoutineSettings();return}
+ if(t.id==='zoneCycleSettingsBtn'){v9RenderZoneSettings();return}
+ if(t.id==='rsDone'||t.id==='rsCancel'||t.id==='zsDone'||t.id==='zsCancel'){v9CloseSettings();saveV9();v9RenderAll();return}
+ const rd=t.closest('[data-rs-del]');if(rd){v9.routines.splice(+rd.dataset.rsDel,1);saveV9();v9RenderRoutineSettings();v9RenderAll();return}
+ const qd=t.closest('[data-qc-del]');if(qd){v9.quickClean.items.splice(+qd.dataset.qcDel,1);saveV9();v9RenderRoutineSettings();v9RenderAll();return}
+ if(t.id==='rsAdd'){v9.routines.push({id:uid(),name:'Новый пункт',group:ROUTINE_GROUPS[0]||'Утро',time:'',freq:'daily',hidden:false});saveV9();v9RenderRoutineSettings();v9RenderAll();return}
+ if(t.id==='rsQcAdd'){v9.quickClean.items.push({id:uid(),name:'Пункт уборки'});saveV9();v9RenderRoutineSettings();v9RenderAll();return}
+ const zd=t.closest('[data-zs-del]');if(zd){if(v9.zonesCycle.zones.length>1){v9.zonesCycle.zones.splice(+zd.dataset.zsDel,1);saveV9();v9RenderZoneSettings();v9RenderAll()}return}
+ if(t.id==='zsAdd'){v9.zonesCycle.zones.push('Новая зона');saveV9();v9RenderZoneSettings();v9RenderAll();return}
+});
+document.body.addEventListener('change',function(e){
+ const inp=e.target;
+ if(inp.dataset.rsName!==undefined){v9.routines[+inp.dataset.rsName].name=inp.value.trim()||'Без названия';saveV9();v9RenderAll();return}
+ if(inp.dataset.rsFreq!==undefined){v9.routines[+inp.dataset.rsFreq].freq=inp.value;saveV9();v9RenderAll();return}
+ if(inp.dataset.rsTime!==undefined){v9.routines[+inp.dataset.rsTime].time=inp.value.trim();saveV9();v9RenderAll();return}
+ if(inp.dataset.rsGroup!==undefined){v9.routines[+inp.dataset.rsGroup].group=inp.value;saveV9();v9RenderAll();return}
+ if(inp.dataset.qcName!==undefined){v9.quickClean.items[+inp.dataset.qcName].name=inp.value.trim()||'Пункт уборки';saveV9();v9RenderAll();return}
+ if(inp.dataset.qcDay!==undefined){v9.quickClean.day=inp.value;saveV9();v9RenderAll();return}
+ if(inp.dataset.zsZone!==undefined){v9.zonesCycle.zones[+inp.dataset.zsZone]=inp.value.trim()||'Зона';saveV9();v9RenderAll();return}
+ if(inp.id==='zsStart'){v9.zonesCycle.start=inp.value||'2026-12-28';saveV9();v9RenderAll();return}
+});
+window.MYLO_ZONE_CYCLE_GET=function(){return v9.zonesCycle};
+
 v9FlyladySeed();saveV9();v9RenderAll();renderLaundry();
 window.MYLO_V9={
   exportData:()=>JSON.parse(JSON.stringify(v9)),
@@ -2105,7 +2134,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 @media(max-width:420px){.work-month-legend,.work-month-main{grid-template-columns:minmax(0,1fr) 62px 62px;gap:5px}.work-month-main{font-size:14px}}
 </style>
 <script>
-/* MY LIFE OS 46.6.25 — зеркало в IndexedDB и блокировка при повреждённых данных */
+/* MY LIFE OS 46.7.0 — зеркало в IndexedDB, спасение данных и редактируемая логика дня */
 (function(){
 'use strict';
 const MKEYS=['my-life-os-forest-v3','my-life-os-forest-v9','my-life-os-forest-v10'];
