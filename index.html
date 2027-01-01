@@ -477,7 +477,7 @@ button.primary,.card button.primary,.hero-photo-btn,.upload-wallpaper,
 <section id="menu" class="section"><div class="hero"><div class="eyebrow">MENU & SHOPPING</div><h2>Меню и покупки</h2><p>Меню недели, банк блюд и список покупок — отдельно от «Дома», чтобы не листать до конца вкладки.</p></div><div class="grid"></div></section>
 
 <div class="modal-back" id="editModal"><div class="modal"><h3>Изменить задачу</h3><label class="tiny">Название</label><input id="eName"><label class="tiny">Раздел</label><select id="eCategory"><option value="Дом">Дом</option><option value="Работа">Работа</option><option value="Здоровье">Здоровье</option><option value="Развитие">Развитие</option><option value="Личное">Личное</option></select><div class="grid" style="margin:0"><div class="card third" style="padding:0"><label class="tiny">Дата</label><input type="date" id="eDate"></div><div class="card third" style="padding:0"><label class="tiny">Время</label><input type="time" id="eTime"></div><div class="card third" style="padding:0"><label class="tiny">Повтор</label><select id="eRepeat"><option value="">Не повторяется</option><option value="daily">Каждый день</option><option value="weekly">Каждую неделю</option><option value="every2">Каждые 2 дня</option><option value="every3">Каждые 3 дня</option><option value="every5">Каждые 5 дней</option><option value="every10">Каждые 10 дней</option><option value="every7">Каждые 7 дней</option><option value="every14">Каждые 14 дней</option><option value="every28">Каждые 4 недели</option><option value="monthly">Каждый месяц</option></select></div></div><label class="muted" style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="ePrio" style="width:16px;height:16px">Важная задача</label><div class="between"><button class="primary" id="eSave">Сохранить</button><button class="subtle-btn" id="eCancel">Отмена</button></div></div></div>
-<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.23 · MONTHLY & 4-WEEK REPEATS + SAFE STORAGE + COOKED CHECKBOX + STORAGE METER</div></main><div class="toast" id="toast"></div>
+<div class="footer">MY LIFE OS · TWIN PEAKS EDITION · 3.0 · TEST RELEASE 46.6.25 · MONTHLY & 4-WEEK REPEATS + IDB MIRROR + RESCUE LOCK + COOKED CHECKBOX + STORAGE METER + LIGHTER PHOTOS</div></main><div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -490,7 +490,7 @@ const seasons={spring:['Весна в лесу','Пробуждение · св�
 const defaultHabits=['Утренняя зарядка','Тренировка / активность','Питьевой режим','Чтение','Изучение математики','Уход за собой','Вечерняя рефлексия'].map((n,i)=>({id:'h'+i,name:n}));
 const base={version:3,tasks:[],days:{},season:'auto',habits:defaultHabits,students:[],lessons:[],scheduleChanges:[],workouts:[],books:[],sessions:[],rituals:[],beautyProducts:[],settings:{notify:false,examDate:'2027-06-01'}};
 let data;
-try{data={...base,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(LEGACY)||'{}')}}catch(e){data={...base}}
+try{data={...base,...JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(LEGACY)||'{}')}}catch(e){try{const _raw=localStorage.getItem(KEY);if(_raw){try{localStorage.setItem('my-life-os-rescue-v3',_raw)}catch(_){}window.__dataRescuePending=true}}catch(_){}data={...base}}
 function migrate(){
  data.version=3;
  if(Array.isArray(data.habits)&&data.habits.length&&typeof data.habits[0]==='string'){
@@ -518,7 +518,7 @@ function applyJan2027Schedule(){
  data.settings.jan2027ScheduleApplied=true;return true;
 }
 const scheduleMigrationPending=applyJan2027Schedule();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));try{if(localStorage.getItem(LEGACY))localStorage.removeItem(LEGACY)}catch(_){}}catch(e){let freed=false;try{if(localStorage.getItem(LEGACY)){localStorage.removeItem(LEGACY);freed=true}}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(data));if(freed)toast('Хранилище было переполнено — старый мусор удалён, данные сохранены')}catch(e2){toast('Хранилище полно: скачай «Резервную копию» (вверху) и удали несколько фото в дневнике — это освободит место')}}};
+const save=()=>{if(window.__dataRescuePending){if(!window.__rescueWarned){window.__rescueWarned=1;toast('Запись заблокирована: данные повреждены. Скачайте спасённый файл в окне восстановления и напишите Алисе.')}return}try{localStorage.setItem(KEY,JSON.stringify(data));try{if(localStorage.getItem(LEGACY))localStorage.removeItem(LEGACY)}catch(_){}}catch(e){let freed=false;try{if(localStorage.getItem(LEGACY)){localStorage.removeItem(LEGACY);freed=true}}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(data));if(freed)toast('Хранилище было переполнено — старый мусор удалён, данные сохранены')}catch(e2){toast('Хранилище полно: скачай «Резервную копию» (вверху) и удали несколько фото в дневнике — это освободит место')}}};
 if(scheduleMigrationPending)save();
 // Twin Peaks home personalization: wallpaper and optional home blocks.
 (()=>{
@@ -565,7 +565,7 @@ if(scheduleMigrationPending)save();
   const f=e.target.files?.[0];if(!f)return;
   if(!f.type.startsWith('image/')){alert('Выбери файл изображения.');return}
   if(f.size>8*1024*1024){alert('Фото больше 8 МБ. Выбери изображение поменьше.');return}
-  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,1800/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);settings().homePhoto=canvas.toDataURL('image/jpeg',.82);save();applyPhoto()};img.onerror=()=>alert('Не удалось открыть это изображение.');img.src=reader.result};reader.readAsDataURL(f);e.target.value='';
+  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,1200/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);settings().homePhoto=canvas.toDataURL('image/jpeg',.75);save();applyPhoto()};img.onerror=()=>alert('Не удалось открыть это изображение.');img.src=reader.result};reader.readAsDataURL(f);e.target.value='';
  });
  $id('wallpaperDim')?.addEventListener('input',e=>{settings().homePhotoDim=+e.target.value;save();applyPhoto()});
  $id('wallpaperPos')?.addEventListener('input',e=>{settings().homePhotoPos=+e.target.value;save();applyPhoto()});
@@ -1215,7 +1215,7 @@ function renderJournalTags(){const x=getDay(selected);const tags=[...new Set([..
 $('#journalAddTag').onclick=()=>{const t=$('#journalNewTag').value.trim();if(!t)return;data.settings.journalCustomTags=data.settings.journalCustomTags||[];if(!data.settings.journalCustomTags.includes(t)&&!(data.settings.journalTags||[]).includes(t))data.settings.journalCustomTags.push(t);const x=getDay(selected,true);x.tags=x.tags||[];if(!x.tags.includes(t))x.tags.push(t);$('#journalNewTag').value='';save();renderJournalTags();toast('Тег добавлен')};
 $('#journalTags').onclick=e=>{const edit=e.target.closest('[data-jtag-edit]'),del=e.target.closest('[data-jtag-del]'),b=e.target.closest('[data-jtag]');if(edit){const old=edit.dataset.jtagEdit,n=prompt('Новое название тега',old);if(n&&n.trim()){const i=data.settings.journalCustomTags.indexOf(old);if(i>=0)data.settings.journalCustomTags[i]=n.trim();Object.values(data.days).forEach(d=>{if(d&&Array.isArray(d.tags))d.tags=d.tags.map(t=>t===old?n.trim():t)});save();renderJournalTags();renderJournalList()}return}if(del){const t=del.dataset.jtagDel;if(confirm('Убрать тег из общего списка? В старых записях он останется.')){data.settings.journalCustomTags=data.settings.journalCustomTags.filter(v=>v!==t);save();renderJournalTags()}return}if(b){const x=getDay(selected,true),t=b.dataset.jtag;x.tags=x.tags||[];x.tags=x.tags.includes(t)?x.tags.filter(v=>v!==t):[...x.tags,t];save();renderJournalTags()}};
 $('#addPhotoBtn').onclick=()=>$('#journalPhotoInput').click();
-$('#journalPhotoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const max=1280;let w=img.width,h=img.height;if(w>max||h>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const url=c.toDataURL('image/jpeg',.82);const x=getDay(selected,true);x.photos=x.photos||[];x.photoCaptions=x.photoCaptions||[];x.photos.push(url);x.photoCaptions.push('');save();renderJournalPhotos();toast('Фото добавлено')};img.onerror=()=>toast('Не удалось прочитать фото');img.src=r.result};r.readAsDataURL(f);e.target.value=''};
+$('#journalPhotoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const max=960;let w=img.width,h=img.height;if(w>max||h>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const url=c.toDataURL('image/jpeg',.7);const x=getDay(selected,true);x.photos=x.photos||[];x.photoCaptions=x.photoCaptions||[];x.photos.push(url);x.photoCaptions.push('');save();renderJournalPhotos();toast('Фото добавлено')};img.onerror=()=>toast('Не удалось прочитать фото');img.src=r.result};r.readAsDataURL(f);e.target.value=''};
 function renderJournalPhotos(){const x=data.days[selected];const box=$('#journalPhotos');const ps=x&&x.photos?x.photos:[];box.innerHTML=ps.length?ps.map((u,i)=>`<div class="journal-photo-item" style="width:150px;display:flex;flex-direction:column;gap:5px"><span class="pchip" style="position:relative"><img src="${u}" data-pdel="${i}" alt="Фото дня"><button class="pdel" data-pdel="${i}" title="Удалить">×</button></span><input data-phcaption="${i}" value="${esc((x.photoCaptions||[])[i]||'')}" placeholder="Подпись к фото" style="font-size:14px;padding:7px"></div>`).join(''):'<span class="tiny muted">Фото появится здесь — по кнопке 📷</span>'}
 $('#journalPhotos').onclick=e=>{const b=e.target.closest('[data-pdel]');if(!b)return;if(confirm('Удалить это фото?')){const x=getDay(selected,true);x.photos.splice(+b.dataset.pdel,1);if(x.photoCaptions)x.photoCaptions.splice(+b.dataset.pdel,1);save();renderJournalPhotos()}};
 $('#journalPhotos').oninput=e=>{const f=e.target.closest('[data-phcaption]');if(!f)return;const x=getDay(selected,true);x.photoCaptions=x.photoCaptions||[];x.photoCaptions[+f.dataset.phcaption]=f.value;save()};
@@ -2104,4 +2104,61 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 .work-month-note{font:12px Arial,sans-serif;color:#68675e;line-height:1.45;margin:10px 2px 0}
 @media(max-width:420px){.work-month-legend,.work-month-main{grid-template-columns:minmax(0,1fr) 62px 62px;gap:5px}.work-month-main{font-size:14px}}
 </style>
+<script>
+/* MY LIFE OS 46.6.25 — зеркало в IndexedDB и блокировка при повреждённых данных */
+(function(){
+'use strict';
+const MKEYS=['my-life-os-forest-v3','my-life-os-forest-v9','my-life-os-forest-v10'];
+const MDB='my-life-os-mirror',MSTORE='kv',MID='snapshot';
+let mLast='';
+function mOpen(){return new Promise(function(res,rej){var r=indexedDB.open(MDB,1);r.onupgradeneeded=function(){try{r.result.createObjectStore(MSTORE)}catch(_){}};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function mWrite(){
+ if(window.__dataRescuePending)return;
+ try{
+  var blob=MKEYS.map(function(k){return localStorage.getItem(k)||''}).join('|');
+  if(blob===mLast&&mLast!=='')return;
+  mLast=blob;
+  var db=await mOpen();
+  var vals={};MKEYS.forEach(function(k){vals[k]=localStorage.getItem(k)||''});
+  await new Promise(function(res,rej){var tx=db.transaction(MSTORE,'readwrite');tx.objectStore(MSTORE).put({time:Date.now(),values:vals},MID);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}});
+ }catch(e){console.warn('MY LIFE OS: зеркало не записано',e)}
+}
+setInterval(mWrite,30000);
+setTimeout(mWrite,4000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')mWrite()});
+window.addEventListener('pagehide',function(){try{mWrite()}catch(_){}});
+
+function mOverlay(inner){var ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(8,14,12,.93);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';var box=document.createElement('div');box.style.cssText='max-width:540px;background:#16211d;color:#e8efe6;border-radius:14px;padding:20px;font:14px/1.5 system-ui,sans-serif';box.innerHTML=inner;ov.appendChild(box);document.body.appendChild(ov);return ov}
+function mBtn(id,label,solid){return '<button id="'+id+'" style="padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:700;font-size:13px;'+(solid?'border:0;background:#7fb08a;color:#101a18':'border:1px solid #5a6d60;background:transparent;color:#cdd9ce')+'">'+label+'</button>'}
+
+if(window.__dataRescuePending){
+ (function(){
+  var raw=localStorage.getItem('my-life-os-rescue-v3')||'';
+  var ov=mOverlay('<div style="font-weight:700;font-size:16px;margin-bottom:10px">Данные в браузере повреждены</div>'
+   +'<div style="margin-bottom:14px">Приложение не смогло прочитать сохранённые данные, поэтому запись заблокирована — чтобы не затереть спасённый оригинал. Скачайте его ниже и напишите Алисе: поможем восстановить.</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+mBtn('rescDl','Скачать данные для восстановления',true)+mBtn('rescReload','Проверить ещё раз',false)+'</div>');
+  ov.querySelector('#rescDl').onclick=function(){var b=new Blob([raw],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-life-os-rescue-'+Date.now()+'.json';a.click()};
+  ov.querySelector('#rescReload').onclick=function(){location.reload()};
+ })();
+}
+
+setTimeout(async function(){
+ try{
+  var core=localStorage.getItem(MKEYS[0]);
+  if(core&&core.length>2)return;
+  var db=await mOpen().catch(function(){return null});if(!db)return;
+  var snap=await new Promise(function(res,rej){var tx=db.transaction(MSTORE,'readonly');var rq=tx.objectStore(MSTORE).get(MID);rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){rej(rq.error)}});
+  if(!snap||!snap.values)return;
+  var coreSnap=snap.values[MKEYS[0]]||'';
+  if(coreSnap.length<200)return;
+  var when=new Date(snap.time||Date.now()).toLocaleString('ru-RU');
+  var ov=mOverlay('<div style="font-weight:700;font-size:16px;margin-bottom:10px">Найдена резервная копия данных</div>'
+   +'<div style="margin-bottom:14px">В браузере основных данных нет, а в надёжном хранилище (IndexedDB) лежит копия от '+when+'. Восстановить её? Текущие пустые данные будут заменены копией.</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+mBtn('mirYes','Восстановить',true)+mBtn('mirNo','Нет, спасибо',false)+'</div>');
+  ov.querySelector('#mirNo').onclick=function(){ov.remove()};
+  ov.querySelector('#mirYes').onclick=function(){try{MKEYS.forEach(function(k){var v=snap.values[k];if(v!=null&&v!=='')localStorage.setItem(k,v)});location.reload()}catch(e){alert('Не удалось восстановить: '+e)}};
+ }catch(e){console.warn('MY LIFE OS: проверка зеркала не удалась',e)}
+},2500);
+})();
+</script>
 </body></html>

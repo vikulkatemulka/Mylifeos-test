@@ -1,8 +1,8 @@
-// MY LIFE OS 3.0 — offline service worker (Release 46.6.23)
+// MY LIFE OS 3.0 — offline service worker (Release 46.6.25)
 // Первый заход с интернетом кэширует оболочку приложения.
 // Далее: если сеть доступна — берём свежую версию и обновляем кэш;
 // если сети нет — отдаём приложение из кэша.
-const CACHE = 'my-life-os-offline-v3';
+const CACHE = 'my-life-os-offline-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,7 @@ self.addEventListener('install', function (event) {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS).catch(function () {});
+      return cache.addAll(ASSETS).catch(function (err) { console.error('MY LIFE OS SW: не удалось закэшировать оболочку', err); });
     })
   );
 });
@@ -29,7 +29,7 @@ self.addEventListener('activate', function (event) {
     try {
       const keys = await caches.keys();
       await Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
-    } catch (error) {}
+    } catch (error) { console.error('MY LIFE OS SW: очистка старых кэшей не удалась', error); }
     await self.clients.claim();
   })());
 });
