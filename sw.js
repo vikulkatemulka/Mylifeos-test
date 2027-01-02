@@ -1,8 +1,8 @@
-// MY LIFE OS 3.0 — offline service worker (Release 46.7.1)
+// MY LIFE OS 3.0 — offline service worker (Release 46.8.2)
 // Первый заход с интернетом кэширует оболочку приложения.
 // Далее: если сеть доступна — берём свежую версию и обновляем кэш;
 // если сети нет — отдаём приложение из кэша.
-const CACHE = 'my-life-os-offline-v7';
+const CACHE = 'my-life-os-offline-v9';
 const ASSETS = [
   './',
   './index.html',
